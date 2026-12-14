@@ -1,0 +1,105 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "0 GPU 점검",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["scripts/check_gpu.py"],
+      "problemMatcher": []
+    },
+    {
+      "label": "1 데이터 전처리",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "scripts/prepare_corpus.py",
+        "--input", "data/raw",
+        "--output", "data/processed",
+        "--seed", "1729"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "2 파일럿 학습",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "scripts/train_char_lm.py",
+        "--data", "data/processed",
+        "--out", "runs/pilot",
+        "--steps", "200",
+        "--eval-every", "50",
+        "--batch-size", "16",
+        "--context", "256"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "3 본 학습",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "scripts/train_char_lm.py",
+        "--data", "data/processed",
+        "--out", "runs/main",
+        "--steps", "10000",
+        "--eval-every", "500",
+        "--batch-size", "32",
+        "--grad-accum", "2",
+        "--context", "256"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "4 Test bpc 평가",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "scripts/evaluate_bpc.py",
+        "--data", "data/processed",
+        "--checkpoint", "runs/main/best.pt",
+        "--output", "runs/main/test_metrics.json"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "5 Bigram 기준선 (validation)",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "scripts/evaluate_bigram.py",
+        "--data", "data/processed",
+        "--split", "valid",
+        "--alpha", "0.1",
+        "--output", "runs/main/valid_bigram.json"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "6 Bigram 기준선 (test)",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "scripts/evaluate_bigram.py",
+        "--data", "data/processed",
+        "--split", "test",
+        "--alpha", "0.1",
+        "--output", "runs/main/test_bigram.json"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "7 BPC 작품 단위 신뢰구간",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "scripts/compare_bpc.py",
+        "--slm", "runs/main/test_metrics.json",
+        "--baseline", "runs/main/test_bigram.json",
+        "--output", "runs/main/bpc_comparison.json"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
