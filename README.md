@@ -53,6 +53,17 @@ rclone lsf <remote>: --max-depth 1
 rclone copy <remote>: data/raw/ --include '2026*.zip' --progress
 ```
 
+공유 폴더의 파일은 공개 링크로 다운로드할 수 있습니다. rclone 기본 OAuth 앱이 로그인 제한에 걸리면, 아래처럼 파일 ID로 직접 받으세요.
+
+```bash
+python -m pip install gdown
+gdown 16dIpoWUB8hRB5VOUtZiojitgKtkbrtU4 -O 'data/raw/2026 텍스트 데이터(한글 딱지본 소설)_1.zip' --continue --retries 2
+gdown 1ZvvZmK5ANC7AXu4F77-8Uoosk-fgiCbc -O 'data/raw/2026 텍스트 데이터(한글 딱지본 소설)_2.zip' --continue --retries 2
+gdown 1gncGeOWJMeT8wBzvgz5-hnK6wrTo9xUq -O 'data/raw/2026 텍스트 데이터(한글 딱지본 소설)_3.zip' --continue --retries 2
+gdown 1p3b6moBrpVVkQsqRxefdZTCoeojLkbur -O 'data/raw/2026 텍스트 데이터(한글 딱지본 소설)_4.zip' --continue --retries 2
+gdown 10wjsGi7LsZqwfYw1iX1bSnvRPCVG4YHL -O 'data/raw/2026 텍스트 데이터(한글 딱지본 소설)_5.zip' --continue --retries 2
+```
+
 폴더 ID:
 
 ```text
