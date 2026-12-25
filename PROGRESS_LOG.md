@@ -1,0 +1,13 @@
+# 진행 로그
+
+[scripts/git_progress.sh](scripts/git_progress.sh)가 한 시간마다 바뀐 것이 있으면 대기열 상태를 여기에 적고 커밋·푸시합니다. 자세한 사건은 [TIMELINE.md](TIMELINE.md), 연구 설계와 변경은 [EXPERIMENT_SLM.md](EXPERIMENT_SLM.md)에 있습니다.
+
+
+## 2026-12-25 18:59
+
+- 실행 중: `scripts/slm_select.py A3-r64 `
+- 최근 완료:
+  - ok scripts/slm_loser.py 
+  - ok scripts/slm_select.py X-R3pua 
+  - ok scripts/slm_unskip.py A3-r64 
+- 바뀐 파일: 3개
