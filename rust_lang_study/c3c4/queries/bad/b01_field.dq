@@ -1,0 +1,5 @@
+# 필드 이름을 잘못 씀
+corpus "data/rl/c4_corpus.jsonl" sha256 "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040"
+layer kept
+from pubisher = "新舊書林"
+find "순사"

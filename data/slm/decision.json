@@ -1,0 +1,521 @@
+{
+ "A1": {
+  "status": "decided",
+  "winner": "A1-R3",
+  "config": {
+   "model": "kanana-2.1b-instruct",
+   "rep": "R3",
+   "r": 16,
+   "emb": false,
+   "seed": 1
+  },
+  "bpc": 3.5747,
+  "skipped": {},
+  "duels": [
+   {
+    "champion": "A1-R1",
+    "candidate": "A1-R3",
+    "bpc": [
+     3.6778,
+     3.5747
+    ],
+    "gain": 0.1032,
+    "ci": [
+     0.095,
+     0.1113
+    ],
+    "winner": "A1-R3",
+    "by": "BPC"
+   }
+  ],
+  "reference": {
+   "A1-R2": 3.7412
+  }
+ },
+ "A2": {
+  "status": "decided",
+  "winner": "A2-kanana8b",
+  "config": {
+   "model": "kanana-8b-instruct",
+   "rep": "R3",
+   "r": 16,
+   "emb": false,
+   "seed": 1
+  },
+  "bpc": 3.3994,
+  "skipped": {},
+  "duels": [
+   {
+    "champion": "A1-R3",
+    "candidate": "A2-kanana-base",
+    "bpc": [
+     3.5747,
+     3.5662
+    ],
+    "gain": 0.0084,
+    "ci": [
+     0.0064,
+     0.0104
+    ],
+    "t34": [
+     0.9283,
+     0.9292
+    ],
+    "t34_gain": 0.0008,
+    "t34_ci": [
+     -0.0108,
+     0.0125
+    ],
+    "winner": "A2-kanana-base",
+    "by": "BPC·T3·T4 비김 → 더 싼 쪽",
+    "cost": [
+     [
+      2088649472,
+      24667904,
+      2741
+     ],
+     [
+      2088644096,
+      24667904,
+      2679
+     ]
+    ]
+   },
+   {
+    "champion": "A2-kanana-base",
+    "candidate": "A2-midm",
+    "bpc": [
+     3.5662,
+     3.7684
+    ],
+    "gain": -0.2022,
+    "ci": [
+     -0.2144,
+     -0.1903
+    ],
+    "winner": "A2-kanana-base",
+    "by": "BPC"
+   },
+   {
+    "champion": "A2-kanana-base",
+    "candidate": "A2-qwen",
+    "bpc": [
+     3.5662,
+     4.3821
+    ],
+    "gain": -0.8158,
+    "ci": [
+     -0.8419,
+     -0.7921
+    ],
+    "winner": "A2-kanana-base",
+    "by": "BPC"
+   },
+   {
+    "champion": "A2-kanana-base",
+    "candidate": "A2-kanana8b",
+    "bpc": [
+     3.5662,
+     3.3994
+    ],
+    "gain": 0.1668,
+    "ci": [
+     0.1613,
+     0.1722
+    ],
+    "winner": "A2-kanana8b",
+    "by": "BPC"
+   }
+  ],
+  "reference": {}
+ },
+ "A3": {
+  "status": "decided",
+  "winner": "A2-kanana8b",
+  "config": {
+   "model": "kanana-8b-instruct",
+   "rep": "R3",
+   "r": 16,
+   "emb": false,
+   "seed": 1
+  },
+  "bpc": 3.3994,
+  "skipped": {
+   "A3-r64": "skipped: memory",
+   "A3-r64emb": "skipped: memory"
+  },
+  "duels": [],
+  "reference": {},
+  "top2": [
+   {
+    "key": "A2-kanana8b",
+    "config": {
+     "model": "kanana-8b-instruct",
+     "rep": "R3",
+     "r": 16,
+     "emb": false,
+     "seed": 1
+    },
+    "bpc": 3.3994
+   },
+   {
+    "key": "A2-kanana-base",
+    "config": {
+     "model": "kanana-2.1b-base",
+     "rep": "R3",
+     "r": 16,
+     "emb": false,
+     "seed": 1
+    },
+    "bpc": 3.5662
+   }
+  ],
+  "top2_rule": "A3의 승자 + 나머지 A1~A3 설정 가운데 평균 BPC가 가장 낮은 것"
+ },
+ "A4": {
+  "status": "decided",
+  "winner": "A2-kanana8b (시드 3개)",
+  "config": {
+   "model": "kanana-8b-instruct",
+   "rep": "R3",
+   "r": 16,
+   "emb": false,
+   "seed": 1
+  },
+  "bpc": 3.4017,
+  "seed_bpc": {
+   "A2-kanana8b (시드 3개)": [
+    3.3994,
+    3.4157,
+    3.3899
+   ],
+   "A2-kanana-base (시드 3개)": [
+    3.5662,
+    3.5526,
+    3.5663
+   ]
+  },
+  "seed_sd": {
+   "A2-kanana8b (시드 3개)": 0.013,
+   "A2-kanana-base (시드 3개)": 0.0079
+  },
+  "duels": [
+   {
+    "champion": "A2-kanana8b (시드 3개)",
+    "candidate": "A2-kanana-base (시드 3개)",
+    "bpc": [
+     3.4017,
+     3.5617
+    ],
+    "gain": -0.16,
+    "ci": [
+     -0.1661,
+     -0.1542
+    ],
+    "winner": "A2-kanana8b (시드 3개)",
+    "by": "BPC"
+   }
+  ]
+ },
+ "rows": {
+  "A1-R1": {
+   "status": "done",
+   "config": {
+    "model": "kanana-2.1b-instruct",
+    "rep": "R1",
+    "r": 16,
+    "emb": false,
+    "seed": 1
+   },
+   "bpc_mean": 3.6778,
+   "follow": 0.55,
+   "t3": 0.8867,
+   "t4": 0.9583,
+   "repair": 0.9983,
+   "copied": 0.0012,
+   "best_step": 3415,
+   "steps": 5471,
+   "tokens_per_char": 1.2107,
+   "new_tokens": 0,
+   "trainable": 23003136,
+   "size": 2086984704,
+   "peak_gb": 15.13,
+   "seconds": 4195,
+   "warning": null
+  },
+  "A1-R2": {
+   "status": "done",
+   "config": {
+    "model": "kanana-2.1b-instruct",
+    "rep": "R2",
+    "r": 16,
+    "emb": false,
+    "seed": 1
+   },
+   "bpc_mean": 3.7412,
+   "follow": 0.56,
+   "t3": 0.9033,
+   "t4": 0.9633,
+   "repair": 1.0,
+   "copied": 0.0,
+   "best_step": 3836,
+   "steps": 7679,
+   "tokens_per_char": 1.6995,
+   "new_tokens": 0,
+   "trainable": 23003136,
+   "size": 2086984704,
+   "peak_gb": 15.13,
+   "seconds": 5083,
+   "warning": null
+  },
+  "A1-R3": {
+   "status": "done",
+   "config": {
+    "model": "kanana-2.1b-instruct",
+    "rep": "R3",
+    "r": 16,
+    "emb": false,
+    "seed": 1
+   },
+   "bpc_mean": 3.5747,
+   "follow": 0.5867,
+   "t3": 0.8933,
+   "t4": 0.9633,
+   "repair": 1.0,
+   "copied": 0.0,
+   "best_step": 2550,
+   "steps": 4083,
+   "tokens_per_char": 0.9036,
+   "new_tokens": 929,
+   "trainable": 24667904,
+   "size": 2088649472,
+   "peak_gb": 15.2,
+   "seconds": 3375,
+   "warning": null
+  },
+  "A2-kanana-base": {
+   "status": "done",
+   "config": {
+    "model": "kanana-2.1b-base",
+    "rep": "R3",
+    "r": 16,
+    "emb": false,
+    "seed": 1
+   },
+   "bpc_mean": 3.5662,
+   "follow": 0.6067,
+   "t3": 0.8917,
+   "t4": 0.9667,
+   "repair": 1.0,
+   "copied": 0.0,
+   "best_step": 2550,
+   "steps": 4083,
+   "tokens_per_char": 0.9036,
+   "new_tokens": 929,
+   "trainable": 24667904,
+   "size": 2088644096,
+   "peak_gb": 15.2,
+   "seconds": 3307,
+   "warning": null
+  },
+  "A2-midm": {
+   "status": "done",
+   "config": {
+    "model": "midm-2.0-mini",
+    "rep": "R3",
+    "r": 16,
+    "emb": false,
+    "seed": 1
+   },
+   "bpc_mean": 3.7684,
+   "follow": 0.5433,
+   "t3": 0.89,
+   "t4": 0.955,
+   "repair": 1.0,
+   "copied": 0.0032,
+   "best_step": 3681,
+   "steps": 3681,
+   "tokens_per_char": 0.8148,
+   "new_tokens": 726,
+   "trainable": 29415936,
+   "size": 2306818304,
+   "peak_gb": 17.37,
+   "seconds": 3680,
+   "warning": null
+  },
+  "A2-qwen": {
+   "status": "done",
+   "config": {
+    "model": "qwen3-0.6b",
+    "rep": "R3",
+    "r": 16,
+    "emb": false,
+    "seed": 1
+   },
+   "bpc_mean": 4.3821,
+   "follow": 0.4467,
+   "t3": 0.9067,
+   "t4": 0.9467,
+   "repair": 0.9967,
+   "copied": 0.0,
+   "best_step": 4231,
+   "steps": 4231,
+   "tokens_per_char": 0.9364,
+   "new_tokens": 656,
+   "trainable": 10764288,
+   "size": 596721664,
+   "peak_gb": 8.71,
+   "seconds": 1899,
+   "warning": null
+  },
+  "A2-kanana8b": {
+   "status": "done",
+   "config": {
+    "model": "kanana-8b-instruct",
+    "rep": "R3",
+    "r": 16,
+    "emb": false,
+    "seed": 1
+   },
+   "bpc_mean": 3.3994,
+   "follow": 0.6167,
+   "t3": 0.9133,
+   "t4": 0.9617,
+   "repair": 1.0,
+   "copied": 0.0027,
+   "best_step": 2040,
+   "steps": 4083,
+   "tokens_per_char": 0.9036,
+   "new_tokens": 929,
+   "trainable": 49553408,
+   "size": 8037896192,
+   "peak_gb": 17.94,
+   "seconds": 11684,
+   "warning": null
+  },
+  "A3-r64": {
+   "status": "skipped: memory",
+   "config": {
+    "model": "kanana-8b-instruct",
+    "rep": "R3",
+    "r": 64,
+    "emb": false,
+    "seed": 1
+   },
+   "note": "no micro-batch size fits: [(4, 'OOM'), (8, 19.45), (16, 18.64)]",
+   "peak_gb": 18.64
+  },
+  "A3-r64emb": {
+   "status": "skipped: memory",
+   "config": {
+    "model": "kanana-8b-instruct",
+    "rep": "R3",
+    "r": 64,
+    "emb": true,
+    "seed": 1
+   },
+   "note": "no micro-batch size fits: [(4, 'OOM'), (8, 'OOM'), (16, 'OOM')]",
+   "peak_gb": 19.94
+  },
+  "A4-top1-s2": {
+   "status": "done",
+   "config": {
+    "model": "kanana-8b-instruct",
+    "rep": "R3",
+    "r": 16,
+    "emb": false,
+    "seed": 2
+   },
+   "bpc_mean": 3.4157,
+   "follow": 0.6167,
+   "t3": 0.8983,
+   "t4": 0.9717,
+   "repair": 1.0,
+   "copied": 0.0,
+   "best_step": 2550,
+   "steps": 4083,
+   "tokens_per_char": 0.9036,
+   "new_tokens": 929,
+   "trainable": 49553408,
+   "size": 8037896192,
+   "peak_gb": 17.94,
+   "seconds": 13229,
+   "warning": null
+  },
+  "A4-top1-s3": {
+   "status": "done",
+   "config": {
+    "model": "kanana-8b-instruct",
+    "rep": "R3",
+    "r": 16,
+    "emb": false,
+    "seed": 3
+   },
+   "bpc_mean": 3.3899,
+   "follow": 0.63,
+   "t3": 0.8933,
+   "t4": 0.965,
+   "repair": 1.0,
+   "copied": 0.0,
+   "best_step": 1530,
+   "steps": 4083,
+   "tokens_per_char": 0.9036,
+   "new_tokens": 929,
+   "trainable": 49553408,
+   "size": 8037896192,
+   "peak_gb": 17.94,
+   "seconds": 10164,
+   "warning": null
+  },
+  "A4-top2-s2": {
+   "status": "done",
+   "config": {
+    "model": "kanana-2.1b-base",
+    "rep": "R3",
+    "r": 16,
+    "emb": false,
+    "seed": 2
+   },
+   "bpc_mean": 3.5526,
+   "follow": 0.59,
+   "t3": 0.915,
+   "t4": 0.965,
+   "repair": 1.0,
+   "copied": 0.0,
+   "best_step": 2550,
+   "steps": 4083,
+   "tokens_per_char": 0.9036,
+   "new_tokens": 929,
+   "trainable": 24667904,
+   "size": 2088644096,
+   "peak_gb": 15.2,
+   "seconds": 3296,
+   "warning": null
+  },
+  "A4-top2-s3": {
+   "status": "done",
+   "config": {
+    "model": "kanana-2.1b-base",
+    "rep": "R3",
+    "r": 16,
+    "emb": false,
+    "seed": 3
+   },
+   "bpc_mean": 3.5663,
+   "follow": 0.58,
+   "t3": 0.8833,
+   "t4": 0.9667,
+   "repair": 1.0,
+   "copied": 0.0012,
+   "best_step": 2040,
+   "steps": 4083,
+   "tokens_per_char": 0.9036,
+   "new_tokens": 929,
+   "trainable": 24667904,
+   "size": 2088644096,
+   "peak_gb": 15.2,
+   "seconds": 2998,
+   "warning": null
+  }
+ }
+}

@@ -1,0 +1,727 @@
+{
+  "agreement": {
+    "kin": 7255,
+    "own": 7255,
+    "place": 7255
+  },
+  "descriptions": 7255,
+  "disagreements": [],
+  "eval_ms_all_descriptions": 147.196141,
+  "finding_counts": {
+    "conditional_overlap": 1,
+    "dead": 1,
+    "exception_by_order": 2,
+    "fusion": 202,
+    "narrowed_by_strip": 1,
+    "redundant": 1,
+    "vacuous_prefix": 1
+  },
+  "order": {
+    "KIN_HARM:all": {
+      "changed_by_adjacent_swap": {
+        "계모·후처 <-> 첩": 4,
+        "시댁 <-> 형제·친척": 8,
+        "첩 <-> 시댁": 0,
+        "형제·친척 <-> 남편·아내": 38
+      },
+      "changed_if_reversed": 86,
+      "descriptions": 7255,
+      "matched_rule_count": {
+        "0": 5738,
+        "1": 1431,
+        "2": 83,
+        "3": 3
+      },
+      "order_dependent": 86,
+      "order_dependent_share": 0.0119,
+      "pairs_matched_together": [
+        [
+          "형제·친척 > 남편·아내",
+          40
+        ],
+        [
+          "계모·후처 > 남편·아내",
+          15
+        ],
+        [
+          "시댁 > 남편·아내",
+          10
+        ],
+        [
+          "계모·후처 > 형제·친척",
+          9
+        ],
+        [
+          "시댁 > 형제·친척",
+          8
+        ],
+        [
+          "계모·후처 > 첩",
+          4
+        ],
+        [
+          "첩 > 남편·아내",
+          3
+        ],
+        [
+          "계모·후처 > 시댁",
+          2
+        ],
+        [
+          "첩 > 형제·친척",
+          1
+        ]
+      ],
+      "random_orders_1000": {
+        "max": 86,
+        "mean_changed": 42.636,
+        "median": 43,
+        "min": 0
+      }
+    },
+    "KIN_HARM:harmers": {
+      "changed_by_adjacent_swap": {
+        "계모·후처 <-> 첩": 3,
+        "시댁 <-> 형제·친척": 6,
+        "첩 <-> 시댁": 0,
+        "형제·친척 <-> 남편·아내": 6
+      },
+      "changed_if_reversed": 29,
+      "descriptions": 1724,
+      "matched_rule_count": {
+        "0": 1362,
+        "1": 333,
+        "2": 27,
+        "3": 2
+      },
+      "order_dependent": 29,
+      "order_dependent_share": 0.0168,
+      "pairs_matched_together": [
+        [
+          "계모·후처 > 남편·아내",
+          8
+        ],
+        [
+          "형제·친척 > 남편·아내",
+          7
+        ],
+        [
+          "시댁 > 형제·친척",
+          6
+        ],
+        [
+          "계모·후처 > 형제·친척",
+          4
+        ],
+        [
+          "계모·후처 > 첩",
+          3
+        ],
+        [
+          "시댁 > 남편·아내",
+          2
+        ],
+        [
+          "첩 > 남편·아내",
+          2
+        ],
+        [
+          "계모·후처 > 시댁",
+          1
+        ]
+      ],
+      "random_orders_1000": {
+        "max": 29,
+        "mean_changed": 14.892,
+        "median": 15,
+        "min": 0
+      }
+    },
+    "ROLE:all": {
+      "changed_by_adjacent_swap": {
+        "고관·벼슬 <-> 무장": 35,
+        "근대 직업·지식인 <-> 왕실": 1,
+        "기생·화류 <-> 하인·예속": 4,
+        "무장 <-> 상인·부자": 0,
+        "상인·부자 <-> 양반·선비": 4,
+        "서민·빈민 <-> 도적·악당": 5,
+        "양반·선비 <-> 서민·빈민": 10,
+        "왕실 <-> 초월·종교": 5,
+        "초월·종교 <-> 기생·화류": 5,
+        "하인·예속 <-> 고관·벼슬": 30
+      },
+      "changed_if_reversed": 349,
+      "descriptions": 7255,
+      "matched_rule_count": {
+        "0": 3927,
+        "1": 2979,
+        "2": 330,
+        "3": 18,
+        "4": 1
+      },
+      "order_dependent": 349,
+      "order_dependent_share": 0.0481,
+      "pairs_matched_together": [
+        [
+          "고관·벼슬 > 무장",
+          37
+        ],
+        [
+          "하인·예속 > 고관·벼슬",
+          30
+        ],
+        [
+          "왕실 > 고관·벼슬",
+          29
+        ],
+        [
+          "고관·벼슬 > 양반·선비",
+          26
+        ],
+        [
+          "왕실 > 무장",
+          23
+        ],
+        [
+          "하인·예속 > 양반·선비",
+          21
+        ],
+        [
+          "고관·벼슬 > 서민·빈민",
+          14
+        ],
+        [
+          "양반·선비 > 서민·빈민",
+          11
+        ],
+        [
+          "초월·종교 > 무장",
+          11
+        ],
+        [
+          "근대 직업·지식인 > 서민·빈민",
+          10
+        ],
+        [
+          "하인·예속 > 서민·빈민",
+          10
+        ],
+        [
+          "고관·벼슬 > 도적·악당",
+          9
+        ],
+        [
+          "고관·벼슬 > 상인·부자",
+          9
+        ],
+        [
+          "기생·화류 > 고관·벼슬",
+          9
+        ],
+        [
+          "초월·종교 > 고관·벼슬",
+          8
+        ],
+        [
+          "하인·예속 > 무장",
+          8
+        ],
+        [
+          "초월·종교 > 하인·예속",
+          7
+        ],
+        [
+          "근대 직업·지식인 > 고관·벼슬",
+          6
+        ],
+        [
+          "상인·부자 > 양반·선비",
+          6
+        ],
+        [
+          "서민·빈민 > 도적·악당",
+          6
+        ],
+        [
+          "왕실 > 양반·선비",
+          6
+        ],
+        [
+          "근대 직업·지식인 > 도적·악당",
+          5
+        ],
+        [
+          "근대 직업·지식인 > 상인·부자",
+          5
+        ],
+        [
+          "기생·화류 > 양반·선비",
+          5
+        ],
+        [
+          "무장 > 서민·빈민",
+          5
+        ],
+        [
+          "무장 > 양반·선비",
+          5
+        ],
+        [
+          "왕실 > 상인·부자",
+          5
+        ],
+        [
+          "왕실 > 초월·종교",
+          5
+        ],
+        [
+          "왕실 > 하인·예속",
+          5
+        ],
+        [
+          "초월·종교 > 기생·화류",
+          5
+        ],
+        [
+          "기생·화류 > 하인·예속",
+          4
+        ],
+        [
+          "무장 > 도적·악당",
+          4
+        ],
+        [
+          "상인·부자 > 도적·악당",
+          4
+        ],
+        [
+          "양반·선비 > 도적·악당",
+          4
+        ],
+        [
+          "초월·종교 > 도적·악당",
+          4
+        ],
+        [
+          "근대 직업·지식인 > 기생·화류",
+          3
+        ],
+        [
+          "근대 직업·지식인 > 무장",
+          3
+        ],
+        [
+          "기생·화류 > 도적·악당",
+          3
+        ],
+        [
+          "왕실 > 도적·악당",
+          3
+        ],
+        [
+          "근대 직업·지식인 > 초월·종교",
+          2
+        ],
+        [
+          "근대 직업·지식인 > 하인·예속",
+          2
+        ],
+        [
+          "상인·부자 > 서민·빈민",
+          2
+        ],
+        [
+          "왕실 > 서민·빈민",
+          2
+        ],
+        [
+          "초월·종교 > 양반·선비",
+          2
+        ],
+        [
+          "하인·예속 > 도적·악당",
+          2
+        ],
+        [
+          "근대 직업·지식인 > 양반·선비",
+          1
+        ],
+        [
+          "근대 직업·지식인 > 왕실",
+          1
+        ],
+        [
+          "기생·화류 > 무장",
+          1
+        ],
+        [
+          "초월·종교 > 서민·빈민",
+          1
+        ],
+        [
+          "하인·예속 > 상인·부자",
+          1
+        ]
+      ],
+      "random_orders_1000": {
+        "max": 318,
+        "mean_changed": 180.237,
+        "median": 180,
+        "min": 33
+      }
+    }
+  },
+  "own_strip_changes_place": 761,
+  "round_trip": [
+    {
+      "name": "근대 직업·지식인",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "ROLE"
+    },
+    {
+      "name": "왕실",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "ROLE"
+    },
+    {
+      "name": "초월·종교",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "ROLE"
+    },
+    {
+      "name": "기생·화류",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "ROLE"
+    },
+    {
+      "name": "하인·예속",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "ROLE"
+    },
+    {
+      "name": "고관·벼슬",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "ROLE"
+    },
+    {
+      "name": "무장",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "ROLE"
+    },
+    {
+      "name": "상인·부자",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "ROLE"
+    },
+    {
+      "name": "양반·선비",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "ROLE"
+    },
+    {
+      "name": "서민·빈민",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "ROLE"
+    },
+    {
+      "name": "도적·악당",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "ROLE"
+    },
+    {
+      "name": "계모·후처",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "KIN_HARM"
+    },
+    {
+      "name": "첩",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "KIN_HARM"
+    },
+    {
+      "name": "시댁",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "KIN_HARM"
+    },
+    {
+      "name": "형제·친척",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "KIN_HARM"
+    },
+    {
+      "name": "남편·아내",
+      "name_same": true,
+      "pattern_same": true,
+      "set": "KIN_HARM"
+    },
+    {
+      "name": "own",
+      "pattern_same": true,
+      "set": "strip"
+    }
+  ],
+  "round_trip_regex_identical": true,
+  "rule_check_tsv": {
+    "order_dependent_rows": 18,
+    "rows": 200,
+    "rows_detail": [
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "qwen",
+        "place": "근대 직업·지식인",
+        "role_matched": [
+          "근대 직업·지식인",
+          "고관·벼슬"
+        ],
+        "same_as_tsv": true,
+        "title": "(과학소셜)텰셰계",
+        "who": "법국 의학사, 장수촌의 설립자 및 지도자"
+      },
+      {
+        "kin": "형제·친척",
+        "kin_matched": [
+          "형제·친척"
+        ],
+        "model": "gemma",
+        "place": "근대 직업·지식인",
+        "role_matched": [
+          "근대 직업·지식인",
+          "서민·빈민"
+        ],
+        "same_as_tsv": true,
+        "title": "금강문",
+        "who": "리졍진의 외삼촌이자 신교장이며 리졍진의 혼사를 중매한다요"
+      },
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "qwen",
+        "place": "고관·벼슬",
+        "role_matched": [
+          "고관·벼슬",
+          "양반·선비"
+        ],
+        "same_as_tsv": true,
+        "title": "완월루",
+        "who": "경상도 인동 출신의 명문가 출신으로 벼슬이 병조판서인 주인공의 아버지"
+      },
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "qwen",
+        "place": "하인·예속",
+        "role_matched": [
+          "하인·예속",
+          "양반·선비"
+        ],
+        "same_as_tsv": true,
+        "title": "됴생원젼",
+        "who": "김소저의 시비, 김소저를 따라다니는 하녀"
+      },
+      {
+        "kin": "계모·후처",
+        "kin_matched": [
+          "계모·후처",
+          "형제·친척",
+          "남편·아내"
+        ],
+        "model": "qwen",
+        "place": "그 밖",
+        "role_matched": [],
+        "same_as_tsv": true,
+        "title": "(新小說)졀쳐봉생",
+        "who": "조생원의 후처, 남편의 동생 연식과 모의하여 김씨부인을 해치려 한"
+      },
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "qwen",
+        "place": "고관·벼슬",
+        "role_matched": [
+          "고관·벼슬",
+          "무장"
+        ],
+        "same_as_tsv": true,
+        "title": "(고대소설)쟝풍운젼",
+        "who": "장풍운을 사위로 삼고 대원수 임명 후 사위를 도와주는 상서이다."
+      },
+      {
+        "kin": "형제·친척",
+        "kin_matched": [
+          "형제·친척",
+          "남편·아내"
+        ],
+        "model": "qwen",
+        "place": "그 밖",
+        "role_matched": [],
+        "same_as_tsv": true,
+        "title": "대셩용문젼",
+        "who": "소량의 딸, 소대성의 누이, 채봉의 아내"
+      },
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "qwen",
+        "place": "무장",
+        "role_matched": [
+          "무장",
+          "서민·빈민"
+        ],
+        "same_as_tsv": true,
+        "title": "김희경젼",
+        "who": "장자영의 죽마고우, 장수정을 양육한 노인"
+      },
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "gemma",
+        "place": "하인·예속",
+        "role_matched": [
+          "하인·예속",
+          "고관·벼슬"
+        ],
+        "same_as_tsv": true,
+        "title": "(신소셜)금국화",
+        "who": "리승지 댁의 하인이자 리학사를 구한 인물임요요요요요요요요요요요요요요요요요"
+      },
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "gemma",
+        "place": "고관·벼슬",
+        "role_matched": [
+          "고관·벼슬",
+          "양반·선비"
+        ],
+        "same_as_tsv": true,
+        "title": "(신쇼셜)화의 혈",
+        "who": "션초와 모란의 아버지이자 벼슬 없는 선비"
+      },
+      {
+        "kin": "계모·후처",
+        "kin_matched": [
+          "계모·후처",
+          "남편·아내"
+        ],
+        "model": "qwen",
+        "place": "그 밖",
+        "role_matched": [],
+        "same_as_tsv": true,
+        "title": "홍도화",
+        "who": "주인공, 리직각의 딸이자 심상호의 아내로, 계모의 모함으로 고초를 겪는다"
+      },
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "gemma",
+        "place": "고관·벼슬",
+        "role_matched": [
+          "고관·벼슬",
+          "양반·선비"
+        ],
+        "same_as_tsv": true,
+        "title": "(로쳐녀)고독각시",
+        "who": "매파가 고독각씨에게 골생원 대신 추천한 부유한 맹인"
+      },
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "gemma",
+        "place": "왕실",
+        "role_matched": [
+          "왕실",
+          "고관·벼슬"
+        ],
+        "same_as_tsv": true,
+        "title": "쥬원장창업실긔",
+        "who": "쥬원장을 도와 대업을 이룬 대도독이자 초왕"
+      },
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "qwen",
+        "place": "기생·화류",
+        "role_matched": [
+          "기생·화류",
+          "고관·벼슬"
+        ],
+        "same_as_tsv": true,
+        "title": "(특별)옥즁화",
+        "who": "남원부사로 부임한 신관으로, 츈향을 강제로 기안(기생 명부)에 올리고 고"
+      },
+      {
+        "kin": "첩",
+        "kin_matched": [
+          "첩"
+        ],
+        "model": "gemma",
+        "place": "근대 직업·지식인",
+        "role_matched": [
+          "근대 직업·지식인",
+          "도적·악당"
+        ],
+        "same_as_tsv": true,
+        "title": "장한몽",
+        "who": "은행 지점장으로 순애를 첩으로 삼으려 했으며 나중에 사기죄로 기소됨"
+      },
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "qwen",
+        "place": "왕실",
+        "role_matched": [
+          "왕실",
+          "양반·선비"
+        ],
+        "same_as_tsv": true,
+        "title": "졔환공",
+        "who": "로국(魯國)의 군주로, 공자규를 보호하다 제국과 전쟁을 벌임"
+      },
+      {
+        "kin": "",
+        "kin_matched": [],
+        "model": "qwen",
+        "place": "초월·종교",
+        "role_matched": [
+          "초월·종교",
+          "하인·예속"
+        ],
+        "same_as_tsv": true,
+        "title": "(연애승리)청춘의 한",
+        "who": "김정희(계월)를 보살피는 하녀"
+      },
+      {
+        "kin": "시댁",
+        "kin_matched": [
+          "시댁",
+          "형제·친척"
+        ],
+        "model": "gemma",
+        "place": "그 밖",
+        "role_matched": [],
+        "same_as_tsv": true,
+        "title": "안의셩",
+        "who": "김상현의 누이이자 박졍애의 시누이요요요요요요요요요"
+      }
+    ]
+  },
+  "rules_file": "rust_lang_study/c1c2/rules/ch_people.rules",
+  "trailing_space_changes_result": [],
+  "untrimmed_descriptions": 237
+}

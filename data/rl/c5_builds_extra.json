@@ -1,0 +1,7 @@
+{
+ "what": "third clean build of the default configuration in the working copy rust_lang_study/c5 (2026-12-24 17:40), compared with copies A (17:32) and B (17:34) of data/rl/c5_builds.json",
+ "cargo_build_without_target_flag": {"native_sha256_prefix": "86ed558d712ac031", "wasm_sha256_prefix": "666385c14d3a0a9e"},
+ "cargo_build_with_target_x86_64-unknown-linux-gnu": {"native_sha256_prefix": "af907aadd3238f80"},
+ "copies_A_and_B_native_sha256_prefix": "af907aadd3238f80",
+ "finding": "the path and the time do not matter; whether --target is given does: the crate disambiguator of c5k differs (CsmYGXfa8uqR without --target vs Csi7aHEVZkMCD with it), because cargo's metadata hash records the compile kind (host vs explicit target). The build command itself is part of what must be archived."
+}

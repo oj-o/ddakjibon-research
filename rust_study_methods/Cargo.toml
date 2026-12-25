@@ -1,0 +1,14 @@
+[package]
+name = "methods"
+version = "0.1.0"
+edition = "2024"
+description = "R4 of the Rust study: methods made practical by speed (RESULTS_RUST_METHODS.md). Standalone, outside the rust_study workspace."
+
+[dependencies]
+rayon = "1"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+debug = false

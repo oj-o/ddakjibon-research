@@ -1,0 +1,10 @@
+[package]
+name = "linfa_lr"
+version = "0.1.0"
+edition = "2024"
+description = "The dense boundary classifier with the linfa ecosystem crate (RESULTS_RUST.md, section 5)"
+
+[dependencies]
+linfa = "0.7"
+linfa-logistic = "0.7"
+ndarray = "0.15"

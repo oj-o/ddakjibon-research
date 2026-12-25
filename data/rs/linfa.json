@@ -1,0 +1,11 @@
+{
+ "task": "dense_1208 boundary classifier, the 5 folds of rs_bench k_logreg, C=1 (alpha=1), no class weights (linfa-logistic 0.7 has none)",
+ "linfa_seconds_5_folds_median": 0.1144,
+ "sklearn_unweighted_tol1e-10_seconds": 0.0380,
+ "max_abs_prob_diff": 7.9e-07,
+ "f1_macro": {"linfa": 0.8851, "sklearn": 0.8851},
+ "pitfall": "predict_probabilities returned the probability of label 0 here, not of label 1 as sklearn's predict_proba[:, 1]; found only by comparing",
+ "dependencies_in_tree": 51,
+ "clean_build_seconds_8_jobs": 7.2,
+ "rust_lines": 35
+}

@@ -3,5 +3,37 @@ __pycache__/
 *.py[cod]
 .env
 .env.*
-data/
 runs/
+.venv-*/
+# data: keep only small result files at the first level (json, md, hashes, pages); never the corpus, models or runs
+data/**
+!data/*/
+!data/*/*.json
+!data/*/*.md
+!data/*/*.sha256
+!data/*/index.html
+!data/*/page/
+!data/*/page/*
+!data/em/gpu.csv
+data/models/
+data/raw/
+data/processed/
+
+# no PDFs in the repo (user, 2026-12-25)
+*.pdf
+# local logs, keys, tunnels
+*.log
+*.pid
+*.out
+monitor_key*
+tunnel*
+data/control.log
+*.bak
+*.bak2
+target/
+output/archive_*/
+output/drive/
+output/chatlog/
+*.zip
+*.pt
+*.safetensors

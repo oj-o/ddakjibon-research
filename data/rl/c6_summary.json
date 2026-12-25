@@ -1,0 +1,377 @@
+{
+ "route1_candle": {
+  "eval": {
+   "books": 63,
+   "chars": 3346195,
+   "torch_fp32": 4.493355372119541,
+   "candle_fp32": 4.493358296877358,
+   "diff_mean": 2.9247578172686417e-06,
+   "max_abs_book_diff": 1.9978556403899006e-05,
+   "within_1e3": true,
+   "torch_bf16": 4.507591613117012,
+   "recorded_nv_models_bf16": 4.507585714285715,
+   "max_abs_bf16_vs_recorded": 4.999607064082312e-05,
+   "fp32_minus_bf16": -0.014236240997471228,
+   "seconds": {
+    "torch_fp32_b16": 20.51898095291108,
+    "torch_bf16_b48": 7.110491964034736,
+    "candle_fp32_b16": 44.807071069
+   }
+  },
+  "train": {
+   "steps": 300,
+   "loss_first": [
+    8.896907806396484,
+    8.896907806396484
+   ],
+   "loss_last": [
+    4.6917524337768555,
+    4.69175124168396
+   ],
+   "max_abs_loss_diff": 2.7418136596679688e-06,
+   "mean_last50": [
+    4.551625623703003,
+    4.551624873876571
+   ],
+   "max_abs_loss_diff_whole_batch_run": 2.384185791015625e-06,
+   "torch_runs_identical": false,
+   "torch_run_loss_diff": 9.5367431640625e-07,
+   "candle_runs_identical": true,
+   "candle_whole_batch_runs_identical": true,
+   "median_step_seconds": {
+    "torch": 0.05443450389429927,
+    "candle_micro4": 0.334852855,
+    "candle_whole_batch": 0.336180882
+   },
+   "torch_peak_gb": 4.426057216
+  }
+ },
+ "route2_cuda_kernels": {
+  "gboot_given_B500": {
+   "B": 500,
+   "bit_equal": 4500,
+   "cpu_seconds": 0.000685734,
+   "gpu_kernel_seconds": 0.002357942,
+   "max_abs_diff": 0.0,
+   "replicates": 4500
+  },
+  "gboot_B1e5_chunk10000": {
+   "tests": 243,
+   "replicates_bit_equal": 24300000,
+   "replicates": 24300000,
+   "counts_equal_cpu": true,
+   "max_abs_ci_vs_data_rs": 0.0,
+   "max_abs_p_vs_data_rs_seed1": 0.0,
+   "gpu": 0.485901422,
+   "cpu8": 0.440206149
+  },
+  "gboot_B1e5_chunk500": {
+   "replicates_bit_equal": 24300000,
+   "replicates": 24300000,
+   "counts_equal_cpu": true,
+   "gpu": 0.034217871,
+   "cpu8": 0.439160083
+  },
+  "gboot_B1e7_chunk10000": {
+   "counts_equal_cpu": true,
+   "gpu": 2.852464866,
+   "cpu8": 40.794257556,
+   "threads_gpu": 243000,
+   "tail_equal_data_rs": 243,
+   "tests": 243,
+   "max_abs_p_vs_data_rs": 0.0,
+   "max_abs_p_holm_vs_data_rs": 0.0,
+   "data_rs_cpu8_seconds": 40.26
+  },
+  "gboot_B1e7_chunk1000": {
+   "counts_equal_cpu": true,
+   "gpu": 2.553066731,
+   "cpu8": 41.339733782,
+   "threads_gpu": 2430000
+  },
+  "signflip_run": {
+   "scenarios": 20,
+   "reps": 400000,
+   "exact_p_bit_equal": 399987,
+   "mc_p_bit_equal": 400000,
+   "rejection_rates_equal": true,
+   "gpu": 0.35392824,
+   "cpu8": 21.822424218000002,
+   "rates_equal_data_rs": 20
+  },
+  "signflip_run_fmad_false": {
+   "scenarios": 20,
+   "reps": 400000,
+   "exact_p_bit_equal": 399991,
+   "mc_p_bit_equal": 400000,
+   "rejection_rates_equal": true,
+   "gpu": 0.3763240130000001,
+   "cpu8": 21.807550395999996
+  },
+  "signflip_exact": [
+   {
+    "cpu_equals_integer": true,
+    "cpu_hits": 364,
+    "cpu_seconds_1thread": 5.366e-05,
+    "equal": true,
+    "gpu_equals_integer": true,
+    "gpu_hits": 364,
+    "gpu_seconds": 2.6727e-05,
+    "integer_hits": 364,
+    "n": 16,
+    "p": 0.00555419921875,
+    "patterns": 65536
+   },
+   {
+    "cpu_equals_integer": true,
+    "cpu_hits": 25528,
+    "cpu_seconds_1thread": 0.000798192,
+    "equal": true,
+    "gpu_equals_integer": true,
+    "gpu_hits": 25528,
+    "gpu_seconds": 2.7104e-05,
+    "integer_hits": 25528,
+    "n": 20,
+    "p": 0.02434539794921875,
+    "patterns": 1048576
+   },
+   {
+    "cpu_equals_integer": true,
+    "cpu_hits": 2985960,
+    "cpu_seconds_1thread": 0.012789686,
+    "equal": true,
+    "gpu_equals_integer": true,
+    "gpu_hits": 2985960,
+    "gpu_seconds": 0.000196873,
+    "integer_hits": 2985960,
+    "n": 24,
+    "p": 0.1779770851135254,
+    "patterns": 16777216
+   },
+   {
+    "cpu_equals_integer": false,
+    "cpu_hits": 8569711,
+    "cpu_seconds_1thread": 0.204260899,
+    "equal": false,
+    "gpu_equals_integer": true,
+    "gpu_hits": 8569712,
+    "gpu_seconds": 0.002952427,
+    "integer_hits": 8569712,
+    "n": 28,
+    "p": 0.031924664974212646,
+    "patterns": 268435456
+   },
+   {
+    "cpu_equals_integer": true,
+    "cpu_hits": 333539638,
+    "cpu_seconds_1thread": 0.838258606,
+    "equal": true,
+    "gpu_equals_integer": true,
+    "gpu_hits": 333539638,
+    "gpu_seconds": 0.011622417,
+    "integer_hits": 333539638,
+    "n": 30,
+    "p": 0.3106329943984747,
+    "patterns": 1073741824
+   },
+   {
+    "cpu_equals_integer": false,
+    "cpu_hits": 12018481,
+    "cpu_seconds_1thread": 3.393490626,
+    "equal": false,
+    "gpu_equals_integer": true,
+    "gpu_hits": 12018482,
+    "gpu_seconds": 0.025992185,
+    "integer_hits": 12018482,
+    "n": 32,
+    "p": 0.0027982708998024464,
+    "patterns": 4294967296
+   }
+  ],
+  "gotoh": {
+   "P": 1832,
+   "L": 1000,
+   "cells": 1832000000.0,
+   "equal": 1832,
+   "warp_equal": 1832,
+   "gpu_kernel_seconds": 0.360471285,
+   "warp_kernel_seconds": 0.001418324,
+   "cpu_seconds": 0.548868612,
+   "cpu_ns_per_cell": 0.2996007707423581,
+   "gpu_ns_per_cell": 0.1967638018558952,
+   "warp_ns_per_cell": 0.0007741943231441048,
+   "data_rs_rust8_ns_per_cell_two_long_pairs": 1.128
+  },
+  "module_load": {
+   "cubin_bytes": 121396,
+   "load": [
+    {
+     "error": null,
+     "module": "cubin",
+     "ok": true,
+     "seconds": 0.002213635
+    },
+    {
+     "error": "DriverError(CUDA_ERROR_UNSUPPORTED_PTX_VERSION, \"the provided PTX was compiled with an unsupported toolchain.\")",
+     "module": "ptx_9.5_as_written",
+     "ok": false,
+     "seconds": 0.007485906
+    },
+    {
+     "error": null,
+     "module": "ptx_9.2_lowered",
+     "ok": true,
+     "seconds": 0.131306735
+    }
+   ],
+   "nvcc": [
+    {
+     "file": "c6.cubin",
+     "nvcc_seconds": 0.453
+    },
+    {
+     "file": "c6.ptx",
+     "nvcc_seconds": 0.316
+    }
+   ],
+   "ptx_bytes": 114549
+  }
+ },
+ "route3_wgpu": {
+  "adapter": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition | DiscreteGpu | Vulkan | driver NVIDIA 595.99.02",
+  "equal_cpu": 1832,
+  "P": 1832,
+  "runs_seconds": [
+   0.208629739,
+   0.207907597,
+   0.207697486
+  ],
+  "ns_per_cell": 0.11337199017467249,
+  "shader_compile_seconds": 0.012978422,
+  "init_seconds": 0.355635871,
+  "features": {
+   "f64": true,
+   "int64": true,
+   "i16": true,
+   "subgroup": true
+  }
+ },
+ "faults": {
+  "lm_faults": [
+   {
+    "case": "matmul with transposed weight forgotten (4x384 by 1152x384)",
+    "caught_at": "run time (Err)",
+    "error": "shape mismatch in matmul, lhs: [4, 384], rhs: [1152, 384]"
+   },
+   {
+    "case": "add f32 and u32",
+    "caught_at": "run time (Err)",
+    "error": "dtype mismatch in add, lhs: F32, rhs: U32"
+   },
+   {
+    "case": "narrow past the end (head split 6 heads x 70)",
+    "caught_at": "run time (Err)",
+    "error": "narrow invalid args start + len > dim_len: [4, 384], dim: 1, start: 0, len:420"
+   },
+   {
+    "case": "reshape to wrong element count",
+    "caught_at": "run time (Err)",
+    "error": "Shape mismatch, got buffer of size 1536 which is compatible with shape [4, 6, 63]"
+   },
+   {
+    "case": "softmax over wrong axis (valid shape: not an error)",
+    "caught_at": "not caught",
+    "error": null
+   },
+   {
+    "case": "index_select with f32 indices",
+    "caught_at": "run time (Err)",
+    "error": "index_select ids should be u8, u32, or i64, expected: U32, got: F32"
+   },
+   {
+    "case": "embedding index out of range (9999 of 4 rows)",
+    "caught_at": "run time (Err)",
+    "error": "DriverError(CUDA_ERROR_ASSERT, \"device-side assert triggered\")"
+   }
+  ],
+  "kern_faults": [
+   {
+    "case": "kernel name misspelt",
+    "result": "Some(DriverError(CUDA_ERROR_NOT_FOUND, \"named symbol not found\"))"
+   },
+   {
+    "case": "correct call",
+    "first_scores": [
+     -9,
+     -9,
+     -7,
+     -7
+    ],
+    "result": "launch None, sync None"
+   },
+   {
+    "case": "P and L swapped (same type)",
+    "result": "launch None, sync None",
+    "scores_equal_to_correct": false
+   },
+   {
+    "case": "P, L passed as i64 where the kernel takes int",
+    "first_scores": [
+     -9,
+     -9,
+     -7,
+     -7
+    ],
+    "result": "launch None, sync None",
+    "scores_equal_to_correct": true
+   }
+  ],
+  "wg_faults": [
+   {
+    "case": "i32 + u32 without a cast",
+    "caught_at": "run time, shader module creation (naga)",
+    "error": "Validation Error | Caused by: | In Device::create_shader_module | Shader '' validation error. Concrete error is available via `get_compilation_info`"
+   },
+   {
+    "case": "write to a read-only buffer",
+    "caught_at": "run time, shader module creation (naga)",
+    "error": "Validation Error | Caused by: | In Device::create_shader_module | Shader '' validation error. Concrete error is available via `get_compilation_info`"
+   },
+   {
+    "case": "f64 without enabling the feature",
+    "caught_at": "run time, shader module creation (naga)",
+    "error": "Validation Error | Caused by: | In Device::create_shader_module | Shader '' parsing error. Concrete error is available via `get_compilation_info`"
+   },
+   {
+    "case": "constant index out of bounds",
+    "caught_at": "run time, shader module creation (naga)",
+    "error": "Validation Error | Caused by: | In Device::create_shader_module | Shader '' validation error. Concrete error is available via `get_compilation_info`"
+   },
+   {
+    "case": "correct shader",
+    "caught_at": "not caught",
+    "error": null
+   }
+  ]
+ },
+ "measured": {
+  "peak_gpu_MiB": {
+   "candle_eval_batch16": 2084,
+   "candle_train_batch16_whole": 29540,
+   "candle_train_micro4": 8964,
+   "cuda_kernels_max": 744,
+   "wgpu_gotoh": 167,
+   "source": "nvidia-smi --query-compute-apps, own PID, every 0.5 s"
+  },
+  "build_seconds": {
+   "c6_lm_clean_incl_candle_and_kernels": 59.7,
+   "c6_kern_clean_after_lm": 3.3,
+   "c6_wg_clean_after_kern": 15.6,
+   "c6_lm_incremental": 0.78,
+   "c6_kern_incremental": 0.91,
+   "c6_wg_incremental": 0.5,
+   "c6_kern_after_editing_c6_cu": 2.17,
+   "source": "cargo build --release -j 8 into an empty target dir, crates in this order"
+  }
+ }
+}

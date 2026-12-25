@@ -1,0 +1,543 @@
+{
+ "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6\n",
+ "configs": {
+  "default": {
+   "A": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/a/c5",
+    "time": "2026-12-24 17:32:31",
+    "jobs": 8,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "af907aadd3238f8024766298a72fc72f27d88b9910d68bb000d1f9b15a5c9056",
+     "bytes": 607024,
+     "build_seconds": 0.7,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "666385c14d3a0a9e665039558f575223314132d218138942cc5f5ffa8ad72c34",
+     "bytes": 127745,
+     "build_seconds": 0.42,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "B": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/build_somewhere_else_with_a_longer_name/user/work/c5",
+    "time": "2026-12-24 17:34:19",
+    "jobs": 1,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "af907aadd3238f8024766298a72fc72f27d88b9910d68bb000d1f9b15a5c9056",
+     "bytes": 607024,
+     "build_seconds": 1.26,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "666385c14d3a0a9e665039558f575223314132d218138942cc5f5ffa8ad72c34",
+     "bytes": 127745,
+     "build_seconds": 0.91,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "same": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "portable_math": {
+   "A": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/a/c5",
+    "time": "2026-12-24 17:32:33",
+    "jobs": 8,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "70c76c914388908d8e79560c8530d1c81bbf0c9b504f8933c5525a961a0ca372",
+     "bytes": 623400,
+     "build_seconds": 1.18,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "459477034e6cfc3ede1a798f2388a2bec51dc55a71d1767449931c9d922e7ee3",
+     "bytes": 127286,
+     "build_seconds": 0.82,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "B": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/build_somewhere_else_with_a_longer_name/user/work/c5",
+    "time": "2026-12-24 17:34:21",
+    "jobs": 1,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "70c76c914388908d8e79560c8530d1c81bbf0c9b504f8933c5525a961a0ca372",
+     "bytes": 623400,
+     "build_seconds": 2.15,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "459477034e6cfc3ede1a798f2388a2bec51dc55a71d1767449931c9d922e7ee3",
+     "bytes": 127286,
+     "build_seconds": 1.64,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "same": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "portable_math_own_cargo_home": {
+   "A": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/a/c5",
+    "time": "2026-12-24 17:32:35",
+    "jobs": 8,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "5f127cb481ef0b0316db78defafa3331bc3517674f54d12f083aaea54be21514",
+     "bytes": 623400,
+     "build_seconds": 1.42,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "459477034e6cfc3ede1a798f2388a2bec51dc55a71d1767449931c9d922e7ee3",
+     "bytes": 127286,
+     "build_seconds": 0.82,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "B": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/build_somewhere_else_with_a_longer_name/user/work/c5",
+    "time": "2026-12-24 17:34:25",
+    "jobs": 1,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "1a7b8dc42a35e5c7ce2a6f8e0d1c0a84d0c23ae3201c12561323307cc9023e59",
+     "bytes": 623400,
+     "build_seconds": 2.41,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "459477034e6cfc3ede1a798f2388a2bec51dc55a71d1767449931c9d922e7ee3",
+     "bytes": 127286,
+     "build_seconds": 1.65,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "same": {
+    "native": false,
+    "wasm": true
+   }
+  },
+  "debuginfo": {
+   "A": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/a/c5",
+    "time": "2026-12-24 17:32:37",
+    "jobs": 8,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "4793ba0cf9827997d197c160dd688444732e94ad20e0d3e23102522bcd8457dd",
+     "bytes": 6120128,
+     "build_seconds": 0.9,
+     "path_hits": 1,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "0faa882f66ce161d2da0c443c4acdd15f251e3cf107370b9b365b515854705a7",
+     "bytes": 2836948,
+     "build_seconds": 0.53,
+     "path_hits": 1,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "B": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/build_somewhere_else_with_a_longer_name/user/work/c5",
+    "time": "2026-12-24 17:34:29",
+    "jobs": 1,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "519727bbba59bac322bf0859cfccaa442e78aafe63b0a78df048c7841306f370",
+     "bytes": 6120184,
+     "build_seconds": 1.62,
+     "path_hits": 1,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "000e09a097c8469d1c2f92e5107285c6eb57e750e7d4f2214e3a8fcb4bcbe841",
+     "bytes": 2837000,
+     "build_seconds": 1.19,
+     "path_hits": 1,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "same": {
+    "native": false,
+    "wasm": false
+   }
+  },
+  "debuginfo_remap": {
+   "A": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/a/c5",
+    "time": "2026-12-24 17:32:38",
+    "jobs": 8,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "08595b6c96f101068b7a443f0e654a2a8ed2b8ae3e858e70f18d5dee5d30f3b7",
+     "bytes": 6120088,
+     "build_seconds": 0.89,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "c2407e82f0d38acec5332bf32162b8f822060f61628220314f43319009d6c93e",
+     "bytes": 2836904,
+     "build_seconds": 0.54,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "B": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/build_somewhere_else_with_a_longer_name/user/work/c5",
+    "time": "2026-12-24 17:34:32",
+    "jobs": 1,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "08595b6c96f101068b7a443f0e654a2a8ed2b8ae3e858e70f18d5dee5d30f3b7",
+     "bytes": 6120088,
+     "build_seconds": 1.63,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "c2407e82f0d38acec5332bf32162b8f822060f61628220314f43319009d6c93e",
+     "bytes": 2836904,
+     "build_seconds": 1.19,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "same": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "own_cargo_home_remap": {
+   "A": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/a/c5",
+    "time": "2026-12-24 17:32:40",
+    "jobs": 8,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "f1d8a6b2731ded3ff21c005757b4b03bc9c7b3343d7fc8b6900f30d082f837f0",
+     "bytes": 623400,
+     "build_seconds": 1.32,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "459477034e6cfc3ede1a798f2388a2bec51dc55a71d1767449931c9d922e7ee3",
+     "bytes": 127286,
+     "build_seconds": 0.82,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "B": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/build_somewhere_else_with_a_longer_name/user/work/c5",
+    "time": "2026-12-24 17:34:35",
+    "jobs": 1,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "f1d8a6b2731ded3ff21c005757b4b03bc9c7b3343d7fc8b6900f30d082f837f0",
+     "bytes": 623400,
+     "build_seconds": 2.32,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "459477034e6cfc3ede1a798f2388a2bec51dc55a71d1767449931c9d922e7ee3",
+     "bytes": 127286,
+     "build_seconds": 1.67,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "same": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "cgu1": {
+   "A": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/a/c5",
+    "time": "2026-12-24 17:32:42",
+    "jobs": 8,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "6badccaaf2f4fc626d1db2575afd865bfe641e0a4b04a8dbd6971f1558347426",
+     "bytes": 592504,
+     "build_seconds": 0.91,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "ad6c2bcfbe6fbaf2714c5308a9499d59dd9ae4061b4f0df69752d0c83463cc84",
+     "bytes": 120069,
+     "build_seconds": 0.64,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "B": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/build_somewhere_else_with_a_longer_name/user/work/c5",
+    "time": "2026-12-24 17:34:39",
+    "jobs": 1,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "6badccaaf2f4fc626d1db2575afd865bfe641e0a4b04a8dbd6971f1558347426",
+     "bytes": 592504,
+     "build_seconds": 0.91,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "ad6c2bcfbe6fbaf2714c5308a9499d59dd9ae4061b4f0df69752d0c83463cc84",
+     "bytes": 120069,
+     "build_seconds": 0.64,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "same": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "lto_strip_abort": {
+   "A": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/a/c5",
+    "time": "2026-12-24 17:32:43",
+    "jobs": 8,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "a66864d3aebdb6db9a50c6cf8e6de76ba63e941800fcc43fb67bf3da03dd6006",
+     "bytes": 423528,
+     "build_seconds": 2.66,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "2c19db04c522fa069bc9546482554f4972f8b2600f213f976a467189cc390e18",
+     "bytes": 106596,
+     "build_seconds": 0.63,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "B": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/build_somewhere_else_with_a_longer_name/user/work/c5",
+    "time": "2026-12-24 17:34:40",
+    "jobs": 1,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "a66864d3aebdb6db9a50c6cf8e6de76ba63e941800fcc43fb67bf3da03dd6006",
+     "bytes": 423528,
+     "build_seconds": 2.67,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "2c19db04c522fa069bc9546482554f4972f8b2600f213f976a467189cc390e18",
+     "bytes": 106596,
+     "build_seconds": 0.64,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "same": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "toolchain_stable_vs_pinned": {
+   "A": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/a/c5",
+    "time": "2026-12-24 17:32:47",
+    "jobs": 8,
+    "toolchain": "1.97.1-x86_64-unknown-linux-gnu",
+    "native": {
+     "sha256": "af907aadd3238f8024766298a72fc72f27d88b9910d68bb000d1f9b15a5c9056",
+     "bytes": 607024,
+     "build_seconds": 0.68,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "666385c14d3a0a9e665039558f575223314132d218138942cc5f5ffa8ad72c34",
+     "bytes": 127745,
+     "build_seconds": 0.42,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "B": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/build_somewhere_else_with_a_longer_name/user/work/c5",
+    "time": "2026-12-24 17:34:44",
+    "jobs": 1,
+    "toolchain": "stable-x86_64-unknown-linux-gnu",
+    "native": {
+     "sha256": "af907aadd3238f8024766298a72fc72f27d88b9910d68bb000d1f9b15a5c9056",
+     "bytes": 607024,
+     "build_seconds": 1.27,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "666385c14d3a0a9e665039558f575223314132d218138942cc5f5ffa8ad72c34",
+     "bytes": 127745,
+     "build_seconds": 0.94,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "same": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "target_cpu_native": {
+   "A": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/a/c5",
+    "time": "2026-12-24 17:32:48",
+    "jobs": 8,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "c1abb8885dbfefc988e9e146e4f403e977858da7b415ecd8dd97add70a2916d3",
+     "bytes": 607128,
+     "build_seconds": 0.71,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "011d9b7a02da1855ca1cab353f0cef50b7d48d94eb1b43e71afb30244e68f7e4",
+     "bytes": 128796,
+     "build_seconds": 0.43,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "B": {
+    "path": "/tmp/claude-1000/s/790160340990/scratchpad/c5/rb/build_somewhere_else_with_a_longer_name/user/work/c5",
+    "time": "2026-12-24 17:34:46",
+    "jobs": 1,
+    "toolchain": "rust-toolchain.toml (1.97.1)",
+    "native": {
+     "sha256": "c1abb8885dbfefc988e9e146e4f403e977858da7b415ecd8dd97add70a2916d3",
+     "bytes": 607128,
+     "build_seconds": 1.32,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    },
+    "wasm": {
+     "sha256": "011d9b7a02da1855ca1cab353f0cef50b7d48d94eb1b43e71afb30244e68f7e4",
+     "bytes": 128796,
+     "build_seconds": 0.92,
+     "path_hits": 0,
+     "cargo_home_hits": 0,
+     "home_dir_hits": 0
+    }
+   },
+   "same": {
+    "native": true,
+    "wasm": true
+   }
+  }
+ },
+ "cross": {
+  "default_vs_portable_math": {
+   "native": false,
+   "wasm": false
+  },
+  "default_vs_portable_math_own_cargo_home": {
+   "native": false,
+   "wasm": false
+  },
+  "default_vs_debuginfo": {
+   "native": false,
+   "wasm": false
+  },
+  "default_vs_debuginfo_remap": {
+   "native": false,
+   "wasm": false
+  },
+  "default_vs_own_cargo_home_remap": {
+   "native": false,
+   "wasm": false
+  },
+  "default_vs_cgu1": {
+   "native": false,
+   "wasm": false
+  },
+  "default_vs_lto_strip_abort": {
+   "native": false,
+   "wasm": false
+  },
+  "default_vs_toolchain_stable_vs_pinned": {
+   "native": true,
+   "wasm": true
+  },
+  "default_vs_target_cpu_native": {
+   "native": false,
+   "wasm": false
+  }
+ }
+}

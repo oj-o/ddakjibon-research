@@ -1,0 +1,11 @@
+[package]
+name = "kernels"
+version = "0.1.0"
+edition = "2024"
+description = "Rust ports of the hot CPU kernels of the Ddakjibon analyses (RESULTS_RUST.md)"
+
+[features]
+unchecked = []   # inner loops of LCS and Fitch without bounds checks (compiler study)
+
+[dependencies]
+rayon = "1"

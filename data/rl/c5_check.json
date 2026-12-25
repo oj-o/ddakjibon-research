@@ -1,0 +1,665 @@
+{
+ "nat": {
+  "gboot": {
+   "tests": 241,
+   "bit_identical_to_python": {
+    "diff": 241,
+    "ci": 241,
+    "p": 241,
+    "tails": 241
+   },
+   "equal_to_people_json_rounded": {
+    "diff": 241,
+    "ci": 241,
+    "p": 241,
+    "p_holm": 240
+   },
+   "holm_tests": 240,
+   "both_decisions": 120,
+   "both_equal": 120,
+   "both_changed": [],
+   "replicate_fnv": "0x34562ec81aea9840"
+  },
+  "fitch": {
+   "best": true,
+   "length": true,
+   "ties": true,
+   "tops_equal": true,
+   "splits": {
+    "1,2": 300,
+    "0,1,2": 299,
+    "3,4": 300
+   },
+   "splits_equal": true,
+   "values": {
+    "length": 5140,
+    "ties": 1
+   }
+  },
+  "flat": {
+   "syllables": true,
+   "flat_u16_sha256": true,
+   "places_u32_sha256": true
+  }
+ },
+ "wasm": {
+  "gboot": {
+   "tests": 241,
+   "bit_identical_to_python": {
+    "diff": 241,
+    "ci": 241,
+    "p": 241,
+    "tails": 241
+   },
+   "equal_to_people_json_rounded": {
+    "diff": 241,
+    "ci": 241,
+    "p": 241,
+    "p_holm": 240
+   },
+   "holm_tests": 240,
+   "both_decisions": 120,
+   "both_equal": 120,
+   "both_changed": [],
+   "replicate_fnv": "0x34562ec81aea9840"
+  },
+  "fitch": {
+   "best": true,
+   "length": true,
+   "ties": true,
+   "tops_equal": true,
+   "splits": {
+    "1,2": 300,
+    "0,1,2": 299,
+    "3,4": 300
+   },
+   "splits_equal": true,
+   "values": {
+    "length": 5140,
+    "ties": 1
+   }
+  },
+  "flat": {
+   "syllables": true,
+   "flat_u16_sha256": true,
+   "places_u32_sha256": true
+  }
+ },
+ "native_vs_wasm_bytes_equal": {
+  "gboot": true,
+  "fitch": true,
+  "flat": true,
+  "fpprobe": false
+ },
+ "fpprobe": {
+  "exp": {
+   "n": 5000,
+   "nat_vs_wasm": {
+    "value_differ": 313,
+    "bits_differ": 313,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_pm_nat": {
+    "value_differ": 313,
+    "bits_differ": 313,
+    "max_ulp": 1
+   },
+   "wasm_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "wasm_vs_cpython": {
+    "value_differ": 313,
+    "bits_differ": 313,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_cpython": {
+    "value_differ": 313,
+    "bits_differ": 313,
+    "max_ulp": 1
+   },
+   "pm_wasm_vs_cpython": {
+    "value_differ": 313,
+    "bits_differ": 313,
+    "max_ulp": 1
+   }
+  },
+  "ln": {
+   "n": 5000,
+   "nat_vs_wasm": {
+    "value_differ": 157,
+    "bits_differ": 157,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_pm_nat": {
+    "value_differ": 157,
+    "bits_differ": 157,
+    "max_ulp": 1
+   },
+   "wasm_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 1000,
+    "max_ulp": 0
+   },
+   "wasm_vs_cpython": {
+    "value_differ": 157,
+    "bits_differ": 1157,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_cpython": {
+    "value_differ": 157,
+    "bits_differ": 1157,
+    "max_ulp": 1
+   },
+   "pm_wasm_vs_cpython": {
+    "value_differ": 157,
+    "bits_differ": 1157,
+    "max_ulp": 1
+   }
+  },
+  "sin": {
+   "n": 5000,
+   "nat_vs_wasm": {
+    "value_differ": 152,
+    "bits_differ": 152,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_pm_nat": {
+    "value_differ": 152,
+    "bits_differ": 152,
+    "max_ulp": 1
+   },
+   "wasm_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "wasm_vs_cpython": {
+    "value_differ": 152,
+    "bits_differ": 152,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_cpython": {
+    "value_differ": 152,
+    "bits_differ": 152,
+    "max_ulp": 1
+   },
+   "pm_wasm_vs_cpython": {
+    "value_differ": 152,
+    "bits_differ": 152,
+    "max_ulp": 1
+   }
+  },
+  "cos": {
+   "n": 5000,
+   "nat_vs_wasm": {
+    "value_differ": 141,
+    "bits_differ": 141,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_pm_nat": {
+    "value_differ": 141,
+    "bits_differ": 141,
+    "max_ulp": 1
+   },
+   "wasm_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "wasm_vs_cpython": {
+    "value_differ": 141,
+    "bits_differ": 141,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_cpython": {
+    "value_differ": 141,
+    "bits_differ": 141,
+    "max_ulp": 1
+   },
+   "pm_wasm_vs_cpython": {
+    "value_differ": 141,
+    "bits_differ": 141,
+    "max_ulp": 1
+   }
+  },
+  "tan": {
+   "n": 5000,
+   "nat_vs_wasm": {
+    "value_differ": 182,
+    "bits_differ": 182,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_pm_nat": {
+    "value_differ": 182,
+    "bits_differ": 182,
+    "max_ulp": 1
+   },
+   "wasm_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "wasm_vs_cpython": {
+    "value_differ": 182,
+    "bits_differ": 182,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_cpython": {
+    "value_differ": 182,
+    "bits_differ": 182,
+    "max_ulp": 1
+   },
+   "pm_wasm_vs_cpython": {
+    "value_differ": 182,
+    "bits_differ": 182,
+    "max_ulp": 1
+   }
+  },
+  "atan": {
+   "n": 5000,
+   "nat_vs_wasm": {
+    "value_differ": 142,
+    "bits_differ": 142,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_pm_nat": {
+    "value_differ": 142,
+    "bits_differ": 142,
+    "max_ulp": 1
+   },
+   "wasm_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "wasm_vs_cpython": {
+    "value_differ": 142,
+    "bits_differ": 142,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_cpython": {
+    "value_differ": 142,
+    "bits_differ": 142,
+    "max_ulp": 1
+   },
+   "pm_wasm_vs_cpython": {
+    "value_differ": 142,
+    "bits_differ": 142,
+    "max_ulp": 1
+   }
+  },
+  "cbrt_powf": {
+   "n": 5000,
+   "nat_vs_wasm": {
+    "value_differ": 353,
+    "bits_differ": 353,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_pm_nat": {
+    "value_differ": 353,
+    "bits_differ": 353,
+    "max_ulp": 1
+   },
+   "wasm_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 1000,
+    "max_ulp": 0
+   },
+   "wasm_vs_cpython": {
+    "value_differ": 353,
+    "bits_differ": 1353,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_cpython": {
+    "value_differ": 353,
+    "bits_differ": 1353,
+    "max_ulp": 1
+   },
+   "pm_wasm_vs_cpython": {
+    "value_differ": 353,
+    "bits_differ": 1353,
+    "max_ulp": 1
+   }
+  },
+  "ln_1p": {
+   "n": 5000,
+   "nat_vs_wasm": {
+    "value_differ": 2,
+    "bits_differ": 2,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_pm_nat": {
+    "value_differ": 2,
+    "bits_differ": 2,
+    "max_ulp": 1
+   },
+   "wasm_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 950,
+    "max_ulp": 0
+   },
+   "wasm_vs_cpython": {
+    "value_differ": 2,
+    "bits_differ": 952,
+    "max_ulp": 1
+   },
+   "pm_nat_vs_cpython": {
+    "value_differ": 2,
+    "bits_differ": 952,
+    "max_ulp": 1
+   },
+   "pm_wasm_vs_cpython": {
+    "value_differ": 2,
+    "bits_differ": 952,
+    "max_ulp": 1
+   }
+  },
+  "sqrt": {
+   "n": 5000,
+   "nat_vs_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "pm_nat_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 1000,
+    "max_ulp": 0
+   },
+   "nat_vs_pm_nat": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "wasm_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 1000,
+    "max_ulp": 0
+   },
+   "nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 1000,
+    "max_ulp": 0
+   },
+   "wasm_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 1000,
+    "max_ulp": 0
+   },
+   "pm_nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 1000,
+    "max_ulp": 0
+   },
+   "pm_wasm_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   }
+  },
+  "mul_add": {
+   "n": 5000,
+   "nat_vs_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "pm_nat_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_pm_nat": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "wasm_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "wasm_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "pm_nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "pm_wasm_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   }
+  },
+  "x*x-1": {
+   "n": 5000,
+   "nat_vs_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "pm_nat_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_pm_nat": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "wasm_vs_pm_wasm": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "wasm_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "pm_nat_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   },
+   "pm_wasm_vs_cpython": {
+    "value_differ": 0,
+    "bits_differ": 0,
+    "max_ulp": 0
+   }
+  },
+  "nan_bits": {
+   "cases": [
+    "0/0",
+    "-(0/0)",
+    "NaN+1",
+    "NaN*-1",
+    "inf-inf",
+    "abs(-NaN)",
+    "sqrt(0)*-1",
+    "NaN.min(1)",
+    "(0/0).max(1)"
+   ],
+   "nat": [
+    "0xfff8000000000000",
+    "0x7ff8000000000000",
+    "0x7ff8000000000000",
+    "0xfff8000000000000",
+    "0x7ff8000000000000",
+    "0x7ff8000000000000",
+    "0x8000000000000000",
+    "0x3ff0000000000000",
+    "0x3ff0000000000000"
+   ],
+   "wasm": [
+    "0xfff8000000000000",
+    "0x7ff8000000000000",
+    "0x7ff8000000000000",
+    "0xfff8000000000000",
+    "0x7ff8000000000000",
+    "0x7ff8000000000000",
+    "0x8000000000000000",
+    "0x3ff0000000000000",
+    "0x3ff0000000000000"
+   ],
+   "pm_nat": [
+    "0xfff8000000000000",
+    "0x7ff8000000000000",
+    "0x7ff8000000000000",
+    "0xfff8000000000000",
+    "0x7ff8000000000000",
+    "0x7ff8000000000000",
+    "0x8000000000000000",
+    "0x3ff0000000000000",
+    "0x3ff0000000000000"
+   ],
+   "pm_wasm": [
+    "0xfff8000000000000",
+    "0x7ff8000000000000",
+    "0x7ff8000000000000",
+    "0xfff8000000000000",
+    "0x7ff8000000000000",
+    "0x7ff8000000000000",
+    "0x8000000000000000",
+    "0x3ff0000000000000",
+    "0x3ff0000000000000"
+   ]
+  }
+ },
+ "times": {
+  "wasm": {
+   "gboot": {
+    "median": 0.254105574131012,
+    "runs": 5
+   },
+   "fitch": {
+    "median": 1.4379625039100647,
+    "runs": 5
+   },
+   "flat": {
+    "median": 0.14050221014022826,
+    "runs": 5
+   },
+   "fpprobe": {
+    "median": 0.0012510690689086913,
+    "runs": 1
+   }
+  },
+  "native": {
+   "gboot": {
+    "median": 0.12831258,
+    "runs": 5
+   },
+   "fitch": {
+    "median": 1.1900369610000001,
+    "runs": 5
+   },
+   "flat": {
+    "median": 0.127260177,
+    "runs": 5
+   },
+   "fpprobe": {
+    "median": 0.001095835,
+    "runs": 1
+   }
+  },
+  "node": "v18.19.1"
+ }
+}

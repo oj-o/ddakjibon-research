@@ -1,0 +1,32 @@
+[
+  {
+    "case": "kernel name misspelt",
+    "result": "Some(DriverError(CUDA_ERROR_NOT_FOUND, \"named symbol not found\"))"
+  },
+  {
+    "case": "correct call",
+    "first_scores": [
+      -9,
+      -9,
+      -7,
+      -7
+    ],
+    "result": "launch None, sync None"
+  },
+  {
+    "case": "P and L swapped (same type)",
+    "result": "launch None, sync None",
+    "scores_equal_to_correct": false
+  },
+  {
+    "case": "P, L passed as i64 where the kernel takes int",
+    "first_scores": [
+      -9,
+      -9,
+      -7,
+      -7
+    ],
+    "result": "launch None, sync None",
+    "scores_equal_to_correct": true
+  }
+]

@@ -1,0 +1,210 @@
+{
+ "python_load_seconds": 0.141,
+ "cases": [
+  {
+   "file": "b01_field.dq",
+   "exit": 1,
+   "codes": [
+    "error[D003]"
+   ],
+   "check_seconds": 7.4e-05,
+   "rendered": "error[D003]: 알 수 없는 필드 'pubisher'\n --> rust_lang_study/c3c4/queries/bad/b01_field.dq:4:6\n  |\n4 | from pubisher = \"新舊書林\"\n  |      ^^^^^^^^\n  = help: 'publisher'을(를) 뜻했는가?\n\nrust_lang_study/c3c4/queries/bad/b01_field.dq: 오류 1, 경고 0, 알림 0\n",
+   "python": {
+    "python": "[b for b in books if b[\"pubisher\"] == \"新舊書林\"]",
+    "outcome": "예외",
+    "value": "KeyError: 'pubisher'",
+    "seconds": 0.0,
+    "silent_variant": {
+     "code": "b.get(\"pubisher\") == \"新舊書林\"",
+     "books": 0
+    }
+   }
+  },
+  {
+   "file": "b02_type.dq",
+   "exit": 1,
+   "codes": [
+    "error[D004]"
+   ],
+   "check_seconds": 5e-05,
+   "rendered": "error[D004]: 형이 맞지 않다: 'year'은(는) 정수인데 문자열 \"1910\"와 견준다\n --> rust_lang_study/c3c4/queries/bad/b02_type.dq:4:14\n  |\n4 | from year >= \"1910\"\n  |              ^^^^^^\n  = help: 따옴표를 빼라: year >= 1910\n\nrust_lang_study/c3c4/queries/bad/b02_type.dq: 오류 1, 경고 0, 알림 0\n",
+   "python": {
+    "python": "b[\"year\"] >= \"1910\"",
+    "outcome": "예외",
+    "value": "TypeError: '>=' not supported between instances of 'int' and 'str'",
+    "seconds": 0.0
+   }
+  },
+  {
+   "file": "b03_enum.dq",
+   "exit": 1,
+   "codes": [
+    "error[D005]",
+    "warning[W108]"
+   ],
+   "check_seconds": 7e-05,
+   "rendered": "error[D005]: '신소설'은(는) 이 필드에 없는 값이다\n --> rust_lang_study/c3c4/queries/bad/b03_enum.dq:4:15\n  |\n4 | from series = \"신소설\"\n  |               ^^^^^^^^\n  = help: '신'을(를) 뜻했는가?\n\nwarning[W108]: 이 조건에 드는 책이 말뭉치에 한 권도 없다\n --> rust_lang_study/c3c4/queries/bad/b03_enum.dq:4:6\n  |\n4 | from series = \"신소설\"\n  |      ^^^^^^\n\nrust_lang_study/c3c4/queries/bad/b03_enum.dq: 오류 1, 경고 1, 알림 0\n",
+   "python": {
+    "python": "b[\"series\"] == \"신소설\"",
+    "outcome": "값",
+    "value": 0,
+    "seconds": 0.0
+   }
+  },
+  {
+   "file": "b04_shadow.dq",
+   "exit": 0,
+   "codes": [
+    "warning[W101]",
+    "warning[W101]"
+   ],
+   "check_seconds": 5.3e-05,
+   "rendered": "warning[W101]: \"순사보\"는 결코 걸리지 않는다: 앞의 \"순사\"(\"순사\")가 늘 먼저 걸린다\n --> rust_lang_study/c3c4/queries/bad/b04_shadow.dq:4:16\n  |\n4 | find any(\"순사\", \"순사보\", \"재판\", \"재판소\")\n  |                  ^^^^^^^^\n  = help: 긴 말을 앞에 두라: any(\"순사보\", \"순사\", …)\n\nwarning[W101]: \"재판소\"는 결코 걸리지 않는다: 앞의 \"재판\"(\"재판\")가 늘 먼저 걸린다\n --> rust_lang_study/c3c4/queries/bad/b04_shadow.dq:4:29\n  |\n4 | find any(\"순사\", \"순사보\", \"재판\", \"재판소\")\n  |                                    ^^^^^^^^\n  = help: 긴 말을 앞에 두라: any(\"재판소\", \"재판\", …)\n\nrust_lang_study/c3c4/queries/bad/b04_shadow.dq: 오류 0, 경고 2, 알림 0\n",
+   "python": {
+    "python": "re.findall(\"순사|순사보|재판|재판소\", text)",
+    "outcome": "값",
+    "value": {
+     "순사보_걸림": 0,
+     "순사보_실제": 0,
+     "재판소_걸림": 0,
+     "재판소_실제": 3
+    },
+    "seconds": 0.044
+   }
+  },
+  {
+   "file": "b05_layer.dq",
+   "exit": 0,
+   "codes": [
+    "warning[W103]",
+    "warning[W103]"
+   ],
+   "check_seconds": 0.000116,
+   "rendered": "warning[W103]: \"ᄒᆞ고\"는 plain 층위에서 찾을 수 없다: 'ᆞ'가 이 층위에 한 번도 나오지 않는다\n --> rust_lang_study/c3c4/queries/bad/b05_layer.dq:4:10\n  |\n4 | find any(\"ᄒᆞ고\", \"ᄉᆞ랑\")\n  |          ^^^^^\n  = help: kept 층위에서 찾아라\n\nwarning[W103]: \"ᄉᆞ랑\"는 plain 층위에서 찾을 수 없다: 'ᆞ'가 이 층위에 한 번도 나오지 않는다\n --> rust_lang_study/c3c4/queries/bad/b05_layer.dq:4:17\n  |\n4 | find any(\"ᄒᆞ고\", \"ᄉᆞ랑\")\n  |                 ^^^^^\n  = help: kept 층위에서 찾아라\n\nrust_lang_study/c3c4/queries/bad/b05_layer.dq: 오류 0, 경고 2, 알림 0\n",
+   "python": {
+    "python": "re.findall(\"ᄒᆞ고|ᄉᆞ랑\", b[\"plain\"])",
+    "outcome": "값",
+    "value": {
+     "plain": 0,
+     "kept": 78073
+    },
+    "seconds": 0.052
+   }
+  },
+  {
+   "file": "b06_years.dq",
+   "exit": 0,
+   "codes": [
+    "warning[W107]"
+   ],
+   "check_seconds": 5.2e-05,
+   "rendered": "warning[W107]: 발행년 조건이 모순이다: 1920 이상 1909 이하인 해는 없다\n --> rust_lang_study/c3c4/queries/bad/b06_years.dq:4:6\n  |\n4 | from year >= 1920 and year < 1910\n  |      ^^^^\n\nrust_lang_study/c3c4/queries/bad/b06_years.dq: 오류 0, 경고 1, 알림 0\n",
+   "python": {
+    "python": "1920 <= b[\"year\"] < 1910",
+    "outcome": "값",
+    "value": 0,
+    "seconds": 0.0
+   }
+  },
+  {
+   "file": "b07_corpus.dq",
+   "exit": 1,
+   "codes": [
+    "error[D011]"
+   ],
+   "check_seconds": 3.9e-05,
+   "rendered": "error[D011]: 이 질의는 다른 말뭉치에 대해 쓰였다: 질의 ec19bc1c41fa…, 지금 d79104d1ce29…\n --> rust_lang_study/c3c4/queries/bad/b07_corpus.dq:2:8\n  |\n2 | corpus \"data/rl/c4_corpus.jsonl\" sha256 \"ec19bc1c41faf90cfa2e507e8dd37521ab54e1798bb9d7fcc2ccdb886212c4e5\"\n  |        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  = help: 질의를 다시 검토하거나 그 말뭉치를 다시 만든다(scripts/rl_c4_export.py)\n\nrust_lang_study/c3c4/queries/bad/b07_corpus.dq: 오류 1, 경고 0, 알림 0\n",
+   "python": {
+    "python": "말뭉치 해시를 확인하는 코드가 따로 없으면 바뀐 말뭉치로 그냥 돈다",
+    "outcome": "검사 없음",
+    "value": null,
+    "seconds": null
+   }
+  },
+  {
+   "file": "b08_nolayer.dq",
+   "exit": 1,
+   "codes": [
+    "error[D002]"
+   ],
+   "check_seconds": 1.4e-05,
+   "rendered": "error[D002]: layer 문이 없다: 표기 층위는 해석 절차의 일부이므로 꼭 적는다\n --> rust_lang_study/c3c4/queries/bad/b08_nolayer.dq:1:1\n  |\n1 | # 표기 층위를 적지 않음\n  | ^\n  = help: layer kept | plain | key\n\nrust_lang_study/c3c4/queries/bad/b08_nolayer.dq: 오류 1, 경고 0, 알림 0\n",
+   "python": {
+    "python": "층위는 코드 속 변수 이름(b['kept'] 등)으로만 남고, 결과 파일에는 적히지 않는다",
+    "outcome": "검사 없음",
+    "value": null,
+    "seconds": null
+   }
+  },
+  {
+   "file": "b09_compat.dq",
+   "exit": 1,
+   "codes": [
+    "error[D009]"
+   ],
+   "check_seconds": 2e-05,
+   "rendered": "error[D009]: 'ㄷ'(U+3137)는 조합형 자모가 아니다\n --> rust_lang_study/c3c4/queries/bad/b09_compat.dq:4:11\n  |\n4 | find jamo(\"[ㄷㅌ][ㅑㅕㅛㅠ]\")\n  |           ^^^^^^^^^^^^^^^^^^\n  = help: 초성 U+1100…, 중성 U+1161…, 종성 U+11A8…을 쓴다. 예: jamo(\"[ᄃᄐ][ᅣᅧᅭᅲ]\")\n\nrust_lang_study/c3c4/queries/bad/b09_compat.dq: 오류 1, 경고 0, 알림 0\n",
+   "python": {
+    "python": "re.findall(\"[ㄷㅌ][ㅑㅕㅛㅠ]\", jamo_text)",
+    "outcome": "값",
+    "value": {
+     "호환자모": 0,
+     "조합형자모": 38269
+    },
+    "seconds": 3.904
+   }
+  },
+  {
+   "file": "b10_keydup.dq",
+   "exit": 0,
+   "codes": [
+    "note[N201]",
+    "warning[W102]",
+    "note[N201]"
+   ],
+   "check_seconds": 2.3e-05,
+   "rendered": "note[N201]: key 층위에서는 \"소져\" → \"소저\"로 찾는다\n --> rust_lang_study/c3c4/queries/bad/b10_keydup.dq:4:10\n  |\n4 | find any(\"소져\", \"소저\", \"의사\")\n  |          ^^^^^^\n\nwarning[W102]: \"소저\"는 key 층위에서 앞의 \"소져\"와 같은 말이 되어 셈에 더해지지 않는다\n --> rust_lang_study/c3c4/queries/bad/b10_keydup.dq:4:16\n  |\n4 | find any(\"소져\", \"소저\", \"의사\")\n  |                  ^^^^^^\n\nnote[N201]: key 층위에서는 \"의사\" → \"이사\"로 찾는다\n --> rust_lang_study/c3c4/queries/bad/b10_keydup.dq:4:22\n  |\n4 | find any(\"소져\", \"소저\", \"의사\")\n  |                          ^^^^^^\n\nrust_lang_study/c3c4/queries/bad/b10_keydup.dq: 오류 0, 경고 1, 알림 2\n",
+   "python": {
+    "python": "sum(b[\"key\"].count(flat(w)) for w in [\"소져\", \"소저\", \"의사\"])  # 흔한 버릇",
+    "outcome": "값",
+    "value": {
+     "낱말별_합": 23829,
+     "정규식_한번": 16897
+    },
+    "seconds": 0.047
+   }
+  },
+  {
+   "file": "b11_syntax.dq",
+   "exit": 1,
+   "codes": [
+    "error[D001]"
+   ],
+   "check_seconds": 1.5e-05,
+   "rendered": "error[D001]: ')'가 와야 하는데 파일 끝 이(가) 왔다\n --> rust_lang_study/c3c4/queries/bad/b11_syntax.dq:4:30\n  |\n4 | find near(any(\"순사\"), \"부인\", 30\n  |                                  ^\n\nrust_lang_study/c3c4/queries/bad/b11_syntax.dq: 오류 1, 경고 0, 알림 0\n",
+   "python": {
+    "python": "파이썬도 구문 오류는 실행 전에 잡는다(SyntaxError)",
+    "outcome": "실행 전",
+    "value": null,
+    "seconds": null
+   }
+  },
+  {
+   "file": "b12_var.dq",
+   "exit": 1,
+   "codes": [
+    "error[D007]",
+    "error[D010]",
+    "warning[W104]"
+   ],
+   "check_seconds": 2.1e-05,
+   "rendered": "error[D007]: 정의되지 않은 목록 'job'\n --> rust_lang_study/c3c4/queries/bad/b12_var.dq:5:10\n  |\n5 | find any(job)\n  |          ^^^\n  = help: 'jobs'을(를) 뜻했는가?\n\nerror[D010]: 알 수 없는 묶음 'seires'\n --> rust_lang_study/c3c4/queries/bad/b12_var.dq:6:7\n  |\n6 | group seires\n  |       ^^^^^^\n  = help: 'series'을(를) 뜻했는가?\n\nwarning[W104]: 목록 'jobs'를 정의하고 쓰지 않았다\n --> rust_lang_study/c3c4/queries/bad/b12_var.dq:4:5\n  |\n4 | let jobs = [\"순사\", \"의사\"]\n  |     ^^^^\n\nrust_lang_study/c3c4/queries/bad/b12_var.dq: 오류 2, 경고 1, 알림 0\n",
+   "python": {
+    "python": "re.findall(\"|\".join(job), t)  # jobs를 job으로",
+    "outcome": "예외",
+    "value": "NameError: name 'job' is not defined",
+    "seconds": 0.0
+   }
+  }
+ ]
+}

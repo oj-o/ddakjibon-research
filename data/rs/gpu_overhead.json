@@ -1,0 +1,16 @@
+{
+ "params": 13623168,
+ "batch16_ms": 0.075,
+ "tiny_step_ms_cpu_adamw": 89.703,
+ "aten_ops_per_step_cpu_adamw": 4770,
+ "tiny_fwd_bwd_ms": 22.121,
+ "aten_ops_fwd_bwd": 2382,
+ "python_op_dispatch_us": 1.48,
+ "dispatch_floor_fwd_bwd_ms": 3.53,
+ "fold_seconds_median": 1980,
+ "steps_per_fold_approx": 74720,
+ "gpu_step_ms_upper": 26.5,
+ "host_share_if_serial": 0.136,
+ "note_cpu_adamw": "CPU의 AdamW는 매개변수마다 연산을 따로 부른다(GPU에서는 fused=True로 몇 개). 그래서 tiny_step은 실제 산술이 섞인 위쪽 한계일 뿐이다.",
+ "note": "host_share_if_serial: 데이터+디스패치(연산 수 x 연산 하나 부르는 시간)를 GPU 한 걸음 시간으로 나눈 값. 비동기 실행이라 GPU가 기다리지 않으면 실제 손실은 0에 가깝다(nv_models 동안 GPU 사용률 97.6%)."
+}

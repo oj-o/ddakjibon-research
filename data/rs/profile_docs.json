@@ -1,0 +1,116 @@
+{
+ "docs": {
+  "total": 28.81,
+  "top": [
+   {
+    "fn": "genre_reuse.py:14:flat",
+    "calls": 738,
+    "tottime": 12.338,
+    "cumtime": 17.415,
+    "share": 0.428
+   },
+   {
+    "fn": "~:0:<method 'get' of 'dict' objects>",
+    "calls": 82187782,
+    "tottime": 4.399,
+    "cumtime": 4.399,
+    "share": 0.153
+   },
+   {
+    "fn": "openai_study.py:43:<genexpr>",
+    "calls": 33630692,
+    "tottime": 2.621,
+    "cumtime": 4.278,
+    "share": 0.091
+   },
+   {
+    "fn": "~:0:<method 'join' of 'str' objects>",
+    "calls": 4382,
+    "tottime": 2.561,
+    "cumtime": 7.959,
+    "share": 0.089
+   },
+   {
+    "fn": "~:0:<built-in method unicodedata.normalize>",
+    "calls": 6052,
+    "tottime": 1.634,
+    "cumtime": 1.634,
+    "share": 0.057
+   },
+   {
+    "fn": "~:0:<method 'append' of 'list' objects>",
+    "calls": 24347414,
+    "tottime": 1.22,
+    "cumtime": 1.22,
+    "share": 0.042
+   },
+   {
+    "fn": "~:0:<method 'sub' of 're.Pattern' objects>",
+    "calls": 13009,
+    "tottime": 1.173,
+    "cumtime": 1.173,
+    "share": 0.041
+   },
+   {
+    "fn": "dh_data.py:37:<genexpr>",
+    "calls": 15330205,
+    "tottime": 0.702,
+    "cumtime": 0.702,
+    "share": 0.024
+   },
+   {
+    "fn": "~:0:<built-in method builtins.chr>",
+    "calls": 12138473,
+    "tottime": 0.526,
+    "cumtime": 0.526,
+    "share": 0.018
+   },
+   {
+    "fn": "~:0:<built-in method builtins.ord>",
+    "calls": 15341820,
+    "tottime": 0.526,
+    "cumtime": 0.526,
+    "share": 0.018
+   },
+   {
+    "fn": "dh_data.py:35:<genexpr>",
+    "calls": 12137257,
+    "tottime": 0.417,
+    "cumtime": 0.417,
+    "share": 0.014
+   },
+   {
+    "fn": "dh_data.py:24:prepare",
+    "calls": 306,
+    "tottime": 0.169,
+    "cumtime": 28.481,
+    "share": 0.006
+   },
+   {
+    "fn": "~:0:<method 'findall' of 're.Pattern' objects>",
+    "calls": 918,
+    "tottime": 0.07,
+    "cumtime": 0.07,
+    "share": 0.002
+   },
+   {
+    "fn": "~:0:<built-in method _codecs.utf_8_decode>",
+    "calls": 13846,
+    "tottime": 0.069,
+    "cumtime": 0.069,
+    "share": 0.002
+   },
+   {
+    "fn": "decoder.py:343:raw_decode",
+    "calls": 8713,
+    "tottime": 0.062,
+    "cumtime": 0.062,
+    "share": 0.002
+   }
+  ],
+  "wall": 28.81,
+  "books": 306,
+  "syllables": 12097937,
+  "_seconds": 28.9
+ }
+}

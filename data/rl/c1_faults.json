@@ -1,0 +1,83 @@
+[
+ {
+  "name": "sex_out_of_enum",
+  "what": "성별 '남자'",
+  "python": {
+   "result": "no message",
+   "changed_numbers": {}
+  },
+  "rust": "parse error: unknown variant `남자`, expected one of `남`, `여`, `알 수 없음` at line 1 column 372"
+ },
+ {
+  "name": "side_synonym",
+  "what": "편 '주인공'",
+  "python": {
+   "result": "no message",
+   "changed_numbers": {
+    "centres": [
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "rust": "parse error: unknown variant `주인공`, expected one of `중심인물`, `돕는 편`, `해치는 편`, `양쪽 다 아님` at line 1 column 269"
+ },
+ {
+  "name": "tie_out_of_enum",
+  "what": "관계 종류 '원수'",
+  "python": {
+   "result": "no message",
+   "changed_numbers": {
+    "tie:부부": [
+     0.1667,
+     0.1111
+    ]
+   }
+  },
+  "rust": "parse error: unknown variant `원수`, expected one of `어버이와 자식`, `부부`, `첩과 남편`, `동기간`, `정혼·연인`, `친척`, `주인과 하인`, `군신`, `상관과 부하`, `스승과 제자`, `벗`, `도움`, `해침`, `전쟁 상대`, `기타` at line 1 column 1912"
+ },
+ {
+  "name": "extra_field",
+  "what": "인물에 'age' 필드",
+  "python": {
+   "result": "no message",
+   "changed_numbers": {}
+  },
+  "rust": "parse error: unknown field `age`, expected one of `name`, `who`, `sex`, `side` at line 1 column 279"
+ },
+ {
+  "name": "missing_field",
+  "what": "인물에 'side' 없음",
+  "python": {
+   "result": "KeyError: 'side' (run time, while building features)"
+  },
+  "rust": "parse error: missing field `side` at line 1 column 509"
+ },
+ {
+  "name": "empty_name",
+  "what": "빈 이름",
+  "python": {
+   "result": "no message",
+   "changed_numbers": {}
+  },
+  "rust": "parse error: name_empty: `name`이 비었다 at line 1 column 544"
+ },
+ {
+  "name": "target_missing",
+  "what": "관계의 b가 목록에 없음",
+  "python": {
+   "result": "no message",
+   "changed_numbers": {}
+  },
+  "rust": "link: target_missing: 인물 목록에 없는 이름: 양옹 부인"
+ },
+ {
+  "name": "untrimmed_name",
+  "what": "이름 끝 빈칸",
+  "python": {
+   "result": "no message",
+   "changed_numbers": {}
+  },
+  "rust": "parse error: name_untrimmed: `name` 앞뒤에 빈칸이 있다: \"양옹 \" at line 1 column 293"
+ }
+]

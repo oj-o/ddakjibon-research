@@ -1,0 +1,27 @@
+{
+ "prefix_chars": 6000,
+ "books": 303,
+ "kept_people_ties": {
+  "gemma": [
+   6.15,
+   3.47
+  ],
+  "qwen": [
+   5.63,
+   2.94
+  ]
+ },
+ "teacher_agreement_all": {
+  "name_jaccard": 0.6,
+  "tie_f1": 0.337
+ },
+ "teacher_agreement_fold0_test": {
+  "books": 63,
+  "name_jaccard": 0.616,
+  "tie_f1": 0.386
+ },
+ "bar_80pct": {
+  "name_jaccard": 0.48,
+  "tie_f1": 0.269
+ }
+}

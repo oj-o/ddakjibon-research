@@ -1,0 +1,60 @@
+[
+ {
+  "route": "1 candle",
+  "case": "cudarc build script does not know CUDA 13.5",
+  "stage": "cargo build (build script panic)",
+  "text": "Unsupported cuda toolkit version: 13.5",
+  "fix": "CUDARC_CUDA_VERSION=13040"
+ },
+ {
+  "route": "1 candle",
+  "case": "PTX ISA 9.5 (nvcc 13.5) on a CUDA 13.2 driver",
+  "stage": "run time, first kernel load (CUDA_ERROR_UNSUPPORTED_PTX_VERSION)",
+  "text": "the provided PTX was compiled with an unsupported toolchain.",
+  "fix": "NVCC=tools/nvcc-ptx92 (declared ISA lowered to 9.2)"
+ },
+ {
+  "route": "1 candle",
+  "case": "whole batch of 16 x 1024 in training",
+  "stage": "not an error: 29.5 GB peak, over the 20 GB rule",
+  "fix": "micro-batches of 4 (8.96 GB)"
+ },
+ {
+  "route": "2 cudarc",
+  "case": "CUDA type error in the kernel (double* to int*)",
+  "stage": "cargo build (nvcc in build.rs)",
+  "text": "bad.cu(1): error: a value of type \"double *\" cannot be used to initialize an entity of type \"int *\""
+ },
+ {
+  "route": "2 cudarc",
+  "case": "kernel argument borrowed by a closure that outlives it",
+  "stage": "cargo build (rustc E0597)",
+  "text": "borrowed value does not live long enough; argument requires that p32 is borrowed for 'static"
+ },
+ {
+  "route": "2 cudarc",
+  "case": "match arms of different type after launch()",
+  "stage": "cargo build (rustc E0308)"
+ },
+ {
+  "route": "2 cudarc",
+  "case": "host Vec without element type",
+  "stage": "cargo build (rustc E0282)"
+ },
+ {
+  "route": "3 wgpu",
+  "case": "i32 + u32 in WGSL, checked by naga in build.rs",
+  "stage": "cargo build (build script panic with naga diagnostic)",
+  "text": "= Operation Add can't work with [0] (of type Scalar(Scalar { kind: Sint, width: 4 })) and [1] (of type Scalar(Scalar { kind: Uint, width: 4 }))"
+ },
+ {
+  "route": "3 wgpu",
+  "case": "BufferView Result not unwrapped (wgpu 31 API)",
+  "stage": "cargo build (rustc E0308)"
+ },
+ {
+  "route": "3 wgpu",
+  "case": "pop_error_scope moved to a guard object (wgpu 31 API)",
+  "stage": "cargo build (rustc E0599)"
+ }
+]

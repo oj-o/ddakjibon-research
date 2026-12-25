@@ -1,0 +1,40 @@
+{
+  "seed": 1729,
+  "category": "추리탐정소설",
+  "document_count": 10,
+  "work_group_count": 9,
+  "split_document_counts": {
+    "train": 8,
+    "valid": 1,
+    "test": 1
+  },
+  "splits": {
+    "train": {
+      "documents": 8,
+      "works": [
+        "小說지킬과하이드",
+        "新小說구의산",
+        "셔해풍파",
+        "신랑의보쌈",
+        "신소셜단발녕",
+        "쌍옥뎍",
+        "우즁행인"
+      ],
+      "characters": 451013
+    },
+    "valid": {
+      "documents": 1,
+      "works": [
+        "지환당"
+      ],
+      "characters": 59270
+    },
+    "test": {
+      "documents": 1,
+      "works": [
+        "探偵冒險小說名金"
+      ],
+      "characters": 31841
+    }
+  }
+}

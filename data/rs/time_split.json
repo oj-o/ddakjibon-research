@@ -1,0 +1,478 @@
+{
+ "source": "data/timeline/timeline.json stages (12-16 22:18 ~ 12-23 15:24), data/queue.log, data/queue_cpu.log, data/em/gpu.csv",
+ "boundary_stalled_hours": 7.84,
+ "stages": [
+  {
+   "key": "add-1-external",
+   "title": "1. 외부 데이터 연결",
+   "kind": "download",
+   "hours": 0.15
+  },
+  {
+   "key": "add-3-gpu-1",
+   "title": "3-1. GPU 추가 학습 (seed 1)",
+   "kind": "gpu_train",
+   "hours": 2.196
+  },
+  {
+   "key": "add-2-api",
+   "title": "2. API 추가 분석 (누적 사용액, 상한 500)",
+   "kind": "api",
+   "hours": 0.082
+  },
+  {
+   "key": "add-4-paper",
+   "title": "4. 분석·논문 보완",
+   "kind": "waiting_writing",
+   "hours": 14.219
+  },
+  {
+   "key": "add-5-api",
+   "title": "5. 남은 크레딧 분석 (잔액 10.90달러)",
+   "kind": "api",
+   "hours": 0.015
+  },
+  {
+   "key": "add-3-gpu-2",
+   "title": "3-2. GPU 추가 학습 (seed 2)",
+   "kind": "gpu_train",
+   "hours": 2.194
+  },
+  {
+   "key": "add-3-gpu-3",
+   "title": "3-3. GPU 추가 학습 (seed 3)",
+   "kind": "gpu_train",
+   "hours": 2.205
+  },
+  {
+   "key": "open-0-fetch",
+   "title": "0. 모델 4종 내려받기",
+   "kind": "download",
+   "hours": 1.406
+  },
+  {
+   "key": "open-2-exaone",
+   "title": "2. EXAONE-4.5-33B 채점·대조",
+   "kind": "gpu_infer",
+   "hours": 1.419
+  },
+  {
+   "key": "open-4-qwen",
+   "title": "4. Qwen3.8-27B 채점·대조",
+   "kind": "gpu_infer",
+   "hours": 1.922
+  },
+  {
+   "key": "open-1-ministral",
+   "title": "1. Ministral-3-14B 채점·대조",
+   "kind": "gpu_infer",
+   "hours": 0.056
+  },
+  {
+   "key": "open-3-gemma",
+   "title": "3. Gemma-4-31B 채점·대조",
+   "kind": "gpu_infer",
+   "hours": 1.316
+  },
+  {
+   "key": "dh-1-embed",
+   "title": "1. 문장 임베딩 (KURE-v1)",
+   "kind": "gpu_infer",
+   "hours": 0.305
+  },
+  {
+   "key": "dh-4-neural",
+   "title": "4. 신경망 학습 (분류와 대조학습)",
+   "kind": "gpu_train",
+   "hours": 1.806
+  },
+  {
+   "key": "dh-2-learn",
+   "title": "2. 분류 학습과 교차검증",
+   "kind": "cpu_python",
+   "hours": 0.198
+  },
+  {
+   "key": "dh-3-map",
+   "title": "3. 군집, 화제, 관계망, 서사 곡선",
+   "kind": "cpu_python",
+   "hours": 0.012
+  },
+  {
+   "key": "genre-1-qwen",
+   "title": "5. 유형별 질문 (Qwen3.8-27B)",
+   "kind": "gpu_infer",
+   "hours": 4.457
+  },
+  {
+   "key": "genre-2-gemma",
+   "title": "6. 유형별 질문 (Gemma-4-31B)",
+   "kind": "gpu_infer",
+   "hours": 18.297
+  },
+  {
+   "key": "br-1-boundary",
+   "title": "1. 경계: 시기·발행처 통제, 지우기, 길이, 섞임",
+   "kind": "cpu_python",
+   "hours": 0.333
+  },
+  {
+   "key": "genre-3-gemma",
+   "title": "7. 근거 재판정 (Gemma-4-31B)",
+   "kind": "gpu_infer",
+   "hours": 0.163
+  },
+  {
+   "key": "genre-4-qwen",
+   "title": "8. 근거 재판정 (Qwen3.8-27B)",
+   "kind": "gpu_infer",
+   "hours": 0.148
+  },
+  {
+   "key": "dh-5-people-gemma",
+   "title": "9. 인물 관계 추출 (Gemma-4-31B)",
+   "kind": "gpu_infer",
+   "hours": 4.883
+  },
+  {
+   "key": "dh-6-people-qwen",
+   "title": "10. 인물 관계 추출 (Qwen3.8-27B)",
+   "kind": "gpu_infer",
+   "hours": 3.178
+  },
+  {
+   "key": "br-2-reuse",
+   "title": "2. 본문 재사용: 찾기, 관계, 방향, 이본 나무",
+   "kind": "cpu_python",
+   "hours": 0.122
+  },
+  {
+   "key": "nv-1-models",
+   "title": "1. 장르·시기·작품마다 따로 배우기",
+   "kind": "gpu_train",
+   "hours": 9.715
+  },
+  {
+   "key": "br-4-stemma",
+   "title": "4. 교감과 계보 (실질 이문·표기 이문)",
+   "kind": "cpu_python",
+   "hours": 0.001
+  },
+  {
+   "key": "br-3-semantic",
+   "title": "3. 고쳐 쓴 글 찾기 (의미 벡터)",
+   "kind": "gpu_infer",
+   "hours": 0.057
+  },
+  {
+   "key": "nv-2-read-qwen",
+   "title": "2. 서술 방식과 사회 (Qwen3.8-27B)",
+   "kind": "gpu_infer",
+   "hours": 16.529
+  },
+  {
+   "key": "nv-3-read-gemma",
+   "title": "3. 서술 방식과 사회 (Gemma-4-31B)",
+   "kind": "gpu_infer",
+   "hours": 30.921
+  },
+  {
+   "key": "nv-4-compare",
+   "title": "4. 언어모델 방식 비교",
+   "kind": "gpu_train",
+   "hours": 7.918
+  }
+ ],
+ "span_hours": 161.1,
+ "hours": {
+  "sum_by_kind": {
+   "download": 1.56,
+   "gpu_train": 26.03,
+   "api": 0.1,
+   "waiting_writing": 14.22,
+   "gpu_infer": 83.65,
+   "cpu_python": 0.67
+  },
+  "union_by_kind": {
+   "download": 1.56,
+   "gpu_train": 26.03,
+   "api": 0.1,
+   "waiting_writing": 14.22,
+   "gpu_infer": 67.28,
+   "cpu_python": 0.67
+  },
+  "gpu_union": 93.31,
+  "compute_union": 94.99,
+  "cpu_python_union": 0.67,
+  "cpu_python_not_overlapping_gpu": 0.12
+ },
+ "share": {
+  "gpu_of_compute": 0.9823,
+  "cpu_python_of_compute": 0.0071,
+  "cpu_python_critical_of_compute": 0.0013
+ },
+ "queue": {
+  "jobs": [
+   {
+    "script": "nv_models",
+    "kind": "gpu_train",
+    "state": "FAILED",
+    "seconds": 961,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_models",
+    "kind": "gpu_train",
+    "state": "done",
+    "seconds": 30915,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "br_semantic",
+    "kind": "gpu_infer",
+    "state": "done",
+    "seconds": 223,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 0,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 0,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 0,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 0,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 0,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 0,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 0,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 0,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "done",
+    "seconds": 121,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 7610,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 108,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 108,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "FAILED",
+    "seconds": 109,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "ml_compare",
+    "kind": "gpu_train",
+    "state": "FAILED",
+    "seconds": 21,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "ml_compare",
+    "kind": "gpu_train",
+    "state": "FAILED",
+    "seconds": 21,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "ml_compare",
+    "kind": "gpu_train",
+    "state": "FAILED",
+    "seconds": 21,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "ml_compare",
+    "kind": "gpu_train",
+    "state": "FAILED",
+    "seconds": 6210,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_read",
+    "kind": "gpu_infer",
+    "state": "done",
+    "seconds": 59413,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "nv_claims",
+    "kind": "cpu_python",
+    "state": "done",
+    "seconds": 25,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "ml_compare",
+    "kind": "gpu_train",
+    "state": "done",
+    "seconds": 28522,
+    "queue": "data/queue.log"
+   },
+   {
+    "script": "br_stemma",
+    "kind": "cpu_python",
+    "state": "done",
+    "seconds": 17,
+    "queue": "data/queue_cpu.log"
+   },
+   {
+    "script": "br_stemma",
+    "kind": "cpu_python",
+    "state": "done",
+    "seconds": 16,
+    "queue": "data/queue_cpu.log"
+   },
+   {
+    "script": "em_eval",
+    "kind": "cpu_python",
+    "state": "done",
+    "seconds": 90,
+    "queue": "data/queue_cpu.log"
+   },
+   {
+    "script": "em_monitor",
+    "kind": "cpu_python",
+    "state": "done",
+    "seconds": 13,
+    "queue": "data/queue_cpu.log"
+   },
+   {
+    "script": "em_after_nv",
+    "kind": "cpu_waiting",
+    "state": "done",
+    "seconds": 6014,
+    "queue": "data/queue_cpu.log"
+   },
+   {
+    "script": "em_monitor",
+    "kind": "cpu_python",
+    "state": "done",
+    "seconds": 13,
+    "queue": "data/queue_cpu.log"
+   }
+  ],
+  "by_kind": {
+   "gpu_train": {
+    "seconds": 66671,
+    "failed_seconds": 7234,
+    "jobs": 7
+   },
+   "gpu_infer": {
+    "seconds": 67692,
+    "failed_seconds": 7935,
+    "jobs": 15
+   },
+   "cpu_python": {
+    "seconds": 174,
+    "failed_seconds": 0,
+    "jobs": 6
+   },
+   "cpu_waiting": {
+    "seconds": 6014,
+    "failed_seconds": 0,
+    "jobs": 1
+   }
+  },
+  "cpu_python_share": 0.00129
+ },
+ "gpu_util_during_our_jobs": {
+  "nv_models": {
+   "samples": 116,
+   "mean_util": 97.6,
+   "median": 99.0,
+   "share_below_90": 0.009
+  },
+  "nv_read": {
+   "samples": 984,
+   "mean_util": 100.0,
+   "median": 100.0,
+   "share_below_90": 0.0
+  },
+  "ml_compare": {
+   "samples": 469,
+   "mean_util": 91.9,
+   "median": 100.0,
+   "share_below_90": 0.175
+  }
+ },
+ "amdahl": {
+  "s=2": 0.0006,
+  "s=5": 0.001,
+  "s=10": 0.0012,
+  "s=50": 0.0013,
+  "s=1000000000.0": 0.0013
+ },
+ "amdahl_if_all_cpu_on_path": {
+  "s=2": 0.0035,
+  "s=5": 0.0057,
+  "s=10": 0.0064,
+  "s=50": 0.007,
+  "s=1000000000.0": 0.0071
+ }
+}

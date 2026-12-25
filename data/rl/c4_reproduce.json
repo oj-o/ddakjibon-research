@@ -1,0 +1,101 @@
+{
+ "alone": [
+  {
+   "file": "q01.dq",
+   "files_in_dir": [
+    "data",
+    "q01.dq"
+   ],
+   "same_as_saved": true,
+   "same_twice": true
+  },
+  {
+   "file": "q02.dq",
+   "files_in_dir": [
+    "data",
+    "q02.dq"
+   ],
+   "same_as_saved": true,
+   "same_twice": true
+  },
+  {
+   "file": "q03.dq",
+   "files_in_dir": [
+    "data",
+    "q03.dq"
+   ],
+   "same_as_saved": true,
+   "same_twice": true
+  },
+  {
+   "file": "q04.dq",
+   "files_in_dir": [
+    "data",
+    "q04.dq"
+   ],
+   "same_as_saved": true,
+   "same_twice": true
+  },
+  {
+   "file": "q05.dq",
+   "files_in_dir": [
+    "data",
+    "q05.dq"
+   ],
+   "same_as_saved": true,
+   "same_twice": true
+  },
+  {
+   "file": "q06.dq",
+   "files_in_dir": [
+    "data",
+    "q06.dq"
+   ],
+   "same_as_saved": true,
+   "same_twice": true
+  },
+  {
+   "file": "q07.dq",
+   "files_in_dir": [
+    "data",
+    "q07.dq"
+   ],
+   "same_as_saved": true,
+   "same_twice": true
+  },
+  {
+   "file": "q08.dq",
+   "files_in_dir": [
+    "data",
+    "q08.dq"
+   ],
+   "same_as_saved": true,
+   "same_twice": true
+  },
+  {
+   "file": "q09.dq",
+   "files_in_dir": [
+    "data",
+    "q09.dq"
+   ],
+   "same_as_saved": true,
+   "same_twice": true
+  },
+  {
+   "file": "q10.dq",
+   "files_in_dir": [
+    "data",
+    "q10.dq"
+   ],
+   "same_as_saved": true,
+   "same_twice": true
+  }
+ ],
+ "all_same": true,
+ "tampered": {
+  "changed": "첫 '순사' 한 곳을 '숸사'로",
+  "exit": 2,
+  "stdout_bytes": 0,
+  "message": "error[D011]: 이 질의는 다른 말뭉치에 대해 쓰였다: 질의 d79104d1ce29…, 지금 f20a93183887…\n --> q01.dq:2:8\n  |\n2 | corpus \"data/rl/c4_corpus.jsonl\" sha256 \"d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040\"\n  |        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  = help: 질의를 다시 검토하거나 그 말뭉치를 다시 만든다(scripts/rl_c4_export.py)\n\n검사를 통과하지 못해 실행하지 않는다\n"
+ }
+}

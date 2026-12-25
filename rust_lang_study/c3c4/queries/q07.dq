@@ -1,0 +1,8 @@
+# Q7. 이본 대조: 춘향전 계열 각 판의 아래아 비율. 같은 이야기라도 판마다 표기가 다른가.
+corpus "data/rl/c4_corpus.jsonl" sha256 "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040"
+name "Q7 춘향전 계열 판별 아래아"
+layer kept
+from kin = "춘향전"
+find jamo("ᆞ")
+group kin, title
+show count, total, rate

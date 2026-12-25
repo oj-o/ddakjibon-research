@@ -1,0 +1,37 @@
+[
+  {
+    "case": "matmul with transposed weight forgotten (4x384 by 1152x384)",
+    "caught_at": "run time (Err)",
+    "error": "shape mismatch in matmul, lhs: [4, 384], rhs: [1152, 384]"
+  },
+  {
+    "case": "add f32 and u32",
+    "caught_at": "run time (Err)",
+    "error": "dtype mismatch in add, lhs: F32, rhs: U32"
+  },
+  {
+    "case": "narrow past the end (head split 6 heads x 70)",
+    "caught_at": "run time (Err)",
+    "error": "narrow invalid args start + len > dim_len: [4, 384], dim: 1, start: 0, len:420"
+  },
+  {
+    "case": "reshape to wrong element count",
+    "caught_at": "run time (Err)",
+    "error": "Shape mismatch, got buffer of size 1536 which is compatible with shape [4, 6, 63]"
+  },
+  {
+    "case": "softmax over wrong axis (valid shape: not an error)",
+    "caught_at": "not caught",
+    "error": null
+  },
+  {
+    "case": "index_select with f32 indices",
+    "caught_at": "run time (Err)",
+    "error": "index_select ids should be u8, u32, or i64, expected: U32, got: F32"
+  },
+  {
+    "case": "embedding index out of range (9999 of 4 rows)",
+    "caught_at": "run time (Err)",
+    "error": "DriverError(CUDA_ERROR_ASSERT, \"device-side assert triggered\")"
+  }
+]

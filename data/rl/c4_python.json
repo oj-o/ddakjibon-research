@@ -1,0 +1,808 @@
+{
+ "corpus_sha256": "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040",
+ "all_same": true,
+ "queries": [
+  {
+   "file": "q01.dq",
+   "name": "Q1 근대 직업어 · 인쇄 표기(kept) · 고대 대 신",
+   "python_s": 0.0272,
+   "matches": 1688,
+   "same_walk": true,
+   "same_compiled": true,
+   "python_sha256": "b8f14376def45859d0bee3f5e7a6dafd3ec0f0be926d3810e8cec09b07701055",
+   "rust_sha256": "b8f14376def45859d0bee3f5e7a6dafd3ec0f0be926d3810e8cec09b07701055",
+   "result": {
+    "name": "Q1 근대 직업어 · 인쇄 표기(kept) · 고대 대 신",
+    "layer": "kept",
+    "corpus_sha256": "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040",
+    "query_sha256": "6072064fd51c9894f0153c7da7b017fb622899205ed780c335b6170f3b770b10",
+    "books_selected": 300,
+    "matches": 1688,
+    "groups": [
+     {
+      "key": [
+       "고대"
+      ],
+      "count": 380,
+      "books": 98,
+      "total": 157,
+      "chars": 7833619,
+      "rate": "0.485"
+     },
+     {
+      "key": [
+       "신"
+      ],
+      "count": 1308,
+      "books": 116,
+      "total": 143,
+      "chars": 6335167,
+      "rate": "2.064"
+     }
+    ],
+    "examples": []
+   }
+  },
+  {
+   "file": "q02.dq",
+   "name": "Q2 근대 직업어 · 납작 표기(key) · 고대 대 신",
+   "python_s": 0.0594,
+   "matches": 16057,
+   "same_walk": true,
+   "same_compiled": true,
+   "python_sha256": "5d2c5344e236cb484d41fab4ea4e9c2cd22ce305bf6e284032d96575d92fb0e7",
+   "rust_sha256": "5d2c5344e236cb484d41fab4ea4e9c2cd22ce305bf6e284032d96575d92fb0e7",
+   "result": {
+    "name": "Q2 근대 직업어 · 납작 표기(key) · 고대 대 신",
+    "layer": "key",
+    "corpus_sha256": "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040",
+    "query_sha256": "554c39f5b509a06d2543c7744c9a5e9ac9381d530b50355ebb4818ff387251df",
+    "books_selected": 300,
+    "matches": 16057,
+    "groups": [
+     {
+      "key": [
+       "고대"
+      ],
+      "count": 8263,
+      "books": 154,
+      "total": 157,
+      "chars": 6532256,
+      "rate": "12.649"
+     },
+     {
+      "key": [
+       "신"
+      ],
+      "count": 7794,
+      "books": 142,
+      "total": 143,
+      "chars": 5322986,
+      "rate": "14.642"
+     }
+    ],
+    "examples": []
+   }
+  },
+  {
+   "file": "q03.dq",
+   "name": "Q3 경찰·재판어 near 여성 지칭어(30음절) · 고대 대 신",
+   "python_s": 0.0534,
+   "matches": 63,
+   "same_walk": true,
+   "same_compiled": true,
+   "python_sha256": "eddc9d051cdde2a9332d5851229fd7890f55b167692ba2fdfeb0cf68322a8071",
+   "rust_sha256": "eddc9d051cdde2a9332d5851229fd7890f55b167692ba2fdfeb0cf68322a8071",
+   "result": {
+    "name": "Q3 경찰·재판어 near 여성 지칭어(30음절) · 고대 대 신",
+    "layer": "kept",
+    "corpus_sha256": "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040",
+    "query_sha256": "0e771681f891a3b646f4ae4f17dba6ddf184b874757326c6aaade2b501aec2e4",
+    "books_selected": 300,
+    "matches": 63,
+    "groups": [
+     {
+      "key": [
+       "고대"
+      ],
+      "count": 6,
+      "books": 5,
+      "total": 157,
+      "chars": 7833619,
+      "rate": "0.007"
+     },
+     {
+      "key": [
+       "신"
+      ],
+      "count": 57,
+      "books": 25,
+      "total": 143,
+      "chars": 6335167,
+      "rate": "0.089"
+     }
+    ],
+    "examples": [
+     {
+      "id": "18960",
+      "title": "(大活悲劇)永遠의 사랑",
+      "at": 11184,
+      "context": "왓다밧쓰탐졍은수십명【경관】을인솔하고도착하야회"
+     },
+     {
+      "id": "18960",
+      "title": "(大活悲劇)永遠의 사랑",
+      "at": 11971,
+      "context": "엿다그러나이집주위를【경관】이포위하고잇슴으로나"
+     },
+     {
+      "id": "18813",
+      "title": "강상루",
+      "at": 98411,
+      "context": "나되야불문곡직ᄒᆞ고【경찰】셔로ᄯᅱ여드러와피뭇"
+     }
+    ]
+   }
+  },
+  {
+   "file": "q04.dq",
+   "name": "Q4 구개음화 이전 표기 [ᄃᄐ][ᅣᅧᅭᅲ] · 고대 대 신",
+   "python_s": 1.7129,
+   "matches": 38269,
+   "same_walk": true,
+   "same_compiled": true,
+   "python_sha256": "b1ece220fa854cb16f01069d6bb455db593be2346bdffaa2a01685e0545b49d5",
+   "rust_sha256": "b1ece220fa854cb16f01069d6bb455db593be2346bdffaa2a01685e0545b49d5",
+   "result": {
+    "name": "Q4 구개음화 이전 표기 [ᄃᄐ][ᅣᅧᅭᅲ] · 고대 대 신",
+    "layer": "kept",
+    "corpus_sha256": "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040",
+    "query_sha256": "a40ceb435a4156f656058314c09a9102c5e92e88ecf6cb94ba4c09710d8dbab4",
+    "books_selected": 300,
+    "matches": 38269,
+    "groups": [
+     {
+      "key": [
+       "고대"
+      ],
+      "count": 24894,
+      "books": 157,
+      "total": 157,
+      "chars": 7833619,
+      "rate": "31.778"
+     },
+     {
+      "key": [
+       "신"
+      ],
+      "count": 13375,
+      "books": 142,
+      "total": 143,
+      "chars": 6335167,
+      "rate": "21.112"
+     }
+    ],
+    "examples": []
+   }
+  },
+  {
+   "file": "q05.dq",
+   "name": "Q5 아래아 ᆞ · 10년 단위",
+   "python_s": 1.9123,
+   "matches": 1092458,
+   "same_walk": true,
+   "same_compiled": true,
+   "python_sha256": "6630bcab3a9a55c4cfdeabe6a1567e788f6fc1fcb8e3661ff5490786e31c486e",
+   "rust_sha256": "6630bcab3a9a55c4cfdeabe6a1567e788f6fc1fcb8e3661ff5490786e31c486e",
+   "result": {
+    "name": "Q5 아래아 ᆞ · 10년 단위",
+    "layer": "kept",
+    "corpus_sha256": "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040",
+    "query_sha256": "6fa5550733360d61b8c8b66640945bbfc2725abda4cffbd69e843a37775cd0dc",
+    "books_selected": 305,
+    "matches": 1092458,
+    "groups": [
+     {
+      "key": [
+       "1900"
+      ],
+      "count": 9962,
+      "books": 4,
+      "total": 4,
+      "chars": 119842,
+      "rate": "831.261"
+     },
+     {
+      "key": [
+       "1910"
+      ],
+      "count": 829966,
+      "books": 216,
+      "total": 216,
+      "chars": 10467657,
+      "rate": "792.886"
+     },
+     {
+      "key": [
+       "1920"
+      ],
+      "count": 252528,
+      "books": 79,
+      "total": 82,
+      "chars": 3753722,
+      "rate": "672.740"
+     },
+     {
+      "key": [
+       "1930"
+      ],
+      "count": 2,
+      "books": 1,
+      "total": 3,
+      "chars": 99612,
+      "rate": "0.200"
+     }
+    ],
+    "examples": []
+   }
+  },
+  {
+   "file": "q06.dq",
+   "name": "Q6 ㅅ계 합용병서 [ᄭᄯᄲ] · 큰 발행처 다섯",
+   "python_s": 0.6896,
+   "matches": 51427,
+   "same_walk": true,
+   "same_compiled": true,
+   "python_sha256": "a63064afbd3c13fd3a0075091b73c73b0a4d3a19edaad15fcf48d33d38d96794",
+   "rust_sha256": "a63064afbd3c13fd3a0075091b73c73b0a4d3a19edaad15fcf48d33d38d96794",
+   "result": {
+    "name": "Q6 ㅅ계 합용병서 [ᄭᄯᄲ] · 큰 발행처 다섯",
+    "layer": "kept",
+    "corpus_sha256": "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040",
+    "query_sha256": "1a315ff99d1b77d5a6ca6e3d4c963c8c9bda228826a5d42b95bc31650809e8cc",
+    "books_selected": 121,
+    "matches": 51427,
+    "groups": [
+     {
+      "key": [
+       "博文書館"
+      ],
+      "count": 15775,
+      "books": 30,
+      "total": 30,
+      "chars": 1431718,
+      "rate": "110.182"
+     },
+     {
+      "key": [
+       "唯一書館"
+      ],
+      "count": 7286,
+      "books": 18,
+      "total": 18,
+      "chars": 721196,
+      "rate": "101.026"
+     },
+     {
+      "key": [
+       "德興書林"
+      ],
+      "count": 6024,
+      "books": 15,
+      "total": 15,
+      "chars": 744131,
+      "rate": "80.953"
+     },
+     {
+      "key": [
+       "新舊書林"
+      ],
+      "count": 15836,
+      "books": 43,
+      "total": 43,
+      "chars": 1886520,
+      "rate": "83.942"
+     },
+     {
+      "key": [
+       "朝鮮書館"
+      ],
+      "count": 6506,
+      "books": 15,
+      "total": 15,
+      "chars": 903007,
+      "rate": "72.048"
+     }
+    ],
+    "examples": []
+   }
+  },
+  {
+   "file": "q07.dq",
+   "name": "Q7 춘향전 계열 판별 아래아",
+   "python_s": 0.0562,
+   "matches": 25198,
+   "same_walk": true,
+   "same_compiled": true,
+   "python_sha256": "e32f8b3e4b0f280e76d78beee3dd371ae96156ef38007b9d8d44eb38bb7cbe57",
+   "rust_sha256": "e32f8b3e4b0f280e76d78beee3dd371ae96156ef38007b9d8d44eb38bb7cbe57",
+   "result": {
+    "name": "Q7 춘향전 계열 판별 아래아",
+    "layer": "kept",
+    "corpus_sha256": "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040",
+    "query_sha256": "00632f8c0f4f07e20a70abd6ee9aa91301e08b034731e62896a4e89b89cc79e6",
+    "books_selected": 8,
+    "matches": 25198,
+    "groups": [
+     {
+      "key": [
+       "춘향전",
+       "(懸吐)漢文春香傳"
+      ],
+      "count": 1,
+      "books": 1,
+      "total": 1,
+      "chars": 4269,
+      "rate": "2.342"
+     },
+     {
+      "key": [
+       "춘향전",
+       "(션한문)츈향젼"
+      ],
+      "count": 3194,
+      "books": 1,
+      "total": 1,
+      "chars": 58871,
+      "rate": "542.542"
+     },
+     {
+      "key": [
+       "춘향전",
+       "(신역)별츈향가"
+      ],
+      "count": 2622,
+      "books": 1,
+      "total": 1,
+      "chars": 40750,
+      "rate": "643.435"
+     },
+     {
+      "key": [
+       "춘향전",
+       "(윤리소설)광한루"
+      ],
+      "count": 2103,
+      "books": 1,
+      "total": 1,
+      "chars": 38475,
+      "rate": "546.588"
+     },
+     {
+      "key": [
+       "춘향전",
+       "(특별)무쌍츈향젼"
+      ],
+      "count": 6346,
+      "books": 1,
+      "total": 1,
+      "chars": 92663,
+      "rate": "684.847"
+     },
+     {
+      "key": [
+       "춘향전",
+       "(특별)옥즁화"
+      ],
+      "count": 3149,
+      "books": 1,
+      "total": 1,
+      "chars": 50784,
+      "rate": "620.077"
+     },
+     {
+      "key": [
+       "춘향전",
+       "신옥즁가인"
+      ],
+      "count": 2943,
+      "books": 1,
+      "total": 1,
+      "chars": 49236,
+      "rate": "597.733"
+     },
+     {
+      "key": [
+       "춘향전",
+       "증수 춘향전"
+      ],
+      "count": 4840,
+      "books": 1,
+      "total": 1,
+      "chars": 69056,
+      "rate": "700.880"
+     }
+    ],
+    "examples": []
+   }
+  },
+  {
+   "file": "q08.dq",
+   "name": "Q8 근대 문물어 · 신소설 유형별",
+   "python_s": 0.0125,
+   "matches": 1500,
+   "same_walk": true,
+   "same_compiled": true,
+   "python_sha256": "039b5016ebc22cbe7bac0e8be6adf69f6676a2df55c7423094e022d404bd7a94",
+   "rust_sha256": "039b5016ebc22cbe7bac0e8be6adf69f6676a2df55c7423094e022d404bd7a94",
+   "result": {
+    "name": "Q8 근대 문물어 · 신소설 유형별",
+    "layer": "kept",
+    "corpus_sha256": "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040",
+    "query_sha256": "b93adc66c6b184153c9f8aa7cecdf07021fad5c93bfaaa0f7fde0ebb7b8fffd7",
+    "books_selected": 143,
+    "matches": 1500,
+    "groups": [
+     {
+      "key": [
+       "계몽·사회·세태"
+      ],
+      "count": 310,
+      "books": 16,
+      "total": 20,
+      "chars": 702807,
+      "rate": "4.410"
+     },
+     {
+      "key": [
+       "고전 가정·가문·윤리"
+      ],
+      "count": 3,
+      "books": 2,
+      "total": 4,
+      "chars": 210616,
+      "rate": "0.142"
+     },
+     {
+      "key": [
+       "고전 애정·혼사"
+      ],
+      "count": 0,
+      "books": 0,
+      "total": 2,
+      "chars": 74381,
+      "rate": "0.000"
+     },
+     {
+      "key": [
+       "기행·전쟁 기록(비소설)"
+      ],
+      "count": 0,
+      "books": 0,
+      "total": 2,
+      "chars": 74941,
+      "rate": "0.000"
+     },
+     {
+      "key": [
+       "신소설 가정"
+      ],
+      "count": 728,
+      "books": 39,
+      "total": 46,
+      "chars": 2373019,
+      "rate": "3.067"
+     },
+     {
+      "key": [
+       "신소설 애정·혼사"
+      ],
+      "count": 80,
+      "books": 7,
+      "total": 16,
+      "chars": 615363,
+      "rate": "1.300"
+     },
+     {
+      "key": [
+       "역사·연의·실기"
+      ],
+      "count": 1,
+      "books": 1,
+      "total": 2,
+      "chars": 124012,
+      "rate": "0.080"
+     },
+     {
+      "key": [
+       "연애 비극·1920년대 대중소설"
+      ],
+      "count": 131,
+      "books": 7,
+      "total": 14,
+      "chars": 529716,
+      "rate": "2.473"
+     },
+     {
+      "key": [
+       "영웅·군담(창작)"
+      ],
+      "count": 3,
+      "books": 1,
+      "total": 4,
+      "chars": 152013,
+      "rate": "0.197"
+     },
+     {
+      "key": [
+       "우화·설화·교훈 모음"
+      ],
+      "count": 46,
+      "books": 7,
+      "total": 8,
+      "chars": 321309,
+      "rate": "1.431"
+     },
+     {
+      "key": [
+       "추리·범죄·모험·복수"
+      ],
+      "count": 196,
+      "books": 15,
+      "total": 21,
+      "chars": 1049450,
+      "rate": "1.867"
+     },
+     {
+      "key": [
+       "판소리계"
+      ],
+      "count": 0,
+      "books": 0,
+      "total": 2,
+      "chars": 57045,
+      "rate": "0.000"
+     },
+     {
+      "key": [
+       "환상·몽유·신마"
+      ],
+      "count": 2,
+      "books": 1,
+      "total": 2,
+      "chars": 50495,
+      "rate": "0.396"
+     }
+    ],
+    "examples": []
+   }
+  },
+  {
+   "file": "q09.dq",
+   "name": "Q9 연애·자유결혼어 · 10년 단위",
+   "python_s": 0.0112,
+   "matches": 1296,
+   "same_walk": true,
+   "same_compiled": true,
+   "python_sha256": "9397c402119b56450d35bc24e26dbabb95ec2a55ae0cee622019942d320b08ec",
+   "rust_sha256": "9397c402119b56450d35bc24e26dbabb95ec2a55ae0cee622019942d320b08ec",
+   "result": {
+    "name": "Q9 연애·자유결혼어 · 10년 단위",
+    "layer": "kept",
+    "corpus_sha256": "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040",
+    "query_sha256": "d2a744d9709a36f6eb3ce163dfd347ef6b5f9721bf6f1da7e41f1a6c61c0629f",
+    "books_selected": 142,
+    "matches": 1296,
+    "groups": [
+     {
+      "key": [
+       "1900"
+      ],
+      "count": 13,
+      "books": 2,
+      "total": 4,
+      "chars": 119842,
+      "rate": "1.084"
+     },
+     {
+      "key": [
+       "1910"
+      ],
+      "count": 470,
+      "books": 66,
+      "total": 83,
+      "chars": 3727364,
+      "rate": "1.260"
+     },
+     {
+      "key": [
+       "1920"
+      ],
+      "count": 729,
+      "books": 45,
+      "total": 53,
+      "chars": 2401827,
+      "rate": "3.035"
+     },
+     {
+      "key": [
+       "1930"
+      ],
+      "count": 84,
+      "books": 2,
+      "total": 2,
+      "chars": 68864,
+      "rate": "12.197"
+     }
+    ],
+    "examples": []
+   }
+  },
+  {
+   "file": "q10.dq",
+   "name": "Q10 고대 총서 안의 경찰·재판어 · 책별 상위 12",
+   "python_s": 0.0139,
+   "matches": 64,
+   "same_walk": true,
+   "same_compiled": true,
+   "python_sha256": "acbb6f850e4cfb6c518e7194adcb2fd85555d3aca1ecfb3863f959b1f587a4c7",
+   "rust_sha256": "acbb6f850e4cfb6c518e7194adcb2fd85555d3aca1ecfb3863f959b1f587a4c7",
+   "result": {
+    "name": "Q10 고대 총서 안의 경찰·재판어 · 책별 상위 12",
+    "layer": "kept",
+    "corpus_sha256": "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040",
+    "query_sha256": "c110c25fbaaf340b973f560cde9afef16ff55ef44f80023134d7fbc7501e0796",
+    "books_selected": 157,
+    "matches": 64,
+    "groups": [
+     {
+      "key": [
+       "(소설)도화원"
+      ],
+      "count": 27,
+      "books": 1,
+      "total": 1,
+      "chars": 70217,
+      "rate": "3.845"
+     },
+     {
+      "key": [
+       "홍루지전"
+      ],
+      "count": 13,
+      "books": 1,
+      "total": 1,
+      "chars": 55852,
+      "rate": "2.327"
+     },
+     {
+      "key": [
+       "홍루지"
+      ],
+      "count": 11,
+      "books": 1,
+      "total": 1,
+      "chars": 31074,
+      "rate": "3.539"
+     },
+     {
+      "key": [
+       "(륜리소셜)진대방젼"
+      ],
+      "count": 3,
+      "books": 1,
+      "total": 1,
+      "chars": 28183,
+      "rate": "1.064"
+     },
+     {
+      "key": [
+       "(무쌍언문)삼국지"
+      ],
+      "count": 3,
+      "books": 1,
+      "total": 4,
+      "chars": 544847,
+      "rate": "0.055"
+     },
+     {
+      "key": [
+       "일만군 열하토벌긔"
+      ],
+      "count": 2,
+      "books": 1,
+      "total": 1,
+      "chars": 30748,
+      "rate": "0.650"
+     },
+     {
+      "key": [
+       "(삼국풍진)졔갈량"
+      ],
+      "count": 1,
+      "books": 1,
+      "total": 1,
+      "chars": 80007,
+      "rate": "0.124"
+     },
+     {
+      "key": [
+       "(일세명장)쟝백뎐"
+      ],
+      "count": 1,
+      "books": 1,
+      "total": 1,
+      "chars": 41791,
+      "rate": "0.239"
+     },
+     {
+      "key": [
+       "(특별)무쌍츈향젼"
+      ],
+      "count": 1,
+      "books": 1,
+      "total": 1,
+      "chars": 92663,
+      "rate": "0.107"
+     },
+     {
+      "key": [
+       "미인도"
+      ],
+      "count": 1,
+      "books": 1,
+      "total": 1,
+      "chars": 41429,
+      "rate": "0.241"
+     },
+     {
+      "key": [
+       "쥬원장창업실긔"
+      ],
+      "count": 1,
+      "books": 1,
+      "total": 1,
+      "chars": 66847,
+      "rate": "0.149"
+     },
+     {
+      "key": [
+       "(原本諺吐)玉樓夢"
+      ],
+      "count": 0,
+      "books": 0,
+      "total": 3,
+      "chars": 139203,
+      "rate": "0.000"
+     }
+    ],
+    "examples": [
+     {
+      "id": "18175",
+      "title": "(소설)도화원",
+      "at": 20077,
+      "context": "ᄭᅡ지ᄂᆡ혀노흔고로【경관】은의심업시왕ᄌᆞ룡을"
+     },
+     {
+      "id": "18175",
+      "title": "(소설)도화원",
+      "at": 20138,
+      "context": "짐작ᄒᆞ고잡혀오더니【경관】이불너듸려심문을ᄒᆞ"
+     },
+     {
+      "id": "18175",
+      "title": "(소설)도화원",
+      "at": 20155,
+      "context": "심문을ᄒᆞᄂᆞᆫᄃᆡ【경관】셩명이무어왕왕ᄌᆞ룡"
+     },
+     {
+      "id": "18175",
+      "title": "(소설)도화원",
+      "at": 20436,
+      "context": "다겨우ᄒᆞᄂᆞᆫ말이【경관】이ᄉᆡᆼ각ᄒᆡ보시오"
+     }
+    ]
+   }
+  }
+ ]
+}

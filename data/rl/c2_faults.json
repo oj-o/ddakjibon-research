@@ -1,0 +1,158 @@
+[
+ {
+  "name": "empty_alt",
+  "what": "첫 범주 끝에 '|'가 하나 더",
+  "python": {
+   "result": "ran without any message",
+   "when": "never",
+   "changed": 6950,
+   "changed_examples": [
+    [
+     "천상 뇌우맡은 선관이었으나 죄를 짓고 두꺼비 모습으로 하계에 내려온 인물",
+     "초월·종교",
+     "근대 직업·지식인"
+    ],
+    [
+     "전라도 영암에 사는 80세의 가난한 어부",
+     "서민·빈민",
+     "근대 직업·지식인"
+    ],
+    [
+     "양옹의 부인으로 둑겁이를 자식처럼 아낀 노파",
+     "서민·빈민",
+     "근대 직업·지식인"
+    ]
+   ]
+  },
+  "rust": {
+   "exit": 1,
+   "output": "error[R010]: 빈 대안이다(글자열이 없다)\n --> rust_lang_study/c1c2/rules/bad/empty_alt.rules:15:78\n   |\n15 |   | 변호사 | 판사 | 검사 | 목사 | 배우 | 음악가 | 사무원 | 졸업 | 학교 | 전도 | 간호 | 직공 | 공장 | 기생충 |\n   |                                                                                                              ^\n  = help: `| |`나 줄 끝의 `|`를 지운다\nerror: 1개의 오류로 규칙 파일을 컴파일하지 못했다\n"
+  }
+ },
+ {
+  "name": "unclosed",
+  "what": "왕실의 뒤 조건 괄호를 닫지 않음",
+  "python": {
+   "result": "re.error: missing ), unterminated subpattern at position 34",
+   "when": "run time (first call of place(), after the data are loaded)"
+  },
+  "rust": {
+   "exit": 1,
+   "output": "error[R003]: `{`를 닫는 `}`가 없다\n --> rust_lang_study/c1c2/rules/bad/unclosed.rules:16:63\n   |\n16 | \"왕실\" = 왕자 | 공주 | 왕비 | 황후 | 태자 | 세자 | 황제 | 임금 | 국왕 | {opt 가-힣}왕{then 으로|이다|이자|의|$|\" \" | 천자 | 텬자 | 대왕 | 군주\n   |                                                                                      ^\nerror: 1개의 오류로 규칙 파일을 컴파일하지 못했다\n"
+  }
+ },
+ {
+  "name": "directive_typo",
+  "what": "앞 글자 조건의 철자 오류",
+  "python": {
+   "result": "re.error: unknown extension ?<주 at position 1",
+   "when": "run time (first call of place(), after the data are loaded)"
+  },
+  "rust": {
+   "exit": 1,
+   "output": "error[R009]: 모르는 지시어 `{nt}`\n --> rust_lang_study/c1c2/rules/bad/directive_typo.rules:28:11\n   |\n28 | \"도적·악당\" = {nt 주}도적 | 강도 | 악한 | 사기 | 불한당 | 무뢰 | 협잡 | 건달 | 깡패\n   |               ^^^\n  = help: 쓸 수 있는 것: {opt a-b}, {not X}, {then a|b|$|\" \"}\nerror: 1개의 오류로 규칙 파일을 컴파일하지 못했다\n"
+  }
+ },
+ {
+  "name": "space_in_word",
+  "what": "'학생'을 '학 생'으로",
+  "python": {
+   "result": "ran without any message",
+   "when": "never",
+   "changed": 35,
+   "changed_examples": [
+    [
+     "동경에서 장병텬과 강명화를 공격했던 류학생들",
+     "근대 직업·지식인",
+     "그 밖"
+    ],
+    [
+     "연애 문제로 출학당한 사학년 학생",
+     "근대 직업·지식인",
+     "그 밖"
+    ],
+    [
+     "백은희와 연애하다 함께 출학당한 남학생",
+     "근대 직업·지식인",
+     "그 밖"
+    ]
+   ]
+  },
+  "rust": {
+   "exit": 1,
+   "output": "error[R005]: 대안 안에 빈칸이 있다\n --> rust_lang_study/c1c2/rules/bad/space_in_word.rules:14:17\n   |\n14 | \"근대 직업·지식인\" = 학 생 | 유학 | 의학 | 박사 | 교사 | 교장 | 의사 | 기자 | 신문 | 은행 | 회사 | 사장 | 지배인 | 순사 | 경찰 | 형사 | 탐정\n   |                         ^^\n  = help: 빈칸을 글자로 쓰려면 \" \"처럼 따옴표 안에 쓴다\nerror: 1개의 오류로 규칙 파일을 컴파일하지 못했다\n"
+  }
+ },
+ {
+  "name": "duplicate_category",
+  "what": "'무장'의 이름을 '고관·벼슬'로",
+  "python": {
+   "result": "ran without any message",
+   "when": "never",
+   "changed": 500,
+   "changed_examples": [
+    [
+     "놀부를 벌하기 위해 나타난 장수",
+     "무장",
+     "고관·벼슬"
+    ],
+    [
+     "주인공이자 대원수가 된 인물라라라라라라라라라라라라라라라라라라라라라라라라라",
+     "무장",
+     "고관·벼슬"
+    ],
+    [
+     "장풍운이 물리친 적국의 장수",
+     "무장",
+     "고관·벼슬"
+    ]
+   ]
+  },
+  "rust": {
+   "exit": 1,
+   "output": "error[R002]: 범주 \"고관·벼슬\"가 같은 묶음에 두 번 있다(처음은 22째 줄)\n --> rust_lang_study/c1c2/rules/bad/duplicate_category.rules:24:1\n   |\n24 | \"고관·벼슬\" = 장수 | 장군 | 대원수 | 원수로 | 병사 | 군사 | 대장 | 부장 | 선봉\n   | ^^^^^^^^^^^\n  = help: 처음 걸린 범주가 이기므로 둘째 정의는 영원히 쓰이지 않는다. 하나로 합친다\nerror: 1개의 오류로 규칙 파일을 컴파일하지 못했다\n"
+  }
+ },
+ {
+  "name": "unknown_input",
+  "what": "입력 이름 철자 오류(own → owen)",
+  "python": {
+   "result": "not run: a misspelled function name (owen) would raise NameError at the first call of place()",
+   "when": "run time (inferred, not run)"
+  },
+  "rust": {
+   "exit": 1,
+   "output": "error[R012]: 입력 `owen`을 모른다\n --> rust_lang_study/c1c2/rules/bad/unknown_input.rules:13:15\n   |\n13 | set ROLE from owen default \"그 밖\"\n   |               ^^^^\n  = help: `raw`나 앞에서 정의한 strip(own)을 쓴다\nerror: 1개의 오류로 규칙 파일을 컴파일하지 못했다\n"
+  }
+ },
+ {
+  "name": "reorder",
+  "what": "'기생·화류'를 맨 앞으로",
+  "python": {
+   "result": "ran without any message",
+   "when": "never",
+   "changed": 8,
+   "changed_examples": [
+    [
+     "진주의 유명한 기생이자 유만의 정혼자 및 최유만의 연인요, 나중에 간호부",
+     "근대 직업·지식인",
+     "기생·화류"
+    ],
+    [
+     "리공과 인연을 맺는 천상의 선녀이자 기생",
+     "초월·종교",
+     "기생·화류"
+    ],
+    [
+     "리공과 인연을 맺는 천상의 선녀이자 기생",
+     "초월·종교",
+     "기생·화류"
+    ]
+   ]
+  },
+  "rust": {
+   "exit": 0,
+   "output": "warning[W003]: `기생충`(\"근대 직업·지식인\")는 영원히 판정을 내지 못한다: 이것에 걸리는 글은 모두 앞 범주 \"기생·화류\"의 `기생`에 먼저 걸린다\n --> rust_lang_study/c1c2/rules/bad/reorder.rules:16:73\n   |\n16 |   | 변호사 | 판사 | 검사 | 목사 | 배우 | 음악가 | 사무원 | 졸업 | 학교 | 전도 | 간호 | 직공 | 공장 | 기생충\n   |                                                                                                      ^^^^^^\nwarning[W006]: `{opt 가-힣}`는 아무 효과가 없다: 찾기(search)에서는 앞 글자가 있든 없든 `왕`만 있으면 걸린다\n --> rust_lang_study/c1c2/rules/bad/reorder.rules:17:53\n   |\n17 | \"왕실\" = 왕자 | 공주 | 왕비 | 황후 | 태자 | 세자 | 황제 | 임금 | 국왕 | {opt 가-힣}왕{then 으로|이다|이자|의|$|\" \"} | 천자 | 텬자 | 대왕 | 군주\n   |                                                                         ^^^^^^^^^^^^^^^\nwarning[W007]: 뒤 조건 `의`는 strip `own`이 '…의' 덩어리를 지운 뒤에 보므로, `왕의` 뒤에 빈칸이나 끝이 오면 걸리지 않는다\n --> rust_lang_study/c1c2/rules/bad/reorder.rules:17:53\n   |\n17 | \"왕실\" = 왕자 | 공주 | 왕비 | 황후 | 태자 | 세자 | 황제 | 임금 | 국왕 | {opt 가-힣}왕{then 으로|이다|이자|의|$|\" \"} | 천자 | 텬자 | 대왕 | 군주\n   |                                                                         ^^^^^^^^^^^^^^^\nwarning[W008]: `[가-힣]?왕(?:으로|이다|이자|의|$| )`는 `용왕` 안에 들어 있지만 앞뒤 조건 때문에 늘 함께 걸리지는 않는다: 어떤 앞뒤 글자에서는 앞 범주 \"왕실\"가 이기고 어떤 데서는 뒤 범주 \"초월·종교\"가 이긴다\n --> rust_lang_study/c1c2/rules/bad/reorder.rules:17:53\n   |\n17 | \"왕실\" = 왕자 | 공주 | 왕비 | 황후 | 태자 | 세자 | 황제 | 임금 | 국왕 | {opt 가-힣}왕{then 으로|이다|이자|의|$|\" \"} | 천자 | 텬자 | 대왕 | 군주\n   |                                                                         ^^^^^^^^^^^^^^^\nwarning[W003]: `재상가`(\"양반·선비\")는 영원히 판정을 내지 못한다: 이것에 걸리는 글은 모두 앞 범주 \"고관·벼슬\"의 `재상`에 먼저 걸린다\n --> rust_lang_study/c1c2/rules/bad/reorder.rules:26:66\n   |\n26 | \"양반·선비\" = 선비 | 양반 | 진사 | 생원 | 처사 | 학자 | 도령 | 소저 | 소져 | 공자 | 명문 | 재상가 | 사대부\n   |                                                                                            ^^^^^^\nwarning[W005]: 앞 범주 \"시댁\"의 `시누이`에 걸리는 글은 모두 뒤 범주 \"형제·친척\"의 `누이`에도 걸린다: 순서가 바뀌면 모두 뒤 범주로 간다\n --> rust_lang_study/c1c2/rules/bad/reorder.rules:34:22\n   |\n34 | \"시댁\" = 시어머니 | 시아버지 | 시누이 | 시댁 | 시부모 | 싀\n   |                                ^^^^^^\nwarning[W002]: `외삼촌`에 걸리는 글은 모두 같은 범주의 `삼촌`에도 걸린다: 지워도 결과가 같다\n --> rust_lang_study/c1c2/rules/bad/reorder.rules:35:66\n   |\n35 | \"형제·친척\" = 형 | 아우 | 동생 | 삼촌 | 숙부 | 조카 | 친척 | 사촌 | 오라비 | 누이 | 동서 | 외삼촌\n   |                                                                                            ^^^^^^\nnote: 글자를 나눠 가질 수 있는 대안 쌍(N001) 202개는 목록을 줄였다(data/rl/c2_static.json)\ncompiled 2 sets, 16 rules, 205 alternatives in 2.53 ms; 7 warnings\n"
+  }
+ }
+]

@@ -1,0 +1,966 @@
+{
+ "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+ "cpu": "Intel(R) Core(TM) Ultra 9 285",
+ "variants": {
+  "O0": {
+   "settings": {
+    "opt": "0",
+    "lto": "false",
+    "cgu": "16",
+    "panic": "unwind",
+    "native": false,
+    "unchecked": false
+   },
+   "clean_build_s": 1.64,
+   "incremental_build_s": 0.45,
+   "binary_bytes": 3747592,
+   "kernels": {
+    "flat": {
+     "median": 0.18268,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 4.72987,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.9311,
+     "equal": true
+    },
+    "detect": {
+     "median": 5.83072,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 7.97421,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.52133,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.01789,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 12.96038,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.37049,
+     "equal": true
+    }
+   }
+  },
+  "O1": {
+   "settings": {
+    "opt": "1",
+    "lto": "false",
+    "cgu": "16",
+    "panic": "unwind",
+    "native": false,
+    "unchecked": false
+   },
+   "clean_build_s": 2.28,
+   "incremental_build_s": 1.05,
+   "binary_bytes": 1248720,
+   "kernels": {
+    "flat": {
+     "median": 0.05986,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.06944,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.14544,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.77721,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.48362,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.0253,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00602,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.72916,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.04241,
+     "equal": true
+    }
+   }
+  },
+  "O2": {
+   "settings": {
+    "opt": "2",
+    "lto": "false",
+    "cgu": "16",
+    "panic": "unwind",
+    "native": false,
+    "unchecked": false
+   },
+   "clean_build_s": 2.83,
+   "incremental_build_s": 1.41,
+   "binary_bytes": 1225016,
+   "kernels": {
+    "flat": {
+     "median": 0.05099,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.03638,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.14218,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.75181,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.40369,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.03659,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00592,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.72617,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.03995,
+     "equal": true
+    }
+   }
+  },
+  "O3 (cargo release 기본)": {
+   "settings": {
+    "opt": "3",
+    "lto": "false",
+    "cgu": "16",
+    "panic": "unwind",
+    "native": false,
+    "unchecked": false
+   },
+   "clean_build_s": 2.81,
+   "incremental_build_s": 1.39,
+   "binary_bytes": 1187752,
+   "kernels": {
+    "flat": {
+     "median": 0.05344,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.04769,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.13694,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.72734,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.4017,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.03654,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00595,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.78869,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.04111,
+     "equal": true
+    }
+   }
+  },
+  "Os": {
+   "settings": {
+    "opt": "s",
+    "lto": "false",
+    "cgu": "16",
+    "panic": "unwind",
+    "native": false,
+    "unchecked": false
+   },
+   "clean_build_s": 2.23,
+   "incremental_build_s": 0.99,
+   "binary_bytes": 1218560,
+   "kernels": {
+    "flat": {
+     "median": 0.05464,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.07316,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.16074,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.81195,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.49973,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.03196,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00589,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.79473,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.0424,
+     "equal": true
+    }
+   }
+  },
+  "Oz": {
+   "settings": {
+    "opt": "z",
+    "lto": "false",
+    "cgu": "16",
+    "panic": "unwind",
+    "native": false,
+    "unchecked": false
+   },
+   "clean_build_s": 2.18,
+   "incremental_build_s": 0.95,
+   "binary_bytes": 1289056,
+   "kernels": {
+    "flat": {
+     "median": 0.06791,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.68533,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.23918,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.9577,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 2.32732,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.03809,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00663,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 2.66013,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.04741,
+     "equal": true
+    }
+   }
+  },
+  "O3 lto=thin": {
+   "settings": {
+    "opt": "3",
+    "lto": "thin",
+    "cgu": "16",
+    "panic": "unwind",
+    "native": false,
+    "unchecked": false
+   },
+   "clean_build_s": 3.66,
+   "incremental_build_s": 2.29,
+   "binary_bytes": 1138632,
+   "kernels": {
+    "flat": {
+     "median": 0.05168,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.00389,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.1373,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.72905,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.40371,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.03528,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00606,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.78775,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.03981,
+     "equal": true
+    }
+   }
+  },
+  "O3 lto=fat": {
+   "settings": {
+    "opt": "3",
+    "lto": "fat",
+    "cgu": "16",
+    "panic": "unwind",
+    "native": false,
+    "unchecked": false
+   },
+   "clean_build_s": 5.24,
+   "incremental_build_s": 3.83,
+   "binary_bytes": 942344,
+   "kernels": {
+    "flat": {
+     "median": 0.05029,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.03784,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.13773,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.75751,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.38715,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.03656,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00589,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.72421,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.04067,
+     "equal": true
+    }
+   }
+  },
+  "O3 cgu=1": {
+   "settings": {
+    "opt": "3",
+    "lto": "false",
+    "cgu": "1",
+    "panic": "unwind",
+    "native": false,
+    "unchecked": false
+   },
+   "clean_build_s": 3.77,
+   "incremental_build_s": 2.36,
+   "binary_bytes": 992776,
+   "kernels": {
+    "flat": {
+     "median": 0.04938,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 0.99438,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.14163,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.75324,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.40328,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.03665,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00591,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.72416,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.03956,
+     "equal": true
+    }
+   }
+  },
+  "O3 fat cgu=1": {
+   "settings": {
+    "opt": "3",
+    "lto": "fat",
+    "cgu": "1",
+    "panic": "unwind",
+    "native": false,
+    "unchecked": false
+   },
+   "clean_build_s": 5.79,
+   "incremental_build_s": 4.36,
+   "binary_bytes": 875424,
+   "kernels": {
+    "flat": {
+     "median": 0.05163,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.03699,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.14113,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.75882,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.40485,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.03663,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00594,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.78783,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.04054,
+     "equal": true
+    }
+   }
+  },
+  "O3 fat cgu=1 native": {
+   "settings": {
+    "opt": "3",
+    "lto": "fat",
+    "cgu": "1",
+    "panic": "unwind",
+    "native": true,
+    "unchecked": false
+   },
+   "clean_build_s": 5.81,
+   "incremental_build_s": 4.41,
+   "binary_bytes": 881984,
+   "kernels": {
+    "flat": {
+     "median": 0.04898,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.01989,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.13071,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.69793,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.38694,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.01301,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00592,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.72669,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.04061,
+     "equal": true
+    }
+   }
+  },
+  "O3 fat cgu=1 native abort": {
+   "settings": {
+    "opt": "3",
+    "lto": "fat",
+    "cgu": "1",
+    "panic": "abort",
+    "native": true,
+    "unchecked": false
+   },
+   "clean_build_s": 5.52,
+   "incremental_build_s": 4.05,
+   "binary_bytes": 798944,
+   "kernels": {
+    "flat": {
+     "median": 0.04944,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 0.99573,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.13035,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.66591,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.38888,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.01337,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00573,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.74076,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.0394,
+     "equal": true
+    }
+   }
+  },
+  "O3 native": {
+   "settings": {
+    "opt": "3",
+    "lto": "false",
+    "cgu": "16",
+    "panic": "unwind",
+    "native": true,
+    "unchecked": false
+   },
+   "clean_build_s": 2.81,
+   "incremental_build_s": 1.41,
+   "binary_bytes": 1197896,
+   "kernels": {
+    "flat": {
+     "median": 0.05377,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.04676,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.1261,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.70043,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.39007,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.01093,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00598,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.78725,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.04246,
+     "equal": true
+    }
+   }
+  },
+  "O3 unchecked": {
+   "settings": {
+    "opt": "3",
+    "lto": "false",
+    "cgu": "16",
+    "panic": "unwind",
+    "native": false,
+    "unchecked": true
+   },
+   "clean_build_s": 2.81,
+   "incremental_build_s": 1.38,
+   "binary_bytes": 1187728,
+   "kernels": {
+    "flat": {
+     "median": 0.05032,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.0346,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.14132,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.75659,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.33952,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.03622,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00598,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.78663,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.04122,
+     "equal": true
+    }
+   }
+  },
+  "O3 fat cgu=1 native unchecked": {
+   "settings": {
+    "opt": "3",
+    "lto": "fat",
+    "cgu": "1",
+    "panic": "unwind",
+    "native": true,
+    "unchecked": true
+   },
+   "clean_build_s": 5.85,
+   "incremental_build_s": 4.42,
+   "binary_bytes": 881976,
+   "kernels": {
+    "flat": {
+     "median": 0.04973,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.02767,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.12652,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.67231,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 0.29306,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.01272,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00589,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.72586,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.04159,
+     "equal": true
+    }
+   }
+  },
+  "O3 fat cgu=1 native + PGO": {
+   "settings": {
+    "opt": "3",
+    "lto": "fat",
+    "cgu": "1",
+    "panic": "unwind",
+    "native": true,
+    "unchecked": false,
+    "pgo": "trained on the same inputs it is timed on (optimistic)"
+   },
+   "clean_build_s": 11.76,
+   "incremental_build_s": 4.14,
+   "binary_bytes": 843496,
+   "kernels": {
+    "flat": {
+     "median": 0.05527,
+     "equal": true
+    },
+    "ngram64": {
+     "median": 1.00052,
+     "equal": true
+    },
+    "seeds": {
+     "median": 0.13864,
+     "equal": true
+    },
+    "detect": {
+     "median": 0.70968,
+     "equal": true
+    },
+    "fitch_direct": {
+     "median": 1.2835,
+     "equal": true
+    },
+    "fitch_weighted": {
+     "median": 0.01358,
+     "equal": true
+    },
+    "gboot": {
+     "median": 0.00563,
+     "equal": true
+    },
+    "gotoh": {
+     "median": 1.78797,
+     "equal": true
+    },
+    "logreg": {
+     "median": 0.04348,
+     "equal": true
+    }
+   }
+  }
+ },
+ "simd": {
+  "O3 (cargo release 기본)": {
+   "doc_ngrams64": {
+    "instructions": 320,
+    "ymm_zmm": 0,
+    "xmm_packed": 2
+   },
+   "boot_weighted": {
+    "instructions": 216,
+    "ymm_zmm": 0,
+    "xmm_packed": 27
+   },
+   "flat": {
+    "instructions": 117,
+    "ymm_zmm": 0,
+    "xmm_packed": 0
+   },
+   "chain": {
+    "instructions": 623,
+    "ymm_zmm": 0,
+    "xmm_packed": 10
+   },
+   "edits": {
+    "instructions": 96,
+    "ymm_zmm": 0,
+    "xmm_packed": 0
+   },
+   "fitch": {
+    "instructions": 413,
+    "ymm_zmm": 0,
+    "xmm_packed": 10
+   },
+   "gotoh": {
+    "instructions": 220,
+    "ymm_zmm": 0,
+    "xmm_packed": 3
+   },
+   "seeds": {
+    "instructions": 27,
+    "ymm_zmm": 0,
+    "xmm_packed": 0
+   },
+   "logreg": {
+    "instructions": 1793,
+    "ymm_zmm": 0,
+    "xmm_packed": 177
+   },
+   "loss_grad": {
+    "instructions": 229,
+    "ymm_zmm": 0,
+    "xmm_packed": 15
+   }
+  },
+  "O3 fat cgu=1 native": {
+   "fitch": {
+    "instructions": 572,
+    "ymm_zmm": 79,
+    "xmm_packed": 34
+   },
+   "doc_ngrams64": {
+    "instructions": 497,
+    "ymm_zmm": 0,
+    "xmm_packed": 2
+   },
+   "boot_weighted": {
+    "instructions": 208,
+    "ymm_zmm": 15,
+    "xmm_packed": 15
+   },
+   "flat": {
+    "instructions": 122,
+    "ymm_zmm": 0,
+    "xmm_packed": 0
+   },
+   "chain": {
+    "instructions": 726,
+    "ymm_zmm": 0,
+    "xmm_packed": 7
+   },
+   "edits": {
+    "instructions": 138,
+    "ymm_zmm": 0,
+    "xmm_packed": 0
+   },
+   "gotoh": {
+    "instructions": 203,
+    "ymm_zmm": 5,
+    "xmm_packed": 0
+   },
+   "seeds": {
+    "instructions": 161,
+    "ymm_zmm": 62,
+    "xmm_packed": 0
+   },
+   "loss_grad": {
+    "instructions": 224,
+    "ymm_zmm": 0,
+    "xmm_packed": 10
+   }
+  }
+ },
+ "threads": {
+  "1": {
+   "flat": 0.0505,
+   "ngram64": 1.03423,
+   "seeds": 0.13043,
+   "detect": 0.69688,
+   "fitch_direct": 0.3667,
+   "fitch_weighted": 0.01296,
+   "gboot": 0.006,
+   "logreg": 0.04067
+  },
+  "2": {
+   "flat": 0.03125,
+   "ngram64": 0.69436,
+   "seeds": 0.06747,
+   "detect": 0.35864,
+   "fitch_direct": 0.19152,
+   "fitch_weighted": 0.00878,
+   "gboot": 0.00541,
+   "logreg": 0.02417
+  },
+  "4": {
+   "flat": 0.02263,
+   "ngram64": 0.48027,
+   "seeds": 0.03517,
+   "detect": 0.18212,
+   "fitch_direct": 0.10375,
+   "fitch_weighted": 0.00665,
+   "gboot": 0.00186,
+   "logreg": 0.02046
+  },
+  "8": {
+   "flat": 0.01844,
+   "ngram64": 0.37827,
+   "seeds": 0.02259,
+   "detect": 0.09205,
+   "fitch_direct": 0.0549,
+   "fitch_weighted": 0.00591,
+   "gboot": 0.00121,
+   "logreg": 0.01191
+  }
+ }
+}

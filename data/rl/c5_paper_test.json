@@ -1,0 +1,90 @@
+{
+ "series_rows": 60,
+ "series_match_paper": 60,
+ "both_found": [
+  "centre_place:근대 직업·지식인",
+  "centre_place:왕실",
+  "harm_place:왕실",
+  "place:근대 직업·지식인",
+  "place:무장",
+  "place:서민·빈민",
+  "place:왕실",
+  "tie:군신",
+  "tie:전쟁 상대",
+  "tie:친척"
+ ],
+ "seconds_B2000": 0.18301868820190428,
+ "B20000": {
+  "seconds": 1.7860423693656922,
+  "both_found": [
+   "centre_place:근대 직업·지식인",
+   "centre_place:왕실",
+   "harm_place:왕실",
+   "harm_women",
+   "place:고관·벼슬",
+   "place:근대 직업·지식인",
+   "place:무장",
+   "place:서민·빈민",
+   "place:왕실",
+   "tie:군신",
+   "tie:전쟁 상대",
+   "tie:친척"
+  ]
+ },
+ "stemma": {
+  "length": 5140,
+  "ties": 1,
+  "splits": {
+   "1,2": 300,
+   "0,1,2": 299,
+   "3,4": 300
+  },
+  "seconds": 1.5062649521827698
+ },
+ "flat_sample": "천하재일멍창이조선애잇수이",
+ "network_refs": 0,
+ "bytes": 738693,
+ "stemma_equal_to_stemma_json": true,
+ "flat_sample_python": "천하재일멍창이조선애잇수이",
+ "flat_sample_equal": true,
+ "wasm_sha256": "666385c14d3a0a9e665039558f575223314132d218138942cc5f5ffa8ad72c34",
+ "html_bytes_on_disk": 741305,
+ "html_sha256": "c5f26ac282350f42b3802e1c9771be2abf606d01114f7e7fbb2c23291a5f9c53",
+ "B100000": {
+  "seconds": 8.453205477714539,
+  "both_found": [
+   "centre_place:근대 직업·지식인",
+   "centre_place:왕실",
+   "harm_place:왕실",
+   "place:고관·벼슬",
+   "place:근대 직업·지식인",
+   "place:무장",
+   "place:서민·빈민",
+   "place:왕실",
+   "tie:군신",
+   "tie:전쟁 상대",
+   "tie:친척"
+  ],
+  "harm_women_p_holm": {
+   "B20000": [
+    0.0147,
+    0.0396
+   ],
+   "B100000": [
+    0.0144,
+    0.0602
+   ]
+  },
+  "place_officials_p_holm": {
+   "B20000": [
+    0.0188,
+    0.006
+   ],
+   "B100000": [
+    0.0051,
+    0.0
+   ]
+  },
+  "note": "same PCG64 state, longer stream; p is rounded to 4 decimals before Holm as in ch_people.holm, so at B=100000 p=1e-5 becomes 0 (rounding artefact of the original code, harmless at B=2000)"
+ }
+}

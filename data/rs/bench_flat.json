@@ -1,0 +1,45 @@
+{
+ "books": 306,
+ "chars": 16409310,
+ "syllables_out": 12805658,
+ "python": {
+  "median": 6.64615,
+  "min": 6.40855,
+  "runs": 3
+ },
+ "numpy_lut": {
+  "median": 0.05687,
+  "min": 0.05505,
+  "runs": 5
+ },
+ "numba": {
+  "median": 0.0524,
+  "min": 0.02584,
+  "runs": 5
+ },
+ "rust_1": {
+  "median": 0.04984,
+  "min": 0.03577,
+  "runs": 5,
+  "process_wall": 0.382
+ },
+ "rust_8": {
+  "median": 0.01721,
+  "min": 0.01104,
+  "runs": 5,
+  "process_wall": 0.243
+ },
+ "rust_nolut_1": {
+  "median": 0.21792,
+  "min": 0.20317,
+  "runs": 5,
+  "process_wall": 1.245
+ },
+ "equal": {
+  "numpy": true,
+  "numba": true,
+  "rust": true
+ },
+ "_seconds": 26.1,
+ "binary": "rust_study/target/release/rsbench"
+}

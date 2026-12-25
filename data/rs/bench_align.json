@@ -1,0 +1,50 @@
+{
+ "scoring": "match +2, mismatch -1, gap open -3, extend -1; global, score only",
+ "pairs": 2,
+ "length": 20000,
+ "cells": 800000000,
+ "python_cells": 2250000,
+ "python_ns_per_cell": 220.382,
+ "numba_ns_per_cell": 1.272,
+ "rust_1_ns_per_cell": 2.174,
+ "rust_8_ns_per_cell": 1.128,
+ "equal": {
+  "rust_vs_numba": true,
+  "python_vs_numba_small": true
+ },
+ "python": {
+  "median": 0.49586,
+  "min": 0.49567,
+  "runs": 3
+ },
+ "numba": {
+  "median": 1.01783,
+  "min": 1.01714,
+  "runs": 3
+ },
+ "rust_1": {
+  "median": 1.7395,
+  "min": 1.73798,
+  "runs": 3,
+  "process_wall": 5.271
+ },
+ "rust_8": {
+  "median": 0.90244,
+  "min": 0.90059,
+  "runs": 3,
+  "process_wall": 2.723
+ },
+ "families": [
+  7,
+  6,
+  4
+ ],
+ "all_family_pairs": 42,
+ "all_family_cells": 151216319411,
+ "all_families_hours_python": 9.26,
+ "all_families_hours_numba": 0.05,
+ "all_families_hours_rust_1": 0.09,
+ "all_families_hours_rust_8": 0.05,
+ "_seconds": 26.4,
+ "binary": "rust_study/target/release/rsbench"
+}

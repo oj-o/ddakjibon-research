@@ -1,0 +1,125 @@
+{
+ "rust_loc": {
+  "src/bin/c3.rs": {
+   "code": 92,
+   "comment": 6
+  },
+  "src/bin/c4.rs": {
+   "code": 84,
+   "comment": 5
+  },
+  "src/dq/check.rs": {
+   "code": 260,
+   "comment": 7
+  },
+  "src/dq/corpus.rs": {
+   "code": 54,
+   "comment": 2
+  },
+  "src/dq/mod.rs": {
+   "code": 15,
+   "comment": 3
+  },
+  "src/dq/run.rs": {
+   "code": 143,
+   "comment": 8
+  },
+  "src/dq/syntax.rs": {
+   "code": 202,
+   "comment": 3
+  },
+  "src/hangul.rs": {
+   "code": 55,
+   "comment": 4
+  },
+  "src/lib.rs": {
+   "code": 3,
+   "comment": 1
+  },
+  "src/ownership.rs": {
+   "code": 365,
+   "comment": 51
+  }
+ },
+ "rust_loc_total": 1273,
+ "python_loc": {
+  "scripts/rl_c3_b6check.py": {
+   "code": 25,
+   "comment": 0
+  },
+  "scripts/rl_c3_export.py": {
+   "code": 20,
+   "comment": 0
+  },
+  "scripts/rl_c4_build.py": {
+   "code": 40,
+   "comment": 0
+  },
+  "scripts/rl_c4_export.py": {
+   "code": 18,
+   "comment": 0
+  },
+  "scripts/rl_c4_pitfalls.py": {
+   "code": 47,
+   "comment": 0
+  },
+  "scripts/rl_c4_python.py": {
+   "code": 100,
+   "comment": 1
+  },
+  "scripts/rl_c4_reproduce.py": {
+   "code": 34,
+   "comment": 0
+  }
+ },
+ "python_loc_total": 284,
+ "crates": [
+  "aho-corasick v1.1.5",
+  "block-buffer v0.10.4",
+  "cfg-if v1.0.5",
+  "cpufeatures v0.2.17",
+  "crypto-common v0.1.7",
+  "digest v0.10.7",
+  "generic-array v0.14.7",
+  "itoa v1.0.19",
+  "memchr v2.8.4",
+  "proc-macro2 v1.0.107",
+  "quote v1.0.47",
+  "regex v1.12.3",
+  "regex-automata v0.4.19",
+  "regex-syntax v0.8.12",
+  "rl_c3c4 v0.1.0",
+  "serde v1.0.228",
+  "serde_core v1.0.228",
+  "serde_derive v1.0.228",
+  "serde_json v1.0.149",
+  "sha2 v0.10.9",
+  "syn v2.0.119",
+  "typenum v1.20.1",
+  "unicode-ident v1.0.27",
+  "version_check v0.9.5",
+  "zmij v1.0.23"
+ ],
+ "crate_count": 25,
+ "seconds": {
+  "clean_release": 4.25,
+  "incremental_release_after_touch": 1.68,
+  "check_debug_from_deps": 2.14,
+  "incremental_check": 0.12,
+  "check_extra_op": 0.26
+ },
+ "binary_bytes": {
+  "c3": 1113752,
+  "c4": 3431520
+ },
+ "extra_op": {
+  "errors_E0004": 5,
+  "places": [
+   "src/ownership.rs:96:15: error[E0004]: non-exhaustive patterns: `Op::CoOwn` not covered: pattern `Op::CoOwn` not covered",
+   "src/ownership.rs:108:15: error[E0004]: non-exhaustive patterns: `Op::CoOwn` not covered: pattern `Op::CoOwn` not covered",
+   "src/ownership.rs:116:15: error[E0004]: non-exhaustive patterns: `Op::CoOwn` not covered: pattern `Op::CoOwn` not covered",
+   "src/ownership.rs:122:15: error[E0004]: non-exhaustive patterns: `Op::CoOwn` not covered: pattern `Op::CoOwn` not covered",
+   "src/ownership.rs:438:30: error[E0004]: non-exhaustive patterns: `Op::CoOwn` not covered: pattern `Op::CoOwn` not covered"
+  ]
+ }
+}

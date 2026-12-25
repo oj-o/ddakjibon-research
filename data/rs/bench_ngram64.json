@@ -1,0 +1,17 @@
+{
+ "rust64_1": {
+  "median": 1.00879,
+  "min": 0.99421,
+  "runs": 5,
+  "process_wall": 5.332
+ },
+ "rust64_8": {
+  "median": 0.36898,
+  "min": 0.36472,
+  "runs": 5,
+  "process_wall": 2.055
+ },
+ "equal": true,
+ "_seconds": 7.9,
+ "binary": "rust_study/target/release/rsbench"
+}

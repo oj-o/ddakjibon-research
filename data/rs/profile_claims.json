@@ -1,0 +1,112 @@
+{
+ "total": 55.59,
+ "top": [
+  {
+   "fn": "genre_reuse.py:14:flat",
+   "calls": 4938,
+   "tottime": 24.286,
+   "cumtime": 34.351,
+   "share": 0.437
+  },
+  {
+   "fn": "~:0:<method 'get' of 'dict' objects>",
+   "calls": 127176447,
+   "tottime": 7.106,
+   "cumtime": 7.106,
+   "share": 0.128
+  },
+  {
+   "fn": "~:0:<method 'join' of 'str' objects>",
+   "calls": 52193,
+   "tottime": 2.875,
+   "cumtime": 8.416,
+   "share": 0.052
+  },
+  {
+   "fn": "openai_study.py:43:<genexpr>",
+   "calls": 33279343,
+   "tottime": 2.679,
+   "cumtime": 4.414,
+   "share": 0.048
+  },
+  {
+   "fn": "~:0:<method 'append' of 'list' objects>",
+   "calls": 49652014,
+   "tottime": 2.489,
+   "cumtime": 2.489,
+   "share": 0.045
+  },
+  {
+   "fn": "~:0:<built-in method unicodedata.normalize>",
+   "calls": 5984,
+   "tottime": 1.643,
+   "cumtime": 1.643,
+   "share": 0.03
+  },
+  {
+   "fn": "nv_claims.py:189:<lambda>",
+   "calls": 2001,
+   "tottime": 1.464,
+   "cumtime": 1.505,
+   "share": 0.026
+  },
+  {
+   "fn": "~:0:<method 'sub' of 're.Pattern' objects>",
+   "calls": 26909,
+   "tottime": 1.203,
+   "cumtime": 1.203,
+   "share": 0.022
+  },
+  {
+   "fn": "nv_claims.py:113:agreement",
+   "calls": 7007,
+   "tottime": 1.194,
+   "cumtime": 1.265,
+   "share": 0.021
+  },
+  {
+   "fn": "~:0:<built-in method builtins.ord>",
+   "calls": 31791926,
+   "tottime": 1.071,
+   "cumtime": 1.071,
+   "share": 0.019
+  },
+  {
+   "fn": "~:0:<built-in method builtins.chr>",
+   "calls": 23265517,
+   "tottime": 1.051,
+   "cumtime": 1.051,
+   "share": 0.019
+  },
+  {
+   "fn": "dh_data.py:37:<genexpr>",
+   "calls": 15165270,
+   "tottime": 0.704,
+   "cumtime": 0.704,
+   "share": 0.013
+  },
+  {
+   "fn": "text.py:1248:_count_vocab",
+   "calls": 20,
+   "tottime": 0.503,
+   "cumtime": 1.012,
+   "share": 0.009
+  },
+  {
+   "fn": "dh_data.py:35:<genexpr>",
+   "calls": 12043811,
+   "tottime": 0.421,
+   "cumtime": 0.421,
+   "share": 0.008
+  },
+  {
+   "fn": "~:0:<built-in method builtins.sorted>",
+   "calls": 255,
+   "tottime": 0.377,
+   "cumtime": 0.378,
+   "share": 0.007
+  }
+ ],
+ "wall": 55.59,
+ "_seconds": 55.6
+}

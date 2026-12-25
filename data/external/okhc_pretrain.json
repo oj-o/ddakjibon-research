@@ -1,0 +1,73 @@
+{
+ "characters": 156242961,
+ "sources": {
+  "gongu.jsonl": {
+   "read": 13291,
+   "kept": 8920,
+   "characters": 36713365,
+   "poor_vocabulary": 3282,
+   "late": 1066,
+   "short": 20,
+   "overlap": 3
+  },
+  "magazine.jsonl": {
+   "read": 15326,
+   "kept": 14322,
+   "characters": 48870987,
+   "poor_vocabulary": 905,
+   "short": 98,
+   "overlap": 1
+  },
+  "news_archive_part_001_of_003.jsonl": {
+   "read": 144794,
+   "kept": 133417,
+   "characters": 33729015,
+   "late": 12,
+   "poor_vocabulary": 818,
+   "short": 10547
+  },
+  "news_archive_part_002_of_003.jsonl": {
+   "read": 146497,
+   "kept": 136670,
+   "characters": 26288836,
+   "short": 8858,
+   "poor_vocabulary": 969
+  },
+  "news_archive_part_003_of_003.jsonl": {
+   "read": 73118,
+   "kept": 47089,
+   "characters": 9959922,
+   "short": 2969,
+   "poor_vocabulary": 412,
+   "overlap": 1,
+   "late": 22647
+  }
+ },
+ "dropped_for_overlap": [
+  [
+   10,
+   "gongu:13313763",
+   "무릇 쇼셜은 톄가 여러 가지라 한 가지 젼례 들어 말 슈 업스니 혹 졍치 언론 자도 잇고 혹 졍탐을"
+  ],
+  [
+   4,
+   "gongu:13313762",
+   "군밤 사오 군밤 사오 셜셜  군밤이오 물으니 덥소 군밤이오\n셔양 목테를  허리  거 든 밤 집게를"
+  ],
+  [
+   3,
+   "news_archive:CNTS-00098999706",
+   "○ 누가 물) 쟝연 군슈 임오쥰씨 군 공젼 三十五万량을 셔울 사 김모의게 샤로 주어 상랍 라 엿"
+  ],
+  [
+   3,
+   "magazine:ma_016_0850_0240",
+   "野談 名妓의 名分\n申鼎言\n一, 李靑龍의 안해\n리청룡(李靑龍)과 윤동춘(尹同春)은 죽마고우의 깊은 우정이었다."
+  ],
+  [
+   3,
+   "gongu:13313958",
+   "1\n어젯밤에 개인 적은 비는 다시금 가을빛을 새롭게 하였다.\n나비의 꿈인 듯한 코스모스의 가볍고 깨끗한 모양"
+  ]
+ ]
+}

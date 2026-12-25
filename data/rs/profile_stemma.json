@@ -1,0 +1,227 @@
+{
+ "collate_matrix": {
+  "total": 1.17,
+  "top": [
+   {
+    "fn": "difflib.py:305:find_longest_match",
+    "calls": 21789,
+    "tottime": 0.364,
+    "cumtime": 0.538,
+    "share": 0.311
+   },
+   {
+    "fn": "~:0:<method 'get' of 'dict' objects>",
+    "calls": 3647734,
+    "tottime": 0.175,
+    "cumtime": 0.176,
+    "share": 0.15
+   },
+   {
+    "fn": "ffi.py:210:__call__",
+    "calls": 444,
+    "tottime": 0.084,
+    "cumtime": 0.086,
+    "share": 0.072
+   },
+   {
+    "fn": "br_stemma.py:86:matrix",
+    "calls": 1,
+    "tottime": 0.077,
+    "cumtime": 1.163,
+    "share": 0.066
+   },
+   {
+    "fn": "difflib.py:266:__chain_b",
+    "calls": 686,
+    "tottime": 0.061,
+    "cumtime": 0.078,
+    "share": 0.052
+   },
+   {
+    "fn": "br_reuse.py:54:<genexpr>",
+    "calls": 1421,
+    "tottime": 0.057,
+    "cumtime": 0.282,
+    "share": 0.049
+   },
+   {
+    "fn": "<frozen abc>:105:__new__",
+    "calls": 1299,
+    "tottime": 0.037,
+    "cumtime": 0.044,
+    "share": 0.031
+   },
+   {
+    "fn": "br_reuse.py:57:chain",
+    "calls": 5,
+    "tottime": 0.023,
+    "cumtime": 0.332,
+    "share": 0.02
+   },
+   {
+    "fn": "~:0:<method 'append' of 'list' objects>",
+    "calls": 373074,
+    "tottime": 0.019,
+    "cumtime": 0.019,
+    "share": 0.016
+   },
+   {
+    "fn": "br_reuse.py:81:detect",
+    "calls": 5,
+    "tottime": 0.016,
+    "cumtime": 0.371,
+    "share": 0.013
+   },
+   {
+    "fn": "difflib.py:421:get_matching_blocks",
+    "calls": 686,
+    "tottime": 0.015,
+    "cumtime": 0.564,
+    "share": 0.013
+   },
+   {
+    "fn": "br_stemma.py:30:collate",
+    "calls": 5,
+    "tottime": 0.012,
+    "cumtime": 1.036,
+    "share": 0.01
+   },
+   {
+    "fn": "~:0:<built-in method builtins.len>",
+    "calls": 263548,
+    "tottime": 0.012,
+    "cumtime": 0.012,
+    "share": 0.01
+   },
+   {
+    "fn": "~:0:<built-in method _collections._count_elements>",
+    "calls": 1,
+    "tottime": 0.011,
+    "cumtime": 0.016,
+    "share": 0.009
+   },
+   {
+    "fn": "~:0:<built-in method builtins.min>",
+    "calls": 143663,
+    "tottime": 0.01,
+    "cumtime": 0.01,
+    "share": 0.009
+   }
+  ],
+  "wall": 1.17
+ },
+ "bootstrap_20_of_300": {
+  "total": 0.2,
+  "top": [
+   {
+    "fn": "br_stemma.py:56:down",
+    "calls": 21000,
+    "tottime": 0.175,
+    "cumtime": 0.176,
+    "share": 0.881
+   },
+   {
+    "fn": "br_stemma.py:51:fitch",
+    "calls": 2100,
+    "tottime": 0.008,
+    "cumtime": 0.189,
+    "share": 0.041
+   },
+   {
+    "fn": "~:0:<method 'argmin' of 'numpy.ndarray' objects>",
+    "calls": 20,
+    "tottime": 0.003,
+    "cumtime": 0.003,
+    "share": 0.016
+   },
+   {
+    "fn": "~:0:<method 'reduce' of 'numpy.ufunc' objects>",
+    "calls": 2140,
+    "tottime": 0.003,
+    "cumtime": 0.003,
+    "share": 0.016
+   },
+   {
+    "fn": "~:0:<method 'append' of 'list' objects>",
+    "calls": 37800,
+    "tottime": 0.002,
+    "cumtime": 0.002,
+    "share": 0.009
+   },
+   {
+    "fn": "numeric.py:323:full",
+    "calls": 2100,
+    "tottime": 0.002,
+    "cumtime": 0.002,
+    "share": 0.009
+   },
+   {
+    "fn": "multiarray.py:406:where",
+    "calls": 23100,
+    "tottime": 0.001,
+    "cumtime": 0.001,
+    "share": 0.005
+   },
+   {
+    "fn": "rs_profile.py:60:<lambda>",
+    "calls": 1,
+    "tottime": 0.001,
+    "cumtime": 0.198,
+    "share": 0.005
+   },
+   {
+    "fn": "br_stemma.py:127:best_tree",
+    "calls": 20,
+    "tottime": 0.001,
+    "cumtime": 0.197,
+    "share": 0.005
+   },
+   {
+    "fn": "~:0:<built-in method numpy.zeros>",
+    "calls": 2100,
+    "tottime": 0.001,
+    "cumtime": 0.001,
+    "share": 0.003
+   },
+   {
+    "fn": "~:0:<built-in method numpy.empty>",
+    "calls": 2100,
+    "tottime": 0.001,
+    "cumtime": 0.001,
+    "share": 0.003
+   },
+   {
+    "fn": "~:0:<method 'sum' of 'numpy.ndarray' objects>",
+    "calls": 2120,
+    "tottime": 0.0,
+    "cumtime": 0.004,
+    "share": 0.002
+   },
+   {
+    "fn": "_methods.py:47:_sum",
+    "calls": 2120,
+    "tottime": 0.0,
+    "cumtime": 0.003,
+    "share": 0.002
+   },
+   {
+    "fn": "_ufunc_config.py:496:inner",
+    "calls": 20,
+    "tottime": 0.0,
+    "cumtime": 0.0,
+    "share": 0.001
+   },
+   {
+    "fn": "multiarray.py:1088:copyto",
+    "calls": 2100,
+    "tottime": 0.0,
+    "cumtime": 0.0,
+    "share": 0.001
+   }
+  ],
+  "wall": 0.2
+ },
+ "sites": 3776,
+ "trees": 105,
+ "_seconds": 14.9
+}

@@ -1,0 +1,338 @@
+{
+ "dense_lr_cv_1_repeat": {
+  "total": 0.06,
+  "top": [
+   {
+    "fn": "numeric.py:2320:isclose",
+    "calls": 705,
+    "tottime": 0.004,
+    "cumtime": 0.009,
+    "share": 0.069
+   },
+   {
+    "fn": "_methods.py:148:_var",
+    "calls": 1096,
+    "tottime": 0.004,
+    "cumtime": 0.006,
+    "share": 0.068
+   },
+   {
+    "fn": "_split.py:1082:_find_best_fold",
+    "calls": 219,
+    "tottime": 0.004,
+    "cumtime": 0.025,
+    "share": 0.065
+   },
+   {
+    "fn": "_linear_loss.py:336:loss_gradient",
+    "calls": 83,
+    "tottime": 0.003,
+    "cumtime": 0.01,
+    "share": 0.054
+   },
+   {
+    "fn": "~:0:<method 'reduce' of 'numpy.ufunc' objects>",
+    "calls": 6332,
+    "tottime": 0.003,
+    "cumtime": 0.003,
+    "share": 0.052
+   },
+   {
+    "fn": "_linear_loss.py:218:weight_intercept_raw",
+    "calls": 83,
+    "tottime": 0.003,
+    "cumtime": 0.004,
+    "share": 0.047
+   },
+   {
+    "fn": "~:0:<built-in method scipy.optimize._lbfgsb.setulb>",
+    "calls": 165,
+    "tottime": 0.002,
+    "cumtime": 0.002,
+    "share": 0.034
+   },
+   {
+    "fn": "_methods.py:115:_mean",
+    "calls": 1095,
+    "tottime": 0.001,
+    "cumtime": 0.003,
+    "share": 0.024
+   },
+   {
+    "fn": "_methods.py:73:_count_reduce_items",
+    "calls": 2191,
+    "tottime": 0.001,
+    "cumtime": 0.002,
+    "share": 0.022
+   },
+   {
+    "fn": "~:0:<built-in method builtins.isinstance>",
+    "calls": 14317,
+    "tottime": 0.001,
+    "cumtime": 0.002,
+    "share": 0.022
+   },
+   {
+    "fn": "fromnumeric.py:86:_wrapreduction_any_all",
+    "calls": 1592,
+    "tottime": 0.001,
+    "cumtime": 0.002,
+    "share": 0.016
+   },
+   {
+    "fn": "dh_learn.py:56:cv",
+    "calls": 1,
+    "tottime": 0.001,
+    "cumtime": 0.057,
+    "share": 0.014
+   },
+   {
+    "fn": "fromnumeric.py:66:_wrapreduction",
+    "calls": 1370,
+    "tottime": 0.001,
+    "cumtime": 0.002,
+    "share": 0.014
+   },
+   {
+    "fn": "~:0:<built-in method builtins.getattr>",
+    "calls": 11293,
+    "tottime": 0.001,
+    "cumtime": 0.001,
+    "share": 0.013
+   },
+   {
+    "fn": "fromnumeric.py:2342:sum",
+    "calls": 1369,
+    "tottime": 0.001,
+    "cumtime": 0.002,
+    "share": 0.011
+   }
+  ],
+  "wall": 0.06
+ },
+ "tfidf_150k": {
+  "total": 38.84,
+  "top": [
+   {
+    "fn": "text.py:1248:_count_vocab",
+    "calls": 1,
+    "tottime": 12.693,
+    "cumtime": 19.654,
+    "share": 0.327
+   },
+   {
+    "fn": "~:0:<built-in method builtins.sorted>",
+    "calls": 3,
+    "tottime": 8.722,
+    "cumtime": 8.722,
+    "share": 0.225
+   },
+   {
+    "fn": "text.py:1195:_sort_features",
+    "calls": 1,
+    "tottime": 5.081,
+    "cumtime": 13.869,
+    "share": 0.131
+   },
+   {
+    "fn": "text.py:1209:_limit_features",
+    "calls": 1,
+    "tottime": 3.584,
+    "cumtime": 3.939,
+    "share": 0.092
+   },
+   {
+    "fn": "text.py:278:_char_ngrams",
+    "calls": 297,
+    "tottime": 3.402,
+    "cumtime": 4.569,
+    "share": 0.088
+   },
+   {
+    "fn": "~:0:<method 'append' of 'list' objects>",
+    "calls": 35242051,
+    "tottime": 1.146,
+    "cumtime": 1.146,
+    "share": 0.03
+   },
+   {
+    "fn": "text.py:1332:fit_transform",
+    "calls": 1,
+    "tottime": 1.041,
+    "cumtime": 38.503,
+    "share": 0.027
+   },
+   {
+    "fn": "~:0:<built-in method scipy.sparse._sparsetools.csr_sort_indices>",
+    "calls": 2,
+    "tottime": 0.945,
+    "cumtime": 0.945,
+    "share": 0.024
+   },
+   {
+    "fn": "~:0:<built-in method numpy.asarray>",
+    "calls": 33,
+    "tottime": 0.928,
+    "cumtime": 0.928,
+    "share": 0.024
+   },
+   {
+    "fn": "~:0:<method 'extend' of 'array.array' objects>",
+    "calls": 297,
+    "tottime": 0.404,
+    "cumtime": 0.404,
+    "share": 0.01
+   },
+   {
+    "fn": "~:0:<method 'extend' of 'list' objects>",
+    "calls": 297,
+    "tottime": 0.31,
+    "cumtime": 0.31,
+    "share": 0.008
+   },
+   {
+    "fn": "text.py:924:_document_frequency",
+    "calls": 2,
+    "tottime": 0.118,
+    "cumtime": 0.118,
+    "share": 0.003
+   },
+   {
+    "fn": "~:0:<built-in method scipy.sparse._sparsetools.csr_column_index2>",
+    "calls": 1,
+    "tottime": 0.098,
+    "cumtime": 0.098,
+    "share": 0.003
+   },
+   {
+    "fn": "~:0:<method 'take' of 'numpy.ndarray' objects>",
+    "calls": 1,
+    "tottime": 0.066,
+    "cumtime": 0.066,
+    "share": 0.002
+   },
+   {
+    "fn": "~:0:<built-in method scipy.sparse._sparsetools.csc_matvec>",
+    "calls": 2,
+    "tottime": 0.051,
+    "cumtime": 0.051,
+    "share": 0.001
+   }
+  ],
+  "wall": 38.84
+ },
+ "sparse_lr_5fold_1_repeat": {
+  "total": 0.96,
+  "top": [
+   {
+    "fn": "~:0:<built-in method scipy.sparse._sparsetools.csc_matvec>",
+    "calls": 66,
+    "tottime": 0.288,
+    "cumtime": 0.288,
+    "share": 0.299
+   },
+   {
+    "fn": "~:0:<built-in method scipy.optimize._lbfgsb.setulb>",
+    "calls": 130,
+    "tottime": 0.286,
+    "cumtime": 0.286,
+    "share": 0.298
+   },
+   {
+    "fn": "~:0:<built-in method scipy.sparse._sparsetools.csr_matvec>",
+    "calls": 66,
+    "tottime": 0.219,
+    "cumtime": 0.219,
+    "share": 0.228
+   },
+   {
+    "fn": "~:0:<built-in method scipy.sparse._sparsetools.csr_row_index>",
+    "calls": 5,
+    "tottime": 0.039,
+    "cumtime": 0.039,
+    "share": 0.04
+   },
+   {
+    "fn": "_optimize.py:71:_compute_if_needed",
+    "calls": 132,
+    "tottime": 0.014,
+    "cumtime": 0.554,
+    "share": 0.014
+   },
+   {
+    "fn": "~:0:<method 'astype' of 'numpy.ndarray' objects>",
+    "calls": 216,
+    "tottime": 0.011,
+    "cumtime": 0.011,
+    "share": 0.012
+   },
+   {
+    "fn": "~:0:<method 'reduce' of 'numpy.ufunc' objects>",
+    "calls": 6235,
+    "tottime": 0.01,
+    "cumtime": 0.01,
+    "share": 0.01
+   },
+   {
+    "fn": "_linear_loss.py:336:loss_gradient",
+    "calls": 66,
+    "tottime": 0.009,
+    "cumtime": 0.537,
+    "share": 0.009
+   },
+   {
+    "fn": "~:0:<built-in method numpy.array>",
+    "calls": 687,
+    "tottime": 0.007,
+    "cumtime": 0.007,
+    "share": 0.007
+   },
+   {
+    "fn": "numeric.py:2471:array_equal",
+    "calls": 66,
+    "tottime": 0.007,
+    "cumtime": 0.007,
+    "share": 0.007
+   },
+   {
+    "fn": "loss.py:224:loss_gradient",
+    "calls": 66,
+    "tottime": 0.005,
+    "cumtime": 0.005,
+    "share": 0.005
+   },
+   {
+    "fn": "~:0:<built-in method numpy.zeros>",
+    "calls": 214,
+    "tottime": 0.005,
+    "cumtime": 0.005,
+    "share": 0.005
+   },
+   {
+    "fn": "~:0:<built-in method numpy._core._multiarray_umath.c_einsum>",
+    "calls": 5,
+    "tottime": 0.004,
+    "cumtime": 0.004,
+    "share": 0.004
+   },
+   {
+    "fn": "_methods.py:148:_var",
+    "calls": 1096,
+    "tottime": 0.004,
+    "cumtime": 0.006,
+    "share": 0.004
+   },
+   {
+    "fn": "numeric.py:2320:isclose",
+    "calls": 705,
+    "tottime": 0.004,
+    "cumtime": 0.008,
+    "share": 0.004
+   }
+  ],
+  "wall": 0.96
+ },
+ "n_old_new": 297,
+ "features": 150000,
+ "_seconds": 52.8
+}

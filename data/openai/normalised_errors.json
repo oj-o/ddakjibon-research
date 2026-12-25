@@ -1,0 +1,36 @@
+{
+ "gpt-6.2-sol": {
+  "all": [
+   8.81,
+   8.32,
+   9.38
+  ],
+  "without_araea": [
+   5.78,
+   5.29,
+   6.37
+  ],
+  "without_modern_spelling": [
+   4.74,
+   4.25,
+   5.34
+  ]
+ },
+ "gpt-6.3-astra": {
+  "all": [
+   11.22,
+   10.59,
+   11.91
+  ],
+  "without_araea": [
+   7.91,
+   7.26,
+   8.65
+  ],
+  "without_modern_spelling": [
+   6.72,
+   6.05,
+   7.46
+  ]
+ }
+}

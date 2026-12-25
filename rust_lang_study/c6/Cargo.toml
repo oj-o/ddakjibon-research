@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["lm", "kern", "wg"]
+
+[profile.release]
+opt-level = 3
+debug = false

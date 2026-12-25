@@ -1,0 +1,23 @@
+[package]
+name = "c5k"
+version = "0.1.0"
+edition = "2024"
+description = "C5 of study 10 (EXPERIMENT_RUST_LANG.md): three analysis kernels built natively and to wasm32, for reproducible builds and an executable paper. No dependencies."
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "c5"
+path = "src/main.rs"
+
+[features]
+# the same pure-Rust libm (a port of musl) on every target, so transcendental functions agree bit for bit across targets
+portable-math = ["dep:libm"]
+
+[dependencies]
+libm = { version = "0.2", optional = true }
+
+[profile.release]
+opt-level = 3

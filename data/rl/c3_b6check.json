@@ -1,0 +1,17 @@
+{
+ "links": 26,
+ "unknown_books": 12,
+ "unknown_books_seen_by_br_reuse": 0,
+ "br_reuse 규칙": {
+  "share": 0.192,
+  "expected": 0.049,
+  "p": 0.0085,
+  "links_counted_same_because_both_unknown": 0
+ },
+ "고친 규칙": {
+  "share": 0.192,
+  "expected": 0.048,
+  "p": 0.0085,
+  "links_counted_same_because_both_unknown": 0
+ }
+}

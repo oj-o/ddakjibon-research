@@ -1,0 +1,18 @@
+#!/bin/bash
+# nvcc wrapper for candle-kernels: the driver here (595.99, CUDA 13.2) JIT-compiles PTX ISA up to 9.2,
+# but nvcc 13.5 writes ".version 9.5". After a --ptx compile, lower the declared ISA to 9.2.
+# If the kernels use an instruction newer than 9.2, the driver's JIT rejects the module at load time.
+REAL=${REAL_NVCC:-/usr/local/cuda-13.5/bin/nvcc}
+"$REAL" "$@"; rc=$?
+[ $rc -ne 0 ] && exit $rc
+ptx=0; dir=""; src=""; prev=""
+for a in "$@"; do
+  [ "$a" = "--ptx" ] && ptx=1
+  [ "$prev" = "--output-directory" ] && dir="$a"
+  prev="$a"; src="$a"
+done
+if [ $ptx = 1 ] && [ -n "$dir" ]; then
+  f="$dir/$(basename "${src%.*}").ptx"
+  [ -f "$f" ] && sed -i 's/^\.version 9\.[3-9]$/.version 9.2/' "$f"
+fi
+exit 0

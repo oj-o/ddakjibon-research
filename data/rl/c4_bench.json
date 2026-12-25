@@ -1,0 +1,123 @@
+{
+  "books": 306,
+  "load_s": 1.046663297,
+  "queries": [
+    {
+      "compile_step_s": 0.000109316,
+      "compiled_s": 0.010483974,
+      "diagnostics": [],
+      "file": "rust_lang_study/c3c4/queries/q01.dq",
+      "front_s": 0.0000596,
+      "matches": 1688,
+      "name": "Q1 근대 직업어 · 인쇄 표기(kept) · 고대 대 신",
+      "same": true,
+      "walk_s": 0.309455012
+    },
+    {
+      "compile_step_s": 0.000108034,
+      "compiled_s": 0.032968947,
+      "diagnostics": [
+        "note[N201] key 층위에서는 \"경찰\" → \"겅찰\"로 찾는다",
+        "note[N201] key 층위에서는 \"경관\" → \"겅관\"로 찾는다",
+        "note[N201] key 층위에서는 \"형사\" → \"헝사\"로 찾는다",
+        "note[N201] key 층위에서는 \"변호사\" → \"번호사\"로 찾는다",
+        "note[N201] key 층위에서는 \"의사\" → \"이사\"로 찾는다",
+        "note[N201] key 층위에서는 \"교사\" → \"고사\"로 찾는다"
+      ],
+      "file": "rust_lang_study/c3c4/queries/q02.dq",
+      "front_s": 0.000061624,
+      "matches": 16057,
+      "name": "Q2 근대 직업어 · 납작 표기(key) · 고대 대 신",
+      "same": true,
+      "walk_s": 0.261284866
+    },
+    {
+      "compile_step_s": 0.000144056,
+      "compiled_s": 0.014552498,
+      "diagnostics": [],
+      "file": "rust_lang_study/c3c4/queries/q03.dq",
+      "front_s": 0.000086072,
+      "matches": 63,
+      "name": "Q3 경찰·재판어 near 여성 지칭어(30음절) · 고대 대 신",
+      "same": true,
+      "walk_s": 0.498230889
+    },
+    {
+      "compile_step_s": 0.000059188,
+      "compiled_s": 0.11067766,
+      "diagnostics": [],
+      "file": "rust_lang_study/c3c4/queries/q04.dq",
+      "front_s": 0.000047831,
+      "matches": 38269,
+      "name": "Q4 구개음화 이전 표기 [ᄃᄐ][ᅣᅧᅭᅲ] · 고대 대 신",
+      "same": true,
+      "walk_s": 0.153542048
+    },
+    {
+      "compile_step_s": 0.000016991,
+      "compiled_s": 0.129114533,
+      "diagnostics": [],
+      "file": "rust_lang_study/c3c4/queries/q05.dq",
+      "front_s": 0.000030641,
+      "matches": 1092458,
+      "name": "Q5 아래아 ᆞ · 10년 단위",
+      "same": true,
+      "walk_s": 0.14862058
+    },
+    {
+      "compile_step_s": 0.000029589,
+      "compiled_s": 0.038731404,
+      "diagnostics": [],
+      "file": "rust_lang_study/c3c4/queries/q06.dq",
+      "front_s": 0.000845713,
+      "matches": 51427,
+      "name": "Q6 ㅅ계 합용병서 [ᄭᄯᄲ] · 큰 발행처 다섯",
+      "same": true,
+      "walk_s": 0.055212106
+    },
+    {
+      "compile_step_s": 5.109e-6,
+      "compiled_s": 0.003366697,
+      "diagnostics": [],
+      "file": "rust_lang_study/c3c4/queries/q07.dq",
+      "front_s": 0.0000358,
+      "matches": 25198,
+      "name": "Q7 춘향전 계열 판별 아래아",
+      "same": true,
+      "walk_s": 0.003923796
+    },
+    {
+      "compile_step_s": 0.000058693,
+      "compiled_s": 0.002752124,
+      "diagnostics": [],
+      "file": "rust_lang_study/c3c4/queries/q08.dq",
+      "front_s": 0.000042046,
+      "matches": 1500,
+      "name": "Q8 근대 문물어 · 신소설 유형별",
+      "same": true,
+      "walk_s": 0.096771946
+    },
+    {
+      "compile_step_s": 0.000034407,
+      "compiled_s": 0.002144503,
+      "diagnostics": [],
+      "file": "rust_lang_study/c3c4/queries/q09.dq",
+      "front_s": 0.000061109,
+      "matches": 1296,
+      "name": "Q9 연애·자유결혼어 · 10년 단위",
+      "same": true,
+      "walk_s": 0.060419159
+    },
+    {
+      "compile_step_s": 0.000061486,
+      "compiled_s": 0.002770161,
+      "diagnostics": [],
+      "file": "rust_lang_study/c3c4/queries/q10.dq",
+      "front_s": 0.000050894,
+      "matches": 64,
+      "name": "Q10 고대 총서 안의 경찰·재판어 · 책별 상위 12",
+      "same": true,
+      "walk_s": 0.1293121
+    }
+  ]
+}

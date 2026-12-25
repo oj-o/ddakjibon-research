@@ -1,0 +1,1758 @@
+{
+ "recorded": {
+  "주1": {
+   "p": 0.001,
+   "holm_p": 0.006,
+   "supported": true
+  },
+  "주2": {
+   "p": 0.8005,
+   "holm_p": 1.0,
+   "supported": false
+  },
+  "주3": {
+   "p": 0.0005,
+   "holm_p": 0.0035,
+   "supported": true
+  },
+  "주4": {
+   "p": 0.097,
+   "holm_p": 0.485,
+   "supported": false
+  },
+  "주5": {
+   "p": 0.8935,
+   "holm_p": 1.0,
+   "supported": false
+  },
+  "주6": {
+   "p": 1.0,
+   "holm_p": 1.0,
+   "supported": false
+  },
+  "주7": {
+   "p": 1.0,
+   "holm_p": 1.0,
+   "supported": false
+  }
+ },
+ "runs": [
+  {
+   "kind": "pcg",
+   "salt": 1,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.7995,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.097,
+      0.747
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.467,
+      0.727
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.855
+     }
+    },
+    "주4": {
+     "p": 0.1,
+     "holm_p": 0.5,
+     "supported": false,
+     "ci": [
+      -0.327,
+      0.068
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8975,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.167,
+      0.909
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 0.9995,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.065,
+      0.382
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "pcg",
+   "salt": 2,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.8135,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.122,
+      0.755
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.458,
+      0.73
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.842
+     }
+    },
+    "주4": {
+     "p": 0.1045,
+     "holm_p": 0.5225,
+     "supported": false,
+     "ci": [
+      -0.325,
+      0.07
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.894,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.167,
+      0.917
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 0.999,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.065,
+      0.394
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "pcg",
+   "salt": 3,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.7995,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.006,
+      0.73
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.46,
+      0.728
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.869
+     }
+    },
+    "주4": {
+     "p": 0.111,
+     "holm_p": 0.555,
+     "supported": false,
+     "ci": [
+      -0.311,
+      0.082
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.887,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.167,
+      0.923
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 0.9985,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.065,
+      0.405
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "pcg",
+   "salt": 4,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.8175,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.053,
+      0.76
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.46,
+      0.729
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.842
+     }
+    },
+    "주4": {
+     "p": 0.101,
+     "holm_p": 0.505,
+     "supported": false,
+     "ci": [
+      -0.315,
+      0.069
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8975,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.167,
+      0.917
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 0.999,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.065,
+      0.382
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "pcg",
+   "salt": 5,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.797,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.057,
+      0.797
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.459,
+      0.732
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.855
+     }
+    },
+    "주4": {
+     "p": 0.1065,
+     "holm_p": 0.5325,
+     "supported": false,
+     "ci": [
+      -0.32,
+      0.068
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8855,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.2,
+      0.923
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.067,
+      0.382
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "pcg",
+   "salt": 6,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.8015,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.149,
+      0.722
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.457,
+      0.731
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.852
+     }
+    },
+    "주4": {
+     "p": 0.0955,
+     "holm_p": 0.4775,
+     "supported": false,
+     "ci": [
+      -0.312,
+      0.073
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8895,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.176,
+      0.909
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.067,
+      0.382
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "pcg",
+   "salt": 7,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.793,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.102,
+      0.705
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.464,
+      0.731
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.848
+     }
+    },
+    "주4": {
+     "p": 0.1055,
+     "holm_p": 0.5275,
+     "supported": false,
+     "ci": [
+      -0.317,
+      0.059
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.889,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.167,
+      0.917
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.065,
+      0.375
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "pcg",
+   "salt": 8,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.798,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.128,
+      0.714
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.457,
+      0.736
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.848
+     }
+    },
+    "주4": {
+     "p": 0.0985,
+     "holm_p": 0.4925,
+     "supported": false,
+     "ci": [
+      -0.315,
+      0.066
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8965,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.167,
+      0.909
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.065,
+      0.387
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "pcg",
+   "salt": 9,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.813,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.116,
+      0.721
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.46,
+      0.73
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.859
+     }
+    },
+    "주4": {
+     "p": 0.109,
+     "holm_p": 0.545,
+     "supported": false,
+     "ci": [
+      -0.325,
+      0.079
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8955,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.167,
+      0.909
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 0.9995,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.067,
+      0.382
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "pcg",
+   "salt": 10,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.798,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.123,
+      0.734
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.468,
+      0.73
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.869
+     }
+    },
+    "주4": {
+     "p": 0.105,
+     "holm_p": 0.525,
+     "supported": false,
+     "ci": [
+      -0.304,
+      0.07
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8975,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.176,
+      0.923
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 0.9995,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.065,
+      0.389
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "mt",
+   "salt": 1,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.798,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.04,
+      0.78
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.461,
+      0.731
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.859
+     }
+    },
+    "주4": {
+     "p": 0.098,
+     "holm_p": 0.49,
+     "supported": false,
+     "ci": [
+      -0.322,
+      0.066
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8915,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.167,
+      0.923
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.067,
+      0.382
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "mt",
+   "salt": 2,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.817,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.056,
+      0.695
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.458,
+      0.724
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.845
+     }
+    },
+    "주4": {
+     "p": 0.1035,
+     "holm_p": 0.5175,
+     "supported": false,
+     "ci": [
+      -0.314,
+      0.077
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8965,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.187,
+      0.917
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.086,
+      0.382
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "mt",
+   "salt": 3,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.804,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.088,
+      0.741
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.462,
+      0.733
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.842
+     }
+    },
+    "주4": {
+     "p": 0.1015,
+     "holm_p": 0.5075,
+     "supported": false,
+     "ci": [
+      -0.318,
+      0.063
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.897,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.182,
+      0.9
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.065,
+      0.382
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "mt",
+   "salt": 4,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.7925,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.102,
+      0.754
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.46,
+      0.732
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.858
+     }
+    },
+    "주4": {
+     "p": 0.101,
+     "holm_p": 0.505,
+     "supported": false,
+     "ci": [
+      -0.317,
+      0.075
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8835,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.174,
+      0.923
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.385,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 0.9995,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.067,
+      0.382
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "mt",
+   "salt": 5,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.801,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.139,
+      0.717
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.458,
+      0.725
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.859
+     }
+    },
+    "주4": {
+     "p": 0.0925,
+     "holm_p": 0.4625,
+     "supported": false,
+     "ci": [
+      -0.321,
+      0.064
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.904,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.174,
+      0.917
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 0.9995,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.091,
+      0.394
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "mt",
+   "salt": 6,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.804,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.078,
+      0.734
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.461,
+      0.724
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.869
+     }
+    },
+    "주4": {
+     "p": 0.111,
+     "holm_p": 0.555,
+     "supported": false,
+     "ci": [
+      -0.317,
+      0.084
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8865,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.19,
+      0.923
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.065,
+      0.382
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "mt",
+   "salt": 7,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.7925,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.002,
+      0.693
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.458,
+      0.731
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.862
+     }
+    },
+    "주4": {
+     "p": 0.116,
+     "holm_p": 0.58,
+     "supported": false,
+     "ci": [
+      -0.325,
+      0.077
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8875,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.167,
+      0.917
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.065,
+      0.394
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "mt",
+   "salt": 8,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.805,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.099,
+      0.716
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.461,
+      0.728
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.835
+     }
+    },
+    "주4": {
+     "p": 0.118,
+     "holm_p": 0.59,
+     "supported": false,
+     "ci": [
+      -0.319,
+      0.086
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.901,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.167,
+      0.917
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.065,
+      0.387
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "mt",
+   "salt": 9,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.8,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.135,
+      0.838
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.463,
+      0.734
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.859
+     }
+    },
+    "주4": {
+     "p": 0.0935,
+     "holm_p": 0.4675,
+     "supported": false,
+     "ci": [
+      -0.314,
+      0.068
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.8935,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.167,
+      0.917
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.067,
+      0.387
+     ],
+     "first500": null
+    }
+   }
+  },
+  {
+   "kind": "mt",
+   "salt": 10,
+   "claims": {
+    "주1": {
+     "p": 0.001,
+     "holm_p": 0.006,
+     "supported": true,
+     "ci": null,
+     "first500": null
+    },
+    "주2": {
+     "p": 0.8115,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      -2.1,
+      0.698
+     ],
+     "first500": null
+    },
+    "주3": {
+     "p": 0.0005,
+     "holm_p": 0.0035,
+     "supported": true,
+     "ci": [
+      0.46,
+      0.728
+     ],
+     "first500": {
+      "첫 500자": 0.872,
+      "가운데 무작위 500자": 0.835
+     }
+    },
+    "주4": {
+     "p": 0.0945,
+     "holm_p": 0.4725,
+     "supported": false,
+     "ci": [
+      -0.319,
+      0.08
+     ],
+     "first500": null
+    },
+    "주5": {
+     "p": 0.889,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.188,
+      0.917
+     ],
+     "first500": null
+    },
+    "주6": {
+     "p": 1.0,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.417,
+      0.909
+     ],
+     "first500": null
+    },
+    "주7": {
+     "p": 0.9995,
+     "holm_p": 1.0,
+     "supported": false,
+     "ci": [
+      0.067,
+      0.382
+     ],
+     "first500": null
+    }
+   }
+  }
+ ],
+ "same_seed_rerun": {
+  "주1": {
+   "p": 0.001,
+   "holm_p": 0.006,
+   "supported": true,
+   "ci": null,
+   "first500": null
+  },
+  "주2": {
+   "p": 0.8005,
+   "holm_p": 1.0,
+   "supported": false,
+   "ci": [
+    -2.021,
+    0.732
+   ],
+   "first500": null
+  },
+  "주3": {
+   "p": 0.0005,
+   "holm_p": 0.0035,
+   "supported": true,
+   "ci": [
+    0.457,
+    0.728
+   ],
+   "first500": {
+    "첫 500자": 0.872,
+    "가운데 무작위 500자": 0.852
+   }
+  },
+  "주4": {
+   "p": 0.097,
+   "holm_p": 0.485,
+   "supported": false,
+   "ci": [
+    -0.325,
+    0.077
+   ],
+   "first500": null
+  },
+  "주5": {
+   "p": 0.8935,
+   "holm_p": 1.0,
+   "supported": false,
+   "ci": [
+    0.187,
+    0.909
+   ],
+   "first500": null
+  },
+  "주6": {
+   "p": 1.0,
+   "holm_p": 1.0,
+   "supported": false,
+   "ci": [
+    0.417,
+    0.909
+   ],
+   "first500": null
+  },
+  "주7": {
+   "p": 1.0,
+   "holm_p": 1.0,
+   "supported": false,
+   "ci": [
+    0.065,
+    0.382
+   ],
+   "first500": null
+  }
+ },
+ "summary": {
+  "주1": {
+   "recorded_supported": true,
+   "recorded_holm": 0.006,
+   "supported_share": 1.0,
+   "holm_below_05_share": 1.0,
+   "p_range": [
+    0.001,
+    0.001
+   ],
+   "holm_range": [
+    0.006,
+    0.006
+   ],
+   "ci_low_range": null
+  },
+  "주2": {
+   "recorded_supported": false,
+   "recorded_holm": 1.0,
+   "supported_share": 0.0,
+   "holm_below_05_share": 0.0,
+   "p_range": [
+    0.7925,
+    0.8175
+   ],
+   "holm_range": [
+    1.0,
+    1.0
+   ],
+   "ci_low_range": [
+    -2.149,
+    -2.002
+   ]
+  },
+  "주3": {
+   "recorded_supported": true,
+   "recorded_holm": 0.0035,
+   "supported_share": 1.0,
+   "holm_below_05_share": 1.0,
+   "p_range": [
+    0.0005,
+    0.0005
+   ],
+   "holm_range": [
+    0.0035,
+    0.0035
+   ],
+   "ci_low_range": [
+    0.457,
+    0.468
+   ]
+  },
+  "주4": {
+   "recorded_supported": false,
+   "recorded_holm": 0.485,
+   "supported_share": 0.0,
+   "holm_below_05_share": 0.0,
+   "p_range": [
+    0.0925,
+    0.118
+   ],
+   "holm_range": [
+    0.4625,
+    0.59
+   ],
+   "ci_low_range": [
+    -0.327,
+    -0.304
+   ]
+  },
+  "주5": {
+   "recorded_supported": false,
+   "recorded_holm": 1.0,
+   "supported_share": 0.0,
+   "holm_below_05_share": 0.0,
+   "p_range": [
+    0.8835,
+    0.904
+   ],
+   "holm_range": [
+    1.0,
+    1.0
+   ],
+   "ci_low_range": [
+    0.167,
+    0.2
+   ]
+  },
+  "주6": {
+   "recorded_supported": false,
+   "recorded_holm": 1.0,
+   "supported_share": 0.0,
+   "holm_below_05_share": 0.0,
+   "p_range": [
+    1.0,
+    1.0
+   ],
+   "holm_range": [
+    1.0,
+    1.0
+   ],
+   "ci_low_range": [
+    0.385,
+    0.417
+   ]
+  },
+  "주7": {
+   "recorded_supported": false,
+   "recorded_holm": 1.0,
+   "supported_share": 0.0,
+   "holm_below_05_share": 0.0,
+   "p_range": [
+    0.9985,
+    1.0
+   ],
+   "holm_range": [
+    1.0,
+    1.0
+   ],
+   "ci_low_range": [
+    0.065,
+    0.091
+   ]
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# Q3. 경찰·재판 낱말이 여성 지칭어 가까이(30음절 안) 나오는가. 여성 주인공 자리를 지칭어로 어림한다.
+corpus "data/rl/c4_corpus.jsonl" sha256 "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040"
+name "Q3 경찰·재판어 near 여성 지칭어(30음절) · 고대 대 신"
+layer kept
+let law = ["순사", "순검", "경찰", "경관", "형사", "재판소", "재판", "법정", "판사", "검사", "변호사", "감옥", "징역"]
+let women = ["부인", "낭자", "소져", "소저", "처녀", "아씨", "계집", "녀학생", "여학생"]
+from series in ["고대", "신"]
+find near(any(law), any(women), 30)
+group series
+show count, books, total, rate
+examples 3

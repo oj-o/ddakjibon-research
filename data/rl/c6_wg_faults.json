@@ -1,0 +1,27 @@
+[
+  {
+    "case": "i32 + u32 without a cast",
+    "caught_at": "run time, shader module creation (naga)",
+    "error": "Validation Error | Caused by: | In Device::create_shader_module | Shader '' validation error. Concrete error is available via `get_compilation_info`"
+  },
+  {
+    "case": "write to a read-only buffer",
+    "caught_at": "run time, shader module creation (naga)",
+    "error": "Validation Error | Caused by: | In Device::create_shader_module | Shader '' validation error. Concrete error is available via `get_compilation_info`"
+  },
+  {
+    "case": "f64 without enabling the feature",
+    "caught_at": "run time, shader module creation (naga)",
+    "error": "Validation Error | Caused by: | In Device::create_shader_module | Shader '' parsing error. Concrete error is available via `get_compilation_info`"
+  },
+  {
+    "case": "constant index out of bounds",
+    "caught_at": "run time, shader module creation (naga)",
+    "error": "Validation Error | Caused by: | In Device::create_shader_module | Shader '' validation error. Concrete error is available via `get_compilation_info`"
+  },
+  {
+    "case": "correct shader",
+    "caught_at": "not caught",
+    "error": null
+  }
+]

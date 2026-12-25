@@ -1,0 +1,11 @@
+# Q10. 고대소설 총서인데 근대 경찰·재판어가 나오는 책(경계 연구의 '어긋난 책' 후보).
+corpus "data/rl/c4_corpus.jsonl" sha256 "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040"
+name "Q10 고대 총서 안의 경찰·재판어 · 책별 상위 12"
+layer kept
+let law = ["순사", "순검", "경찰", "경관", "형사", "재판소", "판사", "검사", "변호사", "징역"]
+from series = "고대"
+find any(law)
+group title
+show count, rate
+top 12
+examples 4

@@ -1,0 +1,419 @@
+{
+ "check": [
+  {
+   "n": 6,
+   "sites": 29,
+   "exh_length": 40,
+   "bnb_length": 40,
+   "same_tree": true,
+   "exh_seconds": 0.001,
+   "bnb_seconds": 0.0003,
+   "ties": 1
+  },
+  {
+   "n": 6,
+   "sites": 33,
+   "exh_length": 48,
+   "bnb_length": 48,
+   "same_tree": true,
+   "exh_seconds": 0.001,
+   "bnb_seconds": 0.0003,
+   "ties": 2
+  },
+  {
+   "n": 6,
+   "sites": 35,
+   "exh_length": 47,
+   "bnb_length": 47,
+   "same_tree": true,
+   "exh_seconds": 0.001,
+   "bnb_seconds": 0.0004,
+   "ties": 1
+  },
+  {
+   "n": 7,
+   "sites": 44,
+   "exh_length": 55,
+   "bnb_length": 55,
+   "same_tree": true,
+   "exh_seconds": 0.002,
+   "bnb_seconds": 0.0007,
+   "ties": 1
+  },
+  {
+   "n": 7,
+   "sites": 43,
+   "exh_length": 70,
+   "bnb_length": 70,
+   "same_tree": true,
+   "exh_seconds": 0.001,
+   "bnb_seconds": 0.001,
+   "ties": 1
+  },
+  {
+   "n": 7,
+   "sites": 34,
+   "exh_length": 50,
+   "bnb_length": 50,
+   "same_tree": true,
+   "exh_seconds": 0.001,
+   "bnb_seconds": 0.001,
+   "ties": 1
+  },
+  {
+   "n": 8,
+   "sites": 50,
+   "exh_length": 80,
+   "bnb_length": 80,
+   "same_tree": true,
+   "exh_seconds": 0.015,
+   "bnb_seconds": 0.0006,
+   "ties": 1
+  },
+  {
+   "n": 8,
+   "sites": 69,
+   "exh_length": 119,
+   "bnb_length": 119,
+   "same_tree": true,
+   "exh_seconds": 0.008,
+   "bnb_seconds": 0.0008,
+   "ties": 1
+  },
+  {
+   "n": 8,
+   "sites": 57,
+   "exh_length": 93,
+   "bnb_length": 93,
+   "same_tree": true,
+   "exh_seconds": 0.007,
+   "bnb_seconds": 0.0005,
+   "ties": 1
+  },
+  {
+   "n": 9,
+   "sites": 69,
+   "exh_length": 124,
+   "bnb_length": 124,
+   "same_tree": true,
+   "exh_seconds": 0.096,
+   "bnb_seconds": 0.0016,
+   "ties": 1
+  },
+  {
+   "n": 9,
+   "sites": 75,
+   "exh_length": 137,
+   "bnb_length": 137,
+   "same_tree": true,
+   "exh_seconds": 0.086,
+   "bnb_seconds": 0.0021,
+   "ties": 1
+  },
+  {
+   "n": 9,
+   "sites": 73,
+   "exh_length": 127,
+   "bnb_length": 127,
+   "same_tree": true,
+   "exh_seconds": 0.099,
+   "bnb_seconds": 0.0012,
+   "ties": 1
+  }
+ ],
+ "timing": [
+  {
+   "n": 10,
+   "sites": 132,
+   "length": 241,
+   "greedy": 241,
+   "visited": 5832,
+   "seconds": 0.0,
+   "rf_to_true": 0
+  },
+  {
+   "n": 11,
+   "sites": 135,
+   "length": 284,
+   "greedy": 284,
+   "visited": 109622,
+   "seconds": 0.06,
+   "rf_to_true": 0
+  },
+  {
+   "n": 12,
+   "sites": 152,
+   "length": 334,
+   "greedy": 334,
+   "visited": 358548,
+   "seconds": 0.18,
+   "rf_to_true": 0
+  },
+  {
+   "n": 13,
+   "sites": 182,
+   "length": 406,
+   "greedy": 406,
+   "visited": 574582,
+   "seconds": 0.31,
+   "rf_to_true": 0
+  },
+  {
+   "n": 14,
+   "sites": 203,
+   "length": 454,
+   "greedy": 454,
+   "visited": 409598,
+   "seconds": 0.35,
+   "rf_to_true": 0
+  }
+ ],
+ "boot12": {
+  "boot": 100,
+  "seconds": 22.1,
+  "boot_seconds": 21.9,
+  "splits": [
+   [
+    "2,3",
+    100
+   ],
+   [
+    "2,3,8",
+    100
+   ],
+   [
+    "1,2,3,8",
+    75
+   ],
+   [
+    "1,2,3,6,8",
+    100
+   ],
+   [
+    "0,1,2,3,6,8",
+    98
+   ],
+   [
+    "4,10",
+    100
+   ],
+   [
+    "4,10,11",
+    100
+   ],
+   [
+    "4,9,10,11",
+    100
+   ],
+   [
+    "4,7,9,10,11",
+    100
+   ]
+  ]
+ },
+ "sanguo14": {
+  "sites": 11726,
+  "informative": 214,
+  "coverage": {
+   "3": 8075,
+   "4": 3269,
+   "5": 382
+  },
+  "per_base": [
+   {
+    "base": 6,
+    "witnesses": 5,
+    "rows": 753
+   },
+   {
+    "base": 7,
+    "witnesses": 2,
+    "rows": 0
+   },
+   {
+    "base": 4,
+    "witnesses": 4,
+    "rows": 0
+   },
+   {
+    "base": 13,
+    "witnesses": 6,
+    "rows": 10973
+   },
+   {
+    "base": 5,
+    "witnesses": 2,
+    "rows": 0
+   },
+   {
+    "base": 3,
+    "witnesses": 3,
+    "rows": 0
+   }
+  ],
+  "by_base": [
+   {
+    "base": "18204",
+    "witnesses": [
+     "18204",
+     "18702",
+     "19021"
+    ],
+    "sites": 753,
+    "informative": 0
+   },
+   {
+    "base": "18966",
+    "witnesses": [
+     "18966",
+     "18203",
+     "18215",
+     "18213",
+     "18702",
+     "18270"
+    ],
+    "sites": 10973,
+    "informative": 214,
+    "length": 283,
+    "ties": 5,
+    "splits": [
+     [
+      "0,1",
+      188
+     ],
+     [
+      "2,4",
+      185
+     ],
+     [
+      "0,1,5",
+      185
+     ]
+    ],
+    "strict_consensus": [
+     [
+      "0,1",
+      188
+     ]
+    ],
+    "boot_strict_freq": [
+     [
+      "0,1",
+      188
+     ],
+     [
+      "0,2",
+      70
+     ],
+     [
+      "0,1,2",
+      70
+     ],
+     [
+      "3,4",
+      69
+     ]
+    ],
+    "named_strict": [
+     [
+      [
+       "18966",
+       "18203"
+      ],
+      188
+     ]
+    ]
+   }
+  ],
+  "seconds": 2.1,
+  "witnesses": [
+   {
+    "id": "18270",
+    "title": "(고대명장)관운장실긔",
+    "length": 43822
+   },
+   {
+    "id": "18536",
+    "title": "대담강유실긔",
+    "length": 87123
+   },
+   {
+    "id": "18458",
+    "title": "(삼국풍진)산냥대젼",
+    "length": 20945
+   },
+   {
+    "id": "18213",
+    "title": "(고대소설)삼국대젼",
+    "length": 59539
+   },
+   {
+    "id": "18202",
+    "title": "(무쌍언문)삼국지",
+    "length": 106338
+   },
+   {
+    "id": "18203",
+    "title": "(무쌍언문)삼국지",
+    "length": 87671
+   },
+   {
+    "id": "18204",
+    "title": "(무쌍언문)삼국지",
+    "length": 142448
+   },
+   {
+    "id": "18205",
+    "title": "(무쌍언문)삼국지",
+    "length": 118046
+   },
+   {
+    "id": "18417",
+    "title": "(독행쳔리)오관참장긔",
+    "length": 24514
+   },
+   {
+    "id": "18702",
+    "title": "쟝비마쵸실긔",
+    "length": 51251
+   },
+   {
+    "id": "18869",
+    "title": "젹벽가",
+    "length": 15486
+   },
+   {
+    "id": "18215",
+    "title": "(삼국풍진)졔갈량",
+    "length": 66960
+   },
+   {
+    "id": "19021",
+    "title": "(삼국풍진)한수대젼",
+    "length": 22069
+   },
+   {
+    "id": "18966",
+    "title": "(삼국풍진)화용도실긔",
+    "length": 91150
+   }
+  ],
+  "reads_at_informative": {
+   "18204": 0,
+   "18205": 0,
+   "18202": 0,
+   "18966": 214,
+   "18203": 214,
+   "18536": 0,
+   "18215": 7,
+   "18213": 196,
+   "18702": 153,
+   "18270": 115,
+   "18417": 0,
+   "19021": 0,
+   "18458": 0,
+   "18869": 0
+  },
+  "bnb_possible": false
+ }
+}

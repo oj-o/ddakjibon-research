@@ -1,0 +1,4 @@
+# 다른 말뭉치를 위해 쓴 질의(해시가 다름)
+corpus "data/rl/c4_corpus.jsonl" sha256 "ec19bc1c41faf90cfa2e507e8dd37521ab54e1798bb9d7fcc2ccdb886212c4e5"
+layer kept
+find "순사"

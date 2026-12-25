@@ -1,0 +1,492 @@
+{
+ "reader": "Claude (not a person)",
+ "counts": {
+  "narrow": 13,
+  "model": 36,
+  "ambiguous": 1
+ },
+ "by_kind": {
+  "duplicate_tie|model": 4,
+  "duplicate_tie|narrow": 3,
+  "parse|model": 10,
+  "quote_not_found|ambiguous": 1,
+  "quote_not_found|model": 14,
+  "quote_not_found|narrow": 3,
+  "sex_conflict|model": 1,
+  "target_missing|narrow": 5,
+  "too_many_centres|model": 7,
+  "too_many_centres|narrow": 2
+ },
+ "by_sub": {
+  "ambiguous|orthography": 1,
+  "model|centre": 7,
+  "model|quote": 14,
+  "model|repeat": 4,
+  "model|sex": 1,
+  "model|spacing": 10,
+  "narrow|cap": 4,
+  "narrow|centre_genre": 2,
+  "narrow|checker": 3,
+  "narrow|direction": 3,
+  "narrow|group": 1
+ },
+ "by_model": {
+  "gemma|model": 20,
+  "gemma|narrow": 7,
+  "qwen|ambiguous": 1,
+  "qwen|model": 16,
+  "qwen|narrow": 6
+ },
+ "rows": [
+  {
+   "no": 1,
+   "model": "gemma",
+   "doc": "CNTS-00047818951",
+   "kind": "target_missing",
+   "label": "narrow",
+   "sub": "cap",
+   "why": "셔갑은 쳘구의 아버지로 본문에 있으나 12명 목록 밖"
+  },
+  {
+   "no": 2,
+   "model": "gemma",
+   "doc": "CNTS-00047818951",
+   "kind": "duplicate_tie",
+   "label": "model",
+   "sub": "repeat",
+   "why": "같은 부부 관계를 관계없는 인용으로 한 번 더"
+  },
+  {
+   "no": 3,
+   "model": "gemma",
+   "doc": "CNTS-00047818324",
+   "kind": "duplicate_tie",
+   "label": "narrow",
+   "sub": "direction",
+   "why": "한노인이 돕고 둑겁도 돕는 서로 다른 두 행위. 방향 없는 같은 종류로는 겹침"
+  },
+  {
+   "no": 4,
+   "model": "gemma",
+   "doc": "CNTS-00047818711",
+   "kind": "parse",
+   "label": "model",
+   "sub": "spacing",
+   "why": "끝 빈칸('요 ')"
+  },
+  {
+   "no": 5,
+   "model": "gemma",
+   "doc": "CNTS-00047819021",
+   "kind": "parse",
+   "label": "model",
+   "sub": "spacing",
+   "why": "끝 빈칸('요 ')"
+  },
+  {
+   "no": 6,
+   "model": "gemma",
+   "doc": "CNTS-00047818709",
+   "kind": "parse",
+   "label": "model",
+   "sub": "spacing",
+   "why": "끝 빈칸"
+  },
+  {
+   "no": 7,
+   "model": "gemma",
+   "doc": "CNTS-00047818644",
+   "kind": "sex_conflict",
+   "label": "model",
+   "sub": "sex",
+   "why": "자기 설명은 '심소년'인데 성별을 여로 적음"
+  },
+  {
+   "no": 8,
+   "model": "gemma",
+   "doc": "CNTS-00047818822",
+   "kind": "duplicate_tie",
+   "label": "narrow",
+   "sub": "direction",
+   "why": "'믿는다'는 다른 행위를 정혼·연인으로 한 번 더. 감정을 담을 범주가 없음"
+  },
+  {
+   "no": 9,
+   "model": "gemma",
+   "doc": "CNTS-00047818164",
+   "kind": "parse",
+   "label": "model",
+   "sub": "spacing",
+   "why": "끝 빈칸"
+  },
+  {
+   "no": 10,
+   "model": "gemma",
+   "doc": "CNTS-00047818529",
+   "kind": "quote_not_found",
+   "label": "narrow",
+   "sub": "checker",
+   "why": "인용은 본문에 그대로 있음. 한문 위주라 한글 열쇠가 6자 미만"
+  },
+  {
+   "no": 11,
+   "model": "gemma",
+   "doc": "CNTS-00047818279",
+   "kind": "target_missing",
+   "label": "narrow",
+   "sub": "cap",
+   "why": "항백은 실제 인물. 12명 목록 밖"
+  },
+  {
+   "no": 12,
+   "model": "gemma",
+   "doc": "CNTS-00047818506",
+   "kind": "target_missing",
+   "label": "narrow",
+   "sub": "group",
+   "why": "'박씨의 친부모'는 두 사람 묶음. 인물 형에는 묶음이 없음"
+  },
+  {
+   "no": 13,
+   "model": "gemma",
+   "doc": "CNTS-00047818313",
+   "kind": "parse",
+   "label": "model",
+   "sub": "spacing",
+   "why": "끝 빈칸"
+  },
+  {
+   "no": 14,
+   "model": "gemma",
+   "doc": "CNTS-00047818772",
+   "kind": "parse",
+   "label": "model",
+   "sub": "spacing",
+   "why": "끝 빈칸"
+  },
+  {
+   "no": 15,
+   "model": "gemma",
+   "doc": "CNTS-00047818772",
+   "kind": "parse",
+   "label": "model",
+   "sub": "spacing",
+   "why": "끝 빈칸"
+  },
+  {
+   "no": 16,
+   "model": "gemma",
+   "doc": "CNTS-00047818810",
+   "kind": "target_missing",
+   "label": "narrow",
+   "sub": "cap",
+   "why": "진무(陳武)는 본문의 다른 인물. 목록 밖"
+  },
+  {
+   "no": 17,
+   "model": "gemma",
+   "doc": "CNTS-00047818420",
+   "kind": "parse",
+   "label": "model",
+   "sub": "spacing",
+   "why": "끝 빈칸"
+  },
+  {
+   "no": 18,
+   "model": "gemma",
+   "doc": "CNTS-00047818420",
+   "kind": "parse",
+   "label": "model",
+   "sub": "spacing",
+   "why": "끝 빈칸"
+  },
+  {
+   "no": 19,
+   "model": "gemma",
+   "doc": "CNTS-00047818649",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "본문에 없는 문장(모델이 지은 설명)"
+  },
+  {
+   "no": 20,
+   "model": "gemma",
+   "doc": "CNTS-00047818595",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "떨어진 두 구절을 붙임"
+  },
+  {
+   "no": 21,
+   "model": "gemma",
+   "doc": "CNTS-00047818243",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "'...'로 이어 붙인 인용"
+  },
+  {
+   "no": 22,
+   "model": "gemma",
+   "doc": "CNTS-00047818175",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "반복 붕괴('l l l')"
+  },
+  {
+   "no": 23,
+   "model": "gemma",
+   "doc": "CNTS-00047818153",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "주어를 바꿔 다시 씀"
+  },
+  {
+   "no": 24,
+   "model": "gemma",
+   "doc": "CNTS-00047818497",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "'...'로 이어 붙인 인용"
+  },
+  {
+   "no": 25,
+   "model": "gemma",
+   "doc": "CNTS-00047818259",
+   "kind": "duplicate_tie",
+   "label": "model",
+   "sub": "repeat",
+   "why": "둘째 인용은 '서로 모른다'는 대목"
+  },
+  {
+   "no": 26,
+   "model": "gemma",
+   "doc": "CNTS-00047818668",
+   "kind": "parse",
+   "label": "model",
+   "sub": "spacing",
+   "why": "끝 빈칸"
+  },
+  {
+   "no": 27,
+   "model": "gemma",
+   "doc": "CNTS-00047818668",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "'...'로 이어 붙인 인용"
+  },
+  {
+   "no": 28,
+   "model": "qwen",
+   "doc": "CNTS-00047818613",
+   "kind": "quote_not_found",
+   "label": "narrow",
+   "sub": "checker",
+   "why": "인물 소개 줄이 본문에 그대로 있음. 한자 위주"
+  },
+  {
+   "no": 29,
+   "model": "qwen",
+   "doc": "CNTS-00047818410",
+   "kind": "too_many_centres",
+   "label": "model",
+   "sub": "centre",
+   "why": "춘향전에서 7명을 중심인물로"
+  },
+  {
+   "no": 30,
+   "model": "qwen",
+   "doc": "CNTS-00047818410",
+   "kind": "quote_not_found",
+   "label": "narrow",
+   "sub": "checker",
+   "why": "인용은 본문에 그대로 있음. 한문 위주"
+  },
+  {
+   "no": 31,
+   "model": "qwen",
+   "doc": "CNTS-00047818975",
+   "kind": "too_many_centres",
+   "label": "model",
+   "sub": "centre",
+   "why": "7명을 중심인물로"
+  },
+  {
+   "no": 32,
+   "model": "qwen",
+   "doc": "CNTS-00047818501",
+   "kind": "duplicate_tie",
+   "label": "model",
+   "sub": "repeat",
+   "why": "같은 장면을 방향만 바꿔 두 번"
+  },
+  {
+   "no": 33,
+   "model": "qwen",
+   "doc": "CNTS-00047818744",
+   "kind": "duplicate_tie",
+   "label": "narrow",
+   "sub": "direction",
+   "why": "아첨과 신임, 방향이 다른 두 행위를 같은 '상관과 부하'로"
+  },
+  {
+   "no": 34,
+   "model": "qwen",
+   "doc": "CNTS-00047818856",
+   "kind": "too_many_centres",
+   "label": "model",
+   "sub": "centre",
+   "why": "10명을 중심인물로"
+  },
+  {
+   "no": 35,
+   "model": "qwen",
+   "doc": "CNTS-00047818529",
+   "kind": "quote_not_found",
+   "label": "ambiguous",
+   "sub": "orthography",
+   "why": "본문 디지털 텍스트에서 아래아 음절('ᄂᆞᆫ')이 빠짐. 모델이 '난'을 되살림"
+  },
+  {
+   "no": 36,
+   "model": "qwen",
+   "doc": "CNTS-00047818279",
+   "kind": "too_many_centres",
+   "label": "model",
+   "sub": "centre",
+   "why": "초한 이야기의 중심은 항우·유방인데 12명 모두"
+  },
+  {
+   "no": 37,
+   "model": "qwen",
+   "doc": "CNTS-00047818817",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "본문에 없는 구절"
+  },
+  {
+   "no": 38,
+   "model": "qwen",
+   "doc": "CNTS-00047818171",
+   "kind": "too_many_centres",
+   "label": "model",
+   "sub": "centre",
+   "why": "10명을 중심인물로"
+  },
+  {
+   "no": 39,
+   "model": "qwen",
+   "doc": "CNTS-00047818313",
+   "kind": "too_many_centres",
+   "label": "model",
+   "sub": "centre",
+   "why": "편집자·서문 필자까지 넣고 5명을 중심으로"
+  },
+  {
+   "no": 40,
+   "model": "qwen",
+   "doc": "CNTS-00047818965",
+   "kind": "too_many_centres",
+   "label": "model",
+   "sub": "centre",
+   "why": "6명을 중심인물로"
+  },
+  {
+   "no": 41,
+   "model": "qwen",
+   "doc": "CNTS-00047818308",
+   "kind": "target_missing",
+   "label": "narrow",
+   "sub": "cap",
+   "why": "최옥(최션생)은 본문 인물. 목록 밖"
+  },
+  {
+   "no": 42,
+   "model": "qwen",
+   "doc": "CNTS-00047819042",
+   "kind": "too_many_centres",
+   "label": "narrow",
+   "sub": "centre_genre",
+   "why": "진시황실긔는 일화마다 주인공이 바뀌는 연대기. 한두 명 가정이 맞지 않음"
+  },
+  {
+   "no": 43,
+   "model": "qwen",
+   "doc": "CNTS-00047818649",
+   "kind": "duplicate_tie",
+   "label": "model",
+   "sub": "repeat",
+   "why": "같은 인용으로 방향만 바꿔 두 번"
+  },
+  {
+   "no": 44,
+   "model": "qwen",
+   "doc": "CNTS-00047818722",
+   "kind": "too_many_centres",
+   "label": "narrow",
+   "sub": "centre_genre",
+   "why": "두 쌍의 연인이 나란히 가는 이중 줄거리"
+  },
+  {
+   "no": 45,
+   "model": "qwen",
+   "doc": "CNTS-00047818800",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "현대 맞춤법으로 지은 구절"
+  },
+  {
+   "no": 46,
+   "model": "qwen",
+   "doc": "CNTS-00047818610",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "현대 맞춤법(춘식)으로 다시 씀"
+  },
+  {
+   "no": 47,
+   "model": "qwen",
+   "doc": "CNTS-00047818974",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "다른 인물의 구절을 바꿔 씀"
+  },
+  {
+   "no": 48,
+   "model": "qwen",
+   "doc": "CNTS-00047818974",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "주어를 덧붙인 재구성"
+  },
+  {
+   "no": 49,
+   "model": "qwen",
+   "doc": "CNTS-00047818974",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "인물 이름을 바꿔 씀"
+  },
+  {
+   "no": 50,
+   "model": "qwen",
+   "doc": "CNTS-00047818423",
+   "kind": "quote_not_found",
+   "label": "model",
+   "sub": "quote",
+   "why": "떨어진 구절을 이어 붙임. what도 'a는 b의…' 틀 그대로"
+  }
+ ]
+}

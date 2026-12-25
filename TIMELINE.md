@@ -1,0 +1,371 @@
+# 연구 과정의 타임라인과 시계열 분석
+
+자동 생성 12-25 18:57 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+
+## 요약
+
+- 유형·관계 연구를 시작한 12-18 17:03부터 169.9시간 가운데 계산이 돈 시간은 84.1시간(50%)이다.
+- 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
+- 실패와 문제는 29건 기록되었다.
+- Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
+
+## 예상과 실제 (분)
+
+| 단계 | 첫 예상 | 실제 | 배 |
+|---|---|---|---|
+| 4. 신경망 학습 (분류와 대조학습) | 115 | 108 | 0.9 |
+| 5. 유형별 질문 (Qwen3.8-27B) | 180 | 267 | 1.5 |
+| 6. 유형별 질문 (Gemma-4-31B) | 200 | 1098 | 5.5 |
+| 7. 근거 재판정 (Gemma-4-31B) | 35 | 10 | 0.3 |
+| 8. 근거 재판정 (Qwen3.8-27B) | 35 | 9 | 0.3 |
+| 9. 인물 관계 추출 (Gemma-4-31B) | 210 | 293 | 1.4 |
+| 10. 인물 관계 추출 (Qwen3.8-27B) | 210 | 191 | 0.9 |
+
+## 단계
+
+| 단계 | 시작 | 끝 | 시간 | 상태 |
+|---|---|---|---|---|
+| 1. 외부 데이터 연결 | 12-16 22:18 | 12-16 22:27 | 0.15 | done |
+| 3-1. GPU 추가 학습 (seed 1) | 12-16 22:30 | 12-17 00:42 | 2.2 | done |
+| 2. API 추가 분석 (누적 사용액, 상한 500) | 12-16 22:30 | 12-16 22:35 | 0.08 | done |
+| 4. 분석·논문 보완 | 12-16 22:37 | 12-17 12:50 | 14.22 | done |
+| 5. 남은 크레딧 분석 (잔액 10.90달러) | 12-16 22:49 | 12-16 22:50 | 0.01 | done |
+| 3-2. GPU 추가 학습 (seed 2) | 12-17 00:42 | 12-17 02:53 | 2.19 | done |
+| 3-3. GPU 추가 학습 (seed 3) | 12-17 02:54 | 12-17 05:06 | 2.21 | done |
+| 0. 모델 4종 내려받기 | 12-17 12:44 | 12-17 14:09 | 1.41 | done |
+| 2. EXAONE-4.5-33B 채점·대조 | 12-17 15:21 | 12-17 16:46 | 1.42 | done |
+| 4. Qwen3.8-27B 채점·대조 | 12-17 16:12 | 12-17 18:07 | 1.92 | done |
+| 1. Ministral-3-14B 채점·대조 | 12-17 16:43 | 12-17 16:46 | 0.06 | done |
+| 3. Gemma-4-31B 채점·대조 | 12-17 16:49 | 12-17 18:07 | 1.32 | done |
+| 1. 문장 임베딩 (KURE-v1) | 12-18 16:35 | 12-18 16:53 | 0.3 | done |
+| 4. 신경망 학습 (분류와 대조학습) | 12-18 17:03 | 12-18 18:51 | 1.81 | done |
+| 2. 분류 학습과 교차검증 | 12-18 17:05 | 12-18 17:17 | 0.2 | done |
+| 3. 군집, 화제, 관계망, 서사 곡선 | 12-18 17:19 | 12-18 17:20 | 0.01 | done |
+| 5. 유형별 질문 (Qwen3.8-27B) | 12-18 18:54 | 12-18 23:22 | 4.46 | done |
+| 6. 유형별 질문 (Gemma-4-31B) | 12-18 23:25 | 12-19 17:42 | 18.3 | done |
+| 1. 경계: 시기·발행처 통제, 지우기, 길이, 섞임 | 12-19 15:51 | 12-20 00:01 | 8.17 | done |
+| 7. 근거 재판정 (Gemma-4-31B) | 12-19 17:43 | 12-19 17:52 | 0.16 | done |
+| 8. 근거 재판정 (Qwen3.8-27B) | 12-19 17:54 | 12-19 18:02 | 0.15 | done |
+| 9. 인물 관계 추출 (Gemma-4-31B) | 12-19 18:04 | 12-19 22:57 | 4.88 | done |
+| 10. 인물 관계 추출 (Qwen3.8-27B) | 12-19 22:59 | 12-20 02:09 | 3.18 | done |
+| 2. 본문 재사용: 찾기, 관계, 방향, 이본 나무 | 12-20 14:56 | 12-20 15:03 | 0.12 | done |
+| 1. 장르·시기·작품마다 따로 배우기 | 12-21 11:37 | 12-21 21:20 | 9.71 | done |
+| 4. 교감과 계보 (실질 이문·표기 이문) | 12-21 12:39 | 12-21 12:39 | 0.0 | done |
+| 3. 고쳐 쓴 글 찾기 (의미 벡터) | 12-21 21:20 | 12-21 21:24 | 0.06 | done |
+| 2. 서술 방식과 사회 (Qwen3.8-27B) | 12-21 22:27 | 12-22 14:58 | 16.53 | done |
+| 3. 서술 방식과 사회 (Gemma-4-31B) | 12-22 00:32 | 12-23 07:28 | 30.92 | done |
+| 4. 언어모델 방식 비교 | 12-23 07:28 | 12-23 15:24 | 7.92 | done |
+
+## 시간순 기록
+
+| 시각 | 구분 | 내용 |
+|---|---|---|
+| 12-15 21:00 | 단계 | 추리소설 딱지본 연구: 문자 언어모델 학습과 장르 적응 실험 |
+| 12-15 21:51 | 요청 | 계속 학습 진행, 모든 학습이 끝나면 결과 리포트 |
+| 12-15 21:53 | 요청 | 학습 끝나면 민감도 실험까지 하고 결과 리포트 작성, 모든 학습/분석 멈춤없이 진행, 벤치마킹까지 실시, 테스트 검증 포함 |
+| 12-15 21:59 | 요청 | 진행 상황 알려줘, 계속 학습, 실험진행 |
+| 12-15 22:00 | 요청 | 진행 상황 알려줘, % 시각화 |
+| 12-15 22:01 | 요청 | 진행상황 실시간 표시 |
+| 12-15 22:02 | 요청 | 프로그램 종료하여도, 서버에서 계속 수행하도록 진행, 다음날 연결되면 확인할 수 있도록, 남은 시간 표시 |
+| 12-15 22:16 | 요청 | 학습 현황 외부 타 기기(모바일, 다른 사람 등)에서도 모니터링할 수 있도록, 브라우저에서 실행가능하도록 표시 |
+| 12-15 22:20 | 요청 | 다른 방법으로 외부에서 모니터링 |
+| 12-15 22:23 | 요청 | 다른 세션에서 진행되는 작업들도 모니터링 가능하게 |
+| 12-15 22:26 | 요청 | 버튼으로 구분하여 각 세션별 모니터링, 다른 세션도 동일하게 단계별 진행상황 표시 |
+| 12-16 19:00 | 단계 | OpenAI API로 채점·대조 (크레딧 소진까지) |
+| 12-16 19:02 | 요청 | 키 저장했어, 시험 실행 후 본 실행까지 진행 |
+| 12-16 19:32 | 요청 | 진행 상황 알려줘, 연구 방법에 따른 계산 과정 표시 |
+| 12-16 19:35 | 요청 | 디지털인문학 연구적 의의 |
+| 12-16 19:38 | 요청 | 2~3 고려하여 논문으로 발전, 검증보다는 가능성 검토, 공개된 자료라 4번은 해결 |
+| 12-16 22:18 | 시작 | 1. 외부 데이터 연결 |
+| 12-16 22:27 | 완료 | 1. 외부 데이터 연결 |
+| 12-16 22:30 | 시작 | 3-1. GPU 추가 학습 (seed 1) |
+| 12-16 22:30 | 시작 | 2. API 추가 분석 (누적 사용액, 상한 500) |
+| 12-16 22:35 | 완료 | 2. API 추가 분석 (누적 사용액, 상한 500) |
+| 12-16 22:37 | 시작 | 4. 분석·논문 보완 |
+| 12-16 22:39 | 요청 | 나머지 크레딧 소진하여 분석 |
+| 12-16 22:49 | 시작 | 5. 남은 크레딧 분석 (잔액 10.90달러) |
+| 12-16 22:50 | 완료 | 5. 남은 크레딧 분석 (잔액 10.90달러) |
+| 12-17 00:42 | 완료 | 3-1. GPU 추가 학습 (seed 1) |
+| 12-17 00:42 | 시작 | 3-2. GPU 추가 학습 (seed 2) |
+| 12-17 02:53 | 완료 | 3-2. GPU 추가 학습 (seed 2) |
+| 12-17 02:54 | 시작 | 3-3. GPU 추가 학습 (seed 3) |
+| 12-17 05:06 | 완료 | 3-3. GPU 추가 학습 (seed 3) |
+| 12-17 12:44 | 시작 | 0. 모델 4종 내려받기 |
+| 12-17 12:48 | 요청 | 현재까지 구글드라이브에 올라온 내용들도 모두 추가 학습, 데이터가 계속 올라오니 매일 업데이트하여 자동 추가 학습, 주기 설정 |
+| 12-17 12:50 | 완료 | 4. 분석·논문 보완 |
+| 12-17 14:09 | 완료 | 0. 모델 4종 내려받기 |
+| 12-17 14:29 | 요청 | 웹 지시 창 암호 설정 |
+| 12-17 15:00 | 단계 | 공개 모델 4종으로 다시 채점 (Ministral, EXAONE, Gemma, Qwen) |
+| 12-17 15:21 | 시작 | 2. EXAONE-4.5-33B 채점·대조 |
+| 12-17 16:12 | 시작 | 4. Qwen3.8-27B 채점·대조 |
+| 12-17 16:43 | 시작 | 1. Ministral-3-14B 채점·대조 |
+| 12-17 16:46 | 완료 | 1. Ministral-3-14B 채점·대조 |
+| 12-17 16:46 | 완료 | 2. EXAONE-4.5-33B 채점·대조 |
+| 12-17 16:49 | 시작 | 3. Gemma-4-31B 채점·대조 |
+| 12-17 18:07 | 완료 | 3. Gemma-4-31B 채점·대조 |
+| 12-17 18:07 | 완료 | 4. Qwen3.8-27B 채점·대조 |
+| 12-17 20:12 | 요청 | 중단된 연구들 계속 진행 |
+| 12-17 20:21 | 요청 | 모니터링 페이지 출력 |
+| 12-17 20:32 | 요청 | 임시 새 주소로 |
+| 12-17 22:00 | 결정 | OpenAI API 사용 중지 (연구자 지시). 이후 공개 모델만 씀 |
+| 12-17 22:29 | 요청 | 삭제하지는 말고 사용만 중지, 결과는 논문 형태로 출력, 검토 필요 - 첨부로 모델별 비교 결과 상세, raw data 표시 |
+| 12-17 22:54 | 요청 | 나머지 10건도 본문 확인하여 논문에 반영, 각 전문용어들 설명은 주석처리, 인용구도 주석 |
+| 12-17 23:44 | 요청 | 6.3절에 첫 채점과 재채점 값 구분 반영 |
+| 12-18 15:30 | 문제 | 공개 모델에게 고를 답을 질문에 적지 않은 설계 실수 발견. 405건에서 멈추고 고쳐 다시 실행 |
+| 12-18 15:45 | 요청 | 추리소설 외에 다른 딱지본 소설들도 분석 검토, 연구방법론 제시, 각 장르나 특성에 맞는 연구방법으로 |
+| 12-18 16:35 | 시작 | 1. 문장 임베딩 (KURE-v1) |
+| 12-18 16:53 | 완료 | 1. 문장 임베딩 (KURE-v1) |
+| 12-18 17:03 | 단계 | 유형·관계 학습 시작 (임베딩, 분류, 군집, 신경망, 유형별 질문, 인물 관계) |
+| 12-18 17:03 | 시작 | 4. 신경망 학습 (분류와 대조학습) |
+| 12-18 17:05 | 시작 | 2. 분류 학습과 교차검증 |
+| 12-18 17:08 | 실패 | FAILED scripts/dh_learn.py (try 1) |
+| 12-18 17:08 | 문제 | 분류 학습이 스레드 과다로 실패 → 스레드 1개로 고쳐 재실행 |
+| 12-18 17:17 | 완료 | done scripts/dh_learn.py |
+| 12-18 17:17 | 완료 | done scripts/dh_map.py |
+| 12-18 17:17 | 완료 | 2. 분류 학습과 교차검증 |
+| 12-18 17:19 | 시작 | 3. 군집, 화제, 관계망, 서사 곡선 |
+| 12-18 17:20 | 완료 | 3. 군집, 화제, 관계망, 서사 곡선 |
+| 12-18 17:37 | 요청 | 진행 상황 알려줘, 남은 시간 표시, 종료되면 결과 시각화 |
+| 12-18 18:51 | 완료 | done scripts/dh_neural.py |
+| 12-18 18:51 | 완료 | 4. 신경망 학습 (분류와 대조학습) |
+| 12-18 18:52 | 실패 | FAILED scripts/genre_models.py all (try 1) |
+| 12-18 18:52 | 문제 | 다른 세션 작업이 GPU 메모리를 더 써서 공개 모델 시작 실패(3회) → 남은 메모리에 맞추고 일부를 주메모리로 내려 재실행 |
+| 12-18 18:53 | 실패 | FAILED scripts/genre_models.py all (try 2) |
+| 12-18 18:53 | 실패 | FAILED scripts/genre_models.py all (try 3) |
+| 12-18 18:54 | 재시작 | restarted the reading stages: less free GPU memory than before |
+| 12-18 18:54 | 시작 | 5. 유형별 질문 (Qwen3.8-27B) |
+| 12-18 23:22 | 완료 | 5. 유형별 질문 (Qwen3.8-27B) |
+| 12-18 23:25 | 시작 | 6. 유형별 질문 (Gemma-4-31B) |
+| 12-19 15:17 | 실패 | FAILED scripts/genre_models.py all (try 1) |
+| 12-19 15:17 | 재시작 | restarted Gemma fully on the GPU (other session's job ended) |
+| 12-19 15:17 | 고침 | Gemma가 다섯 배 느림을 확인. 다른 작업이 끝나 모델을 GPU에 모두 올려 재시작 |
+| 12-19 15:17 | 요청 | 다음 연구 스탭 설명, 모두 종료되면 해야 할 분석 |
+| 12-19 15:35 | 요청 | 각 연구로 알 수 있는 것들, 논문은 여러 개 나올 수 있음 |
+| 12-19 15:48 | 요청 | 2 고대소설과 신소설의 경계 그 경계가 본문에도 있는가 계산 끝남, 사람 확인 필요 3 본문 재사용과 이본 책들이 무엇을 베끼고 잘라 냈는가 계산 끝남, 원문 대조 필요 위 두 가지 관련하여 필요한 추가 연구 진행, 사람 확인은 현 단계에서 없음, 기 |
+| 12-19 15:49 | 설계 | 경계·재사용 연구 설계 고정 (EXPERIMENT_BOUNDARY_REUSE.md) |
+| 12-19 15:51 | 문제 | 경계 연구 코드 오류로 첫 계산에서 멈춤. 세션이 끊겨 8시간 동안 모름 |
+| 12-19 15:51 | 시작 | 1. 경계: 시기·발행처 통제, 지우기, 길이, 섞임 |
+| 12-19 17:42 | 완료 | 6. 유형별 질문 (Gemma-4-31B) |
+| 12-19 17:43 | 시작 | 7. 근거 재판정 (Gemma-4-31B) |
+| 12-19 17:52 | 완료 | 7. 근거 재판정 (Gemma-4-31B) |
+| 12-19 17:54 | 시작 | 8. 근거 재판정 (Qwen3.8-27B) |
+| 12-19 18:02 | 완료 | 8. 근거 재판정 (Qwen3.8-27B) |
+| 12-19 18:03 | 완료 | done scripts/genre_models.py all |
+| 12-19 18:04 | 시작 | 9. 인물 관계 추출 (Gemma-4-31B) |
+| 12-19 22:57 | 완료 | 9. 인물 관계 추출 (Gemma-4-31B) |
+| 12-19 22:59 | 시작 | 10. 인물 관계 추출 (Qwen3.8-27B) |
+| 12-19 23:40 | 요청 | 이번 완료되면 다음 연구 진행, 딱지본 ML 모델 관련한 추가 연구 수행 |
+| 12-19 23:41 | 고침 | 경계 연구 코드 고쳐 재실행 |
+| 12-20 00:01 | 발견 | 발행년 1년 안·같은 발행처 짝에서도 본문이 신소설을 93% 맞게 가림. 22책은 여섯 방법 모두 총서와 반대 |
+| 12-20 00:01 | 완료 | 1. 경계: 시기·발행처 통제, 지우기, 길이, 섞임 |
+| 12-20 02:09 | 완료 | done scripts/dh_people.py all |
+| 12-20 02:09 | 완료 | all finished |
+| 12-20 02:09 | 완료 | 10. 인물 관계 추출 (Qwen3.8-27B) |
+| 12-20 14:54 | 요청 | 각 소설/장르/사회별 서사 분석 관련 연구 각각 기준점 잡아서 개별 학습 모델로 과거 선행연구를 현대 AI ML 연구방법으로 재해석도 가능 |
+| 12-20 14:56 | 시작 | 2. 본문 재사용: 찾기, 관계, 방향, 이본 나무 |
+| 12-20 14:59 | 설계 | 서사·언어모델 연구 설계 고정 (EXPERIMENT_NARRATIVE.md) |
+| 12-20 15:03 | 발견 | 「수일롱」이 신소설 세 편의 글을 이어 붙인 책임을 찾음(39%). 베낀 방향 판정은 실제 책에서 65%로 믿을 수 없음 |
+| 12-20 15:03 | 완료 | 2. 본문 재사용: 찾기, 관계, 방향, 이본 나무 |
+| 12-20 15:23 | 문제 | 걸음 수 시험이 끝났으나 다음 단계를 띄우던 세션이 끊겨 20시간 동안 계산이 멈춤 |
+| 12-21 11:36 | 요청 | 연구 진행 상황 확인, 문제점 보고 |
+| 12-21 11:37 | 고침 | 모든 단계를 서버 실행 묶음으로 다시 띄움 |
+| 12-21 11:37 | 시작 | 1. 장르·시기·작품마다 따로 배우기 |
+| 12-21 12:07 | 요청 | 학습량이 많아도 진행, 시간 오래 걸려도 좋으니 계속 진행, 깊게 연구할 수 있는 분야로, 필요하다면 반복학습도 가능, 고전 연구방법론 참고 |
+| 12-21 12:26 | 재시작 | queue started (pid 2478428) |
+| 12-21 12:26 | 시작 | start (try 1): scripts/nv_models.py all |
+| 12-21 12:26 | 고침 | 서버 작업 대기열 도입: 세션이 끊겨도 단계별로 이어짐 |
+| 12-21 12:34 | 재시작 | queue started (pid 2480876) |
+| 12-21 12:34 | 시작 | start (try 1): scripts/br_stemma.py |
+| 12-21 12:34 | 완료 | done: scripts/br_stemma.py |
+| 12-21 12:39 | 시작 | start (try 1): scripts/br_stemma.py  # accidentals with missing witnesses |
+| 12-21 12:39 | 완료 | done: scripts/br_stemma.py  # accidentals with missing witnesses |
+| 12-21 12:39 | 발견 | 춘향전 이본 6종의 계보: 「옥중화」-「신옥중가인」, 「증수」-「선한문」 가지가 재표집 300번에서 거의 매번 나옴 |
+| 12-21 12:39 | 시작 | 4. 교감과 계보 (실질 이문·표기 이문) |
+| 12-21 12:39 | 완료 | 4. 교감과 계보 (실질 이문·표기 이문) |
+| 12-21 12:42 | 실패 | FAILED (try 1): scripts/nv_models.py all |
+| 12-21 12:45 | 시작 | start (try 2): scripts/nv_models.py all |
+| 12-21 12:45 | 설계 | 시드 3개와 학습 곡선으로 반복 학습을 늘림(연구자 요청) |
+| 12-21 18:59 | 요청 | 중간 과정도 보고, 타임라인으로, 연구 과정 시계열 분석 |
+| 12-21 19:15 | 요청 | 모니터링, 평가 방법 관련 연구도 추가, 별도 수행 |
+| 12-21 19:24 | 설계 | 평가·모니터링 방법 연구 설계 고정 (EXPERIMENT_EVAL_MONITOR.md). GPU 사용 1분 기록 시작 |
+| 12-21 19:39 | 시작 | start (try 1): OMP_NUM_THREADS=4 scripts/em_eval.py |
+| 12-21 19:41 | 완료 | done: OMP_NUM_THREADS=4 scripts/em_eval.py |
+| 12-21 19:41 | 시작 | start (try 1): OMP_NUM_THREADS=2 scripts/em_monitor.py |
+| 12-21 19:41 | 완료 | done: OMP_NUM_THREADS=2 scripts/em_monitor.py |
+| 12-21 19:41 | 시작 | start (try 1): OMP_NUM_THREADS=2 scripts/em_after_nv.py |
+| 12-21 19:45 | 발견 | 지난 실행을 다시 돌려 보니 책 크기를 반영한 남은 시간 추정의 오차 중앙값이 5~27%로, 지금 방식(34~65%)보다 작음 |
+| 12-21 19:50 | 발견 | 서사 모델 곡선의 앞 3만 자 평가가 전체 평가와 순위상관 0.991 — 계산을 줄인 지름길이 결론을 바꾸지 않음(중간 자료) |
+| 12-21 21:20 | 완료 | done: scripts/nv_models.py all |
+| 12-21 21:20 | 시작 | start (try 1): scripts/br_semantic.py |
+| 12-21 21:20 | 완료 | 1. 장르·시기·작품마다 따로 배우기 |
+| 12-21 21:20 | 시작 | 3. 고쳐 쓴 글 찾기 (의미 벡터) |
+| 12-21 21:21 | 완료 | done: OMP_NUM_THREADS=2 scripts/em_after_nv.py |
+| 12-21 21:21 | 시작 | start (try 1): OMP_NUM_THREADS=2 scripts/em_monitor.py  # again, with the finished nv_models run |
+| 12-21 21:21 | 완료 | done: OMP_NUM_THREADS=2 scripts/em_monitor.py  # again, with the finished nv_models run |
+| 12-21 21:24 | 완료 | done: scripts/br_semantic.py |
+| 12-21 21:24 | 시작 | start (try 1): scripts/nv_read.py pilot qwen 18749 |
+| 12-21 21:24 | 실패 | FAILED (try 1): scripts/nv_read.py pilot qwen 18749 |
+| 12-21 21:24 | 완료 | 3. 고쳐 쓴 글 찾기 (의미 벡터) |
+| 12-21 21:27 | 시작 | start (try 2): scripts/nv_read.py pilot qwen 18749 |
+| 12-21 21:27 | 실패 | FAILED (try 2): scripts/nv_read.py pilot qwen 18749 |
+| 12-21 21:33 | 시작 | start (try 3): scripts/nv_read.py pilot qwen 18749 |
+| 12-21 21:33 | 실패 | FAILED (try 3): scripts/nv_read.py pilot qwen 18749 |
+| 12-21 21:42 | 시작 | start (try 4): scripts/nv_read.py pilot qwen 18749 |
+| 12-21 21:42 | 실패 | FAILED (try 4): scripts/nv_read.py pilot qwen 18749 |
+| 12-21 21:54 | 시작 | start (try 1): scripts/nv_read.py all |
+| 12-21 21:54 | 실패 | FAILED (try 1): scripts/nv_read.py all |
+| 12-21 21:57 | 시작 | start (try 2): scripts/nv_read.py all |
+| 12-21 21:57 | 실패 | FAILED (try 2): scripts/nv_read.py all |
+| 12-21 22:03 | 시작 | start (try 3): scripts/nv_read.py all |
+| 12-21 22:03 | 실패 | FAILED (try 3): scripts/nv_read.py all |
+| 12-21 22:12 | 시작 | start (try 4): scripts/nv_read.py all |
+| 12-21 22:12 | 실패 | FAILED (try 4): scripts/nv_read.py all |
+| 12-21 22:24 | 시작 | start (try 1): scripts/nv_read.py pilot qwen 18749 |
+| 12-21 22:26 | 완료 | done: scripts/nv_read.py pilot qwen 18749 |
+| 12-21 22:26 | 시작 | start (try 1): scripts/nv_read.py all |
+| 12-21 22:27 | 시작 | 2. 서술 방식과 사회 (Qwen3.8-27B) |
+| 12-21 22:37 | 요청 | 영상 여기서 다운가능하게 |
+| 12-21 23:05 | 보고 | 서사 연구 1부 결과(RESULTS_NARRATIVE.md): 장르 이득 10/12 유형, 1920년대 +0.18비트, 작품 모델은 20걸음 뒤 과적합 |
+| 12-21 23:13 | 요청 | 각 연구의 의의, 의미 분석 |
+| 12-21 23:20 | 보고 | 경계·재사용 결과(RESULTS_BOUNDARY_REUSE.md): 경계는 같은 해·같은 발행처 짝에서도 93%, 재사용은 이본 관계 안 7.7% 대 밖 0.7% |
+| 12-21 23:20 | 발견 | 의미 벡터로 찾은 새 재사용 후보 57짝 중 54짝은 책 끝 문안으로 보임 — 고쳐 쓴 재사용은 새로 드러나지 않음 |
+| 12-21 23:20 | 요청 | 논문 형태로 출력, 연구별 의의 상세하게 |
+| 12-21 23:37 | 요청 | 기존 연구 계속 수행 |
+| 12-22 00:32 | 시작 | 3. 서술 방식과 사회 (Gemma-4-31B) |
+| 12-22 00:33 | 실패 | FAILED (try 1): scripts/nv_read.py all |
+| 12-22 00:36 | 시작 | start (try 2): scripts/nv_read.py all |
+| 12-22 00:37 | 실패 | FAILED (try 2): scripts/nv_read.py all |
+| 12-22 00:43 | 시작 | start (try 3): scripts/nv_read.py all |
+| 12-22 00:45 | 실패 | FAILED (try 3): scripts/nv_read.py all |
+| 12-22 00:54 | 시작 | start (try 4): scripts/nv_read.py all |
+| 12-22 00:56 | 실패 | FAILED (try 4): scripts/nv_read.py all |
+| 12-22 00:56 | 실패 | Gemma 판정 서버가 첫 요청에서 GPU 메모리 부족으로 멈춤(다른 세션 vLLM이 59GB로 늘어 계산 여유분이 없었음). Qwen 판정 454건은 끝남 |
+| 12-22 01:08 | 시작 | start (try 1): scripts/ml_compare.py all |
+| 12-22 01:08 | 실패 | FAILED (try 1): scripts/ml_compare.py all |
+| 12-22 01:11 | 시작 | start (try 2): scripts/ml_compare.py all |
+| 12-22 01:12 | 실패 | FAILED (try 2): scripts/ml_compare.py all |
+| 12-22 01:18 | 시작 | start (try 3): scripts/ml_compare.py all |
+| 12-22 01:18 | 실패 | FAILED (try 3): scripts/ml_compare.py all |
+| 12-22 01:27 | 시작 | start (try 4): scripts/ml_compare.py all |
+| 12-22 03:11 | 실패 | FAILED (try 4): scripts/ml_compare.py all |
+| 12-22 03:11 | 실패 | 언어모델 방식 비교(ml_compare)가 Qwen3-0.6B 미세조정 중 메모리 부족으로 4번 모두 실패. 29건 중 4건 끝남 |
+| 12-22 14:52 | 요청 | 진행상황 보고 |
+| 12-22 14:58 | 시작 | start (try 1): scripts/nv_read.py all |
+| 12-22 14:58 | 고침 | Gemma 시작 시 계산 여유분 1.2→4.5GB, ml_compare 손실을 4개씩 나눠 계산(묶음 16 유지). 두 단계를 대기열에 다시 올림 |
+| 12-22 14:58 | 완료 | 2. 서술 방식과 사회 (Qwen3.8-27B) |
+| 12-22 15:14 | 요청 | 계속 수행, 이슈 있을 때 결과 리포트 |
+| 12-22 15:50 | 고침 | 2·3부 분석 스크립트(nv_claims.py)를 Gemma 답 전에 고정하고 대기열에 넣음(Gemma 판정 다음, ml_compare 앞) |
+| 12-22 16:05 | 고침 | 모니터의 남은 시간을 '시작부터 평균'에서 '최근 60분 속도'로 바꿈(M1 결과 반영). Gemma 표시가 589시간에서 7.9시간으로 |
+| 12-22 16:07 | 요청 | 다른 세션도 로컬에 전부 표시 |
+| 12-22 16:21 | 요청 | 분석 코드와 연구방법론도 제시 |
+| 12-22 17:20 | 보고 | 논문형 문서 '연구별 의의'에 부록 A(공통 절차 그림, 분할·통계·확인 방법)와 부록 B(연구별 스크립트 표, 재현 명령, 핵심 코드 발췌)를 넣고 PDF 20쪽으로 다시 냄 |
+| 12-23 07:28 | 완료 | done: scripts/nv_read.py all |
+| 12-23 07:28 | 시작 | start (try 1): scripts/nv_claims.py |
+| 12-23 07:28 | 완료 | done: scripts/nv_claims.py |
+| 12-23 07:28 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/ml_compare.py all |
+| 12-23 07:28 | 완료 | Gemma 서사·사회 판정 끝(454문항). 주1~주7 분석이 이어서 돎(30초) |
+| 12-23 07:28 | 완료 | 3. 서술 방식과 사회 (Gemma-4-31B) |
+| 12-23 07:28 | 시작 | 4. 언어모델 방식 비교 |
+| 12-23 15:24 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/ml_compare.py all |
+| 12-23 15:24 | 완료 | 언어모델 방식 비교(ml_compare) 끝. Kanana-2.1B 미세조정이 가장 나음(BPC 3.66, 이야기 잇기 0.59) |
+| 12-23 15:24 | 완료 | 4. 언어모델 방식 비교 |
+| 12-23 15:32 | 요청 | 논문은 각 연구분야로 여러 편 진행, 각 편에 맞는 각기 다른 연구방법론 적용 |
+| 12-23 16:30 | 보고 | 서사 2~4부 결과를 RESULTS_NARRATIVE에 씀. 주1·주3 지지, 주2·4·5·6·7 지지 안 됨 |
+| 12-23 16:38 | 요청 | 캐릭터별 서사, 사회상 반영, 분석 |
+| 12-23 17:01 | 요청 | Rust 검토 끝나면 결과 리포트, rust로 해 볼 만한 연구방법론 검토 |
+| 12-23 18:00 | 분석 | 분야별 표준 방법(델타, 거리 나무, 네트워크 공동체, 일반화가능도, 크리펜도르프 알파)을 연구별로 돌려 대조(fm_methods, fm_measure) |
+| 12-23 19:30 | 분석 | 인물별 서사와 사회(ch_people): 신소설에서 근대 직업 인물이 늘고 왕실·무장이 줄며, 여성 주인공은 혼인으로 오르고 경찰·재판이 구함 |
+| 12-24 09:00 | 분석 | Rust 연구 R1~R3: GPU가 계산의 98%라 Rust 재작성 이득은 0.1~1.1%; 커널은 알고리즘 변경이 이득의 대부분; 제목어 가림이 PYTHONHASHSEED에 따라 27권 달라지는 문제 발견 |
+| 12-24 10:30 | 분석 | Rust 연구 R4: B=10만 부트스트랩으로 결론 유지(고관 감소 1건 새로 유의), 삼국지 계통 0 정보자리는 대조 기준 탓, 다중 명세 4320개 모두 경계 F1 유지, 치우친 자료에서 부호뒤집기 검정 오류율 6~14% |
+| 12-24 14:33 | 요청 | 연구 현황 보고 |
+| 12-24 15:24 | 요청 | 기존 연구 계속 수행 |
+| 12-24 16:24 | 요청 | 권한 요청없이 모두 승인 |
+| 12-24 17:01 | 요청 | md 등 문서들 다운로드 가능하게, 여기서 열 수 없음, 가능하면 구글독스로 |
+| 12-24 17:20 | 설계 | 별도 연구 ⑩ 시작: Rust를 컴파일러·해석 방법론으로(형 체계, 규칙 컴파일, 소유권 모형, 질의 인터프리터, 재현 빌드·웹어셈블리) — 세 갈래 병렬 |
+| 12-24 17:21 | 요청 | rust 관련 연구 다층적으로 수행, rust를 컴파일러 및 해석방법론으로 활용할 수 있는 방법 검토, 모든 추가 연구는 별도로 진행, 논문도 여러 갈래로 진행 가능 |
+| 12-24 17:23 | 요청 | gpu 활용 |
+| 12-24 18:00 | 분석 | 별도 연구 ⑩ 끝(C1~C6 모두 기준 충족): Rust는 '도구'로 — 검사기·질의 엔진·재현 고정본·GPU 통계 커널. 기존 코드 문제 4건(관계 집합 불일치, 발행처 불명 누락, p 반올림 후 Holm, 인용 검사 맹점) 기록. 원고 ⑩~⑬ |
+| 12-24 20:05 | 요청 | 계속 진행 |
+| 12-24 20:12 | 분석 | ⑩ C1 후속: ②에서 버린 관계 196개·인용 427개를 넣어 재계산, 유형별 비율 최대 1.2%p 변화, 모두 원래 95% 구간 안 |
+| 12-24 20:19 | 재시작 | queue started (pid 3080640) |
+| 12-24 20:19 | 재시작 | queue started (pid 3080641) |
+| 12-24 20:19 | 요청 | 유지하고 계속 진행 |
+| 12-24 20:26 | 요청 | 연구 현황 보고 |
+| 12-24 20:26 | 요청 | 딱지본 SLM 제작 |
+| 12-24 20:38 | 요청 | 계속 진행 |
+| 12-24 20:40 | 설계 | 별도 연구 ⑪ 딱지본 SLM 제작 시작: 방법 선정(옛 한글 표현·바탕 모델·적응 용량·시드)을 미리 정한 판정 규칙으로, 이어 제작과 판독 증류. 발견: 본문의 10.4%가 PUA 옛 한글이고 모든 토크나이저가 글자당 약 3토큰을 씀 |
+| 12-24 20:41 | 요청 | 관계 판독도 진행, 계속 진행 |
+| 12-24 20:49 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_tie_zeroshot.py |
+| 12-24 22:11 | 요청 | 계속 진행, 패자 원인 분석 |
+| 12-24 22:16 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_tie_zeroshot.py |
+| 12-24 22:16 | 시작 | start (try 1): scripts/slm_tie_why.py |
+| 12-24 22:16 | 완료 | done: scripts/slm_tie_why.py |
+| 12-24 22:16 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A1-R1 |
+| 12-24 23:26 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A1-R1 |
+| 12-24 23:26 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A1-R2 |
+| 12-24 23:55 | 요청 | 현황 보고, 스텝별 남은 시간 |
+| 12-25 00:51 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A1-R2 |
+| 12-25 00:51 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A1-R3 |
+| 12-25 01:47 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A1-R3 |
+| 12-25 01:47 | 시작 | start (try 1): scripts/slm_decide.py |
+| 12-25 01:47 | 완료 | done: scripts/slm_decide.py |
+| 12-25 01:47 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_loser.py |
+| 12-25 01:52 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_loser.py |
+| 12-25 01:52 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A2-kanana-base |
+| 12-25 02:48 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A2-kanana-base |
+| 12-25 02:48 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A2-midm |
+| 12-25 03:49 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A2-midm |
+| 12-25 03:49 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A2-qwen |
+| 12-25 04:21 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A2-qwen |
+| 12-25 04:21 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A2-kanana8b |
+| 12-25 06:52 | 요청 | 진행상황 보고 |
+| 12-25 06:54 | 요청 | 계속 진행 |
+| 12-25 07:17 | 요청 | 연구 외부에서 제어할 수 있도록, 웹 페이지로 작성, 버튼/시스템 만들기, 암호는 [PIN]로 설정 |
+| 12-25 07:20 | 판정 | ⑪ A1·A2 판정: 옛 한글은 새 토큰(R3)이 원 바이트보다 0.103비트 낫고, 바탕 모델은 Kanana-8B가 2.1B보다 0.167비트 나음(BPC 3.399) |
+| 12-25 07:23 | 재시작 | queue started (pid 3160635) |
+| 12-25 07:35 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A2-kanana8b |
+| 12-25 07:35 | 시작 | start (try 1): bash scripts/queue_handover.sh data/queue.txt h1 |
+| 12-25 07:35 | 시작 | handover: ending old manager 3080640, starting the new one |
+| 12-25 07:35 | 재시작 | queue started (pid 3162256) |
+| 12-25 07:35 | 시작 | start (try 1): scripts/slm_decide.py |
+| 12-25 07:35 | 완료 | done: scripts/slm_decide.py |
+| 12-25 07:35 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_loser.py |
+| 12-25 07:46 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_loser.py |
+| 12-25 07:46 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_context.py |
+| 12-25 07:55 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_context.py |
+| 12-25 07:55 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A3-r64 |
+| 12-25 07:56 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A3-r64 |
+| 12-25 07:56 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A3-r64emb |
+| 12-25 07:57 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A3-r64emb |
+| 12-25 07:57 | 시작 | start (try 1): scripts/slm_decide.py |
+| 12-25 07:57 | 완료 | done: scripts/slm_decide.py |
+| 12-25 07:57 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_loser.py |
+| 12-25 07:57 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_loser.py |
+| 12-25 07:57 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A4-top1-s2 |
+| 12-25 10:27 | 요청 | 본 채팅 로그 구글드라이브에 연결 |
+| 12-25 11:38 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A4-top1-s2 |
+| 12-25 11:38 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A4-top1-s3 |
+| 12-25 13:00 | 요청 | 연구 과정, 결과, 논문, 보고서 등 연구결과물들 구글드라이브에 별도 폴더 만들고, 문서 및 raw data 등으로 아카이빙 |
+| 12-25 14:27 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A4-top1-s3 |
+| 12-25 14:27 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A4-top2-s2 |
+| 12-25 15:22 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A4-top2-s2 |
+| 12-25 15:22 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A4-top2-s3 |
+| 12-25 15:38 | 요청 | pdf 제외, 계속 진행, slm학습에 중점 |
+| 12-25 16:01 | 요청 | 연구 관련 내용은 계속 구글드라이브에 업데이트, 날짜별 폴더 또는 별도 구분하여 연구노트/분석자료 등 |
+| 12-25 16:10 | 분석 | ⑪ 문맥 길이 시험: R3 이득 0.103비트의 약 절반은 같은 창에 본문이 더 드는 효과, 나머지는 표현 자체 |
+| 12-25 16:12 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A4-top2-s3 |
+| 12-25 16:12 | 시작 | start (try 1): scripts/slm_decide.py |
+| 12-25 16:12 | 완료 | done: scripts/slm_decide.py |
+| 12-25 16:12 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_loser.py |
+| 12-25 16:13 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_loser.py |
+| 12-25 16:13 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py X-R3pua |
+| 12-25 16:20 | 설계 | ⑪ 8B에서 메모리로 건너뛴 A3(r=64)를 Adam 상태를 CPU에 두어 다시 돌림; 임베딩 전체 학습은 8B에서 불가로 적고 2.1B에서 따로 잼; B단계(겹 2·3 × 시드 3) 대기열에 넣음 |
+| 12-25 16:30 | 판정 | ⑪ A4 시드 판정: Kanana-8B(R3, r=16)가 시드 3개 평균 BPC 3.402(표준편차 0.013)로 2.1B 바탕(3.562)보다 0.160 낮음 [0.154, 0.166] — 방법 선정의 잠정 승자. A3 r=64 재실행 결과로 확정 |
+| 12-25 16:40 | 설계 | ⑪ 연구 기록을 구글 드라이브에 날짜별로 남김: 연구노트 시트(계속 갱신), 날짜 폴더(연구노트·분석자료·문서) |
+| 12-25 17:10 | 설계 | ⑪ 제어 페이지에 'SLM 실행' 추가: 이야기 잇기·인물관계 판독·관계 종류. GPU 학습이 없을 때만 켜지고, 켜 있는 동안 GPU 대기열을 쉬게 함. 시험은 Qwen-0.6B로 함 |
+| 12-25 17:13 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py X-R3pua |
+| 12-25 17:13 | 시작 | start (try 1): scripts/slm_unskip.py A3-r64 |
+| 12-25 17:13 | 완료 | done: scripts/slm_unskip.py A3-r64 |
+| 12-25 17:13 | 시작 | start (try 1): SLM_OFFLOAD=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A3-r64 |
+| 12-25 17:25 | 요청 | oj-o |
+| 12-25 17:28 | 요청 | 로그인, 공개 저장소 |

@@ -1,0 +1,57 @@
+{
+ "B": 2000,
+ "books": [
+  168,
+  296
+ ],
+ "groups": [
+  140,
+  218
+ ],
+ "python_original_with_rng": {
+  "median": 0.34615,
+  "min": 0.34466,
+  "runs": 3
+ },
+ "python_fixed_resamples": {
+  "median": 0.31763,
+  "min": 0.31476,
+  "runs": 3
+ },
+ "numpy": {
+  "median": 0.00361,
+  "min": 0.00352,
+  "runs": 5
+ },
+ "rust_1": {
+  "median": 0.00585,
+  "min": 0.00582,
+  "runs": 5,
+  "process_wall": 0.037
+ },
+ "rust_8": {
+  "median": 0.00137,
+  "min": 0.00111,
+  "runs": 5,
+  "process_wall": 0.015
+ },
+ "max_abs_diff": {
+  "numpy": [
+   0.0,
+   1.3322676295501878e-15
+  ],
+  "rust": [
+   0.0,
+   8.881784197001252e-16
+  ]
+ },
+ "equal": {
+  "rust": true
+ },
+ "ci_same_after_rounding": {
+  "numpy": true,
+  "rust": true
+ },
+ "_seconds": 20.8,
+ "binary": "rust_study/target/release/rsbench"
+}

@@ -1,0 +1,6499 @@
+{
+  "anomalies": [
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score -0.352",
+      "relation": 3
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1917, 빌린 해 1918",
+      "relation": 4
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score 0.115",
+      "relation": 5
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1918, 빌린 해 1925",
+      "relation": 5
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1918, 빌린 해 1925",
+      "relation": 6
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score 0.466",
+      "relation": 10
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1917, 빌린 해 1918",
+      "relation": 10
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1917, 빌린 해 1925",
+      "relation": 12
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score 0.550",
+      "relation": 13
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1917, 빌린 해 1918",
+      "relation": 14
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1917, 빌린 해 1918",
+      "relation": 17
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1918, 빌린 해 1925",
+      "relation": 19
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1918, 빌린 해 1922",
+      "relation": 21
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1917, 빌린 해 1919",
+      "relation": 23
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score -0.061",
+      "relation": 25
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1917, 빌린 해 1918",
+      "relation": 30
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score -0.064",
+      "relation": 33
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1917, 빌린 해 1918",
+      "relation": 34
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score 1.160",
+      "relation": 36
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score 2.224",
+      "relation": 40
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score -0.462",
+      "relation": 41
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1916, 빌린 해 1923",
+      "relation": 41
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score 1.398",
+      "relation": 43
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1913, 빌린 해 1922",
+      "relation": 43
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score 2.699",
+      "relation": 45
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1913, 빌린 해 1922",
+      "relation": 45
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score 0.552",
+      "relation": 47
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1919, 빌린 해 1922",
+      "relation": 48
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score 1.913",
+      "relation": 49
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1917, 빌린 해 1923",
+      "relation": 49
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1913, 빌린 해 1917",
+      "relation": 52
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score 1.334",
+      "relation": 56
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1911, 빌린 해 1916",
+      "relation": 56
+    },
+    {
+      "book": null,
+      "kind": "초기화 전 사용(연대와 문체 방향이 어긋남)",
+      "note": "score 1.130",
+      "relation": 57
+    },
+    {
+      "book": null,
+      "kind": "매달린 빌림(빌려 준 발행처가 이미 사라짐)",
+      "note": "원래 발행처 마지막 책 1922, 빌린 해 1924",
+      "relation": 72
+    },
+    {
+      "book": "18153",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "오자셔실긔 / 大昌書院: 漢陽書籍業組合所 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18249",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "렬녀젼 / 大昌書院: 普及書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18257",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "젼수재 / 大昌書院: 普及書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18259",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "무릉도원 일명 오미인 / 永昌書館: 韓興書林 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18272",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(고대소설)곽분양젼 / 新舊書林: 漢城書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18306",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "명사십리 / 東亞書館: 漢陽書籍 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18347",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "월봉산긔 / 惟一書館: 漢城書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18407",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(고대소셜)양산백젼 / 唯一書館: 漢城書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18423",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(原本諺吐)玉樓夢 / 積文書館: 普及書館 / 관계 1개",
+      "relation": null
+    },
+    {
+      "book": "18477",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(특별)옥즁화 / 大昌書館: 普及書館 / 관계 5개",
+      "relation": null
+    },
+    {
+      "book": "18514",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(戀愛小說)靑春의 사랑 / 新明書林販賣部: 京城書館出版部: 東洋大學堂書籍部 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18516",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "월셰계 / 大昌書院: 普及書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18552",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "가인긔우 / 大昌書院: 普及書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18559",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(絶世美人)강명화전 / 永昌書館: 韓興書林: 振興書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18579",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "화간앵 / 大昌書院: 普及書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18601",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "일대장관 / 東美書市: 匯東書館: 廣益書館 / 관계 1개",
+      "relation": null
+    },
+    {
+      "book": "18632",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "最後의 사랑 / 京城書館出版部: 東洋大學堂書籍部 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18696",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(悲劇小說)눈물 / 東亞書館: 永昌書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18722",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(연애승리)청춘의 한 / 永昌書館: 韓興書林: 振興書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18744",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "박명한미인 / 永昌書館: 韓興書林 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18753",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "지환당 / 普及書館: 東洋書院 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18857",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "단쟝녹 / 靑松堂書店: 唯一書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18858",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "단장녹 / 唯一書館: 漢城書館: 靑松堂書店 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18971",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(原本諺吐)玉樓夢 / 積文書館: 普及書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18974",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(原本諺吐)玉樓夢 / 積文書館: 普及書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "18975",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(고대소설)쟝풍운젼 / 漢城書館: 惟一書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "19004",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "(고대소설)소달긔젼 / 光東書局: 太學書館 / 관계 0개",
+      "relation": null
+    },
+    {
+      "book": "19016",
+      "kind": "공동 소유(Rc: 발행처가 둘 이상)",
+      "note": "루화긔몽 / 大昌書院: 普及書館 / 관계 0개",
+      "relation": null
+    }
+  ],
+  "direction_basis": {
+    "Style": 8,
+    "Unknown": 1,
+    "Year": 49
+  },
+  "ops": {
+    "가변 빌림(&mut)": 54,
+    "관계 없음(스침)": 112,
+    "미정": 1,
+    "이동(move)": 3
+  },
+  "ops_by_owner": {
+    "가변 빌림(&mut) / 같은 발행처": 1,
+    "가변 빌림(&mut) / 다른 발행처": 52,
+    "가변 빌림(&mut) / 발행처 미상": 1,
+    "관계 없음(스침) / 같은 발행처": 15,
+    "관계 없음(스침) / 다른 발행처": 95,
+    "관계 없음(스침) / 발행처 미상": 2,
+    "미정 / 다른 발행처": 1,
+    "이동(move) / 다른 발행처": 3
+  },
+  "params": {
+    "tau": 0.9,
+    "trace": 0.05,
+    "whole": 0.6,
+    "window": 2
+  },
+  "relations": [
+    {
+      "basis": "Year",
+      "cov_dst": 0.981,
+      "cov_src": 0.95,
+      "dst": "18203",
+      "dst_owner": [
+        "大昌書館"
+      ],
+      "dst_title": "(무쌍언문)삼국지",
+      "dst_year": 1918,
+      "fidelity": "Verbatim",
+      "kin": true,
+      "kind": "같은 글",
+      "n": 0,
+      "op": "Move",
+      "same": 0.945,
+      "same_owner": false,
+      "scope": "Whole",
+      "src": "18966",
+      "src_continues": false,
+      "src_firm_after": false,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(삼국풍진)화용도실긔",
+      "src_year": 1915,
+      "syllables": 86027
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.918,
+      "cov_src": 0.999,
+      "dst": "19039",
+      "dst_owner": [
+        "응동서관"
+      ],
+      "dst_title": "증수 춘향전",
+      "dst_year": 1918,
+      "fidelity": "Verbatim",
+      "kin": true,
+      "kind": "같은 글",
+      "n": 1,
+      "op": "Move",
+      "same": 0.914,
+      "same_owner": false,
+      "scope": "Whole",
+      "src": "18236",
+      "src_continues": false,
+      "src_firm_after": false,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "(션한문)츈향젼",
+      "src_year": 1913,
+      "syllables": 51113
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.987,
+      "cov_src": 0.999,
+      "dst": "18477",
+      "dst_owner": [
+        "大昌書館",
+        "普及書館"
+      ],
+      "dst_title": "(특별)옥즁화",
+      "dst_year": 1925,
+      "fidelity": "Verbatim",
+      "kin": true,
+      "kind": "같은 글",
+      "n": 2,
+      "op": "Move",
+      "same": 0.92,
+      "same_owner": false,
+      "scope": "Whole",
+      "src": "18237",
+      "src_continues": false,
+      "src_firm_after": false,
+      "src_owner": [
+        "大昌書院"
+      ],
+      "src_title": "신옥즁가인",
+      "src_year": 1918,
+      "syllables": 41089
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.511,
+      "cov_src": 0.729,
+      "dst": "18238",
+      "dst_owner": [
+        "朝鮮書館"
+      ],
+      "dst_title": "(특별)무쌍츈향젼",
+      "dst_year": 1915,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "줄임·늘림",
+      "n": 3,
+      "op": "BorrowMut",
+      "same": 0.81,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18236",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "(션한문)츈향젼",
+      "src_year": 1913,
+      "syllables": 37325
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.667,
+      "cov_src": 0.51,
+      "dst": "19039",
+      "dst_owner": [
+        "응동서관"
+      ],
+      "dst_title": "증수 춘향전",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "줄임·늘림",
+      "n": 4,
+      "op": "BorrowMut",
+      "same": 0.809,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18238",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(특별)무쌍츈향젼",
+      "src_year": 1915,
+      "syllables": 37198
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.852,
+      "cov_src": 0.758,
+      "dst": "18477",
+      "dst_owner": [
+        "大昌書館",
+        "普及書館"
+      ],
+      "dst_title": "(특별)옥즁화",
+      "dst_year": 1925,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "같은 글",
+      "n": 5,
+      "op": "BorrowMut",
+      "same": 0.842,
+      "same_owner": false,
+      "scope": "Whole",
+      "src": "18236",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "(션한문)츈향젼",
+      "src_year": 1913,
+      "syllables": 36277
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.85,
+      "cov_src": 0.687,
+      "dst": "18477",
+      "dst_owner": [
+        "大昌書館",
+        "普及書館"
+      ],
+      "dst_title": "(특별)옥즁화",
+      "dst_year": 1925,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "같은 글",
+      "n": 6,
+      "op": "BorrowMut",
+      "same": 0.843,
+      "same_owner": false,
+      "scope": "Whole",
+      "src": "19039",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "응동서관"
+      ],
+      "src_title": "증수 춘향전",
+      "src_year": 1918,
+      "syllables": 36218
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.858,
+      "cov_src": 0.751,
+      "dst": "18237",
+      "dst_owner": [
+        "大昌書院"
+      ],
+      "dst_title": "신옥즁가인",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "같은 글",
+      "n": 7,
+      "op": "BorrowMut",
+      "same": 0.83,
+      "same_owner": false,
+      "scope": "Whole",
+      "src": "18236",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "(션한문)츈향젼",
+      "src_year": 1913,
+      "syllables": 35268
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.856,
+      "cov_src": 0.68,
+      "dst": "18237",
+      "dst_owner": [
+        "大昌書院"
+      ],
+      "dst_title": "신옥즁가인",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "같은 글",
+      "n": 8,
+      "op": "BorrowMut",
+      "same": 0.837,
+      "same_owner": false,
+      "scope": "Whole",
+      "src": "19039",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "응동서관"
+      ],
+      "src_title": "증수 춘향전",
+      "src_year": 1918,
+      "syllables": 35201
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.365,
+      "cov_src": 0.562,
+      "dst": "18203",
+      "dst_owner": [
+        "大昌書館"
+      ],
+      "dst_title": "(무쌍언문)삼국지",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 9,
+      "op": "BorrowMut",
+      "same": 0.76,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18213",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "永昌書館"
+      ],
+      "src_title": "(고대소설)삼국대젼",
+      "src_year": 1918,
+      "syllables": 33463
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.551,
+      "cov_src": 0.346,
+      "dst": "18213",
+      "dst_owner": [
+        "永昌書館"
+      ],
+      "dst_title": "(고대소설)삼국대젼",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 10,
+      "op": "BorrowMut",
+      "same": 0.759,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18966",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(삼국풍진)화용도실긔",
+      "src_year": 1915,
+      "syllables": 32782
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.592,
+      "cov_src": 0.98,
+      "dst": "18149",
+      "dst_owner": [
+        "大昌書院"
+      ],
+      "dst_title": "쥬원장창업실긔",
+      "dst_year": 1921,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "줄임·늘림",
+      "n": 11,
+      "op": "BorrowMut",
+      "same": 0.965,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "19037",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "德興書林"
+      ],
+      "src_title": "(일세명장)쟝백뎐",
+      "src_year": 1917,
+      "syllables": 32690
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.708,
+      "cov_src": 0.428,
+      "dst": "18477",
+      "dst_owner": [
+        "大昌書館",
+        "普及書館"
+      ],
+      "dst_title": "(특별)옥즁화",
+      "dst_year": 1925,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "줄임·늘림",
+      "n": 12,
+      "op": "BorrowMut",
+      "same": 0.801,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18238",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(특별)무쌍츈향젼",
+      "src_year": 1915,
+      "syllables": 30134
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.705,
+      "cov_src": 0.555,
+      "dst": "18624",
+      "dst_owner": [
+        "東洋大學堂"
+      ],
+      "dst_title": "(人情悲劇)옥련긔담",
+      "dst_year": 1924,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "줄임·늘림",
+      "n": 13,
+      "op": "BorrowMut",
+      "same": 0.782,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18802",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "(新小說)소양뎡",
+      "src_year": 1921,
+      "syllables": 30070
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.689,
+      "cov_src": 0.41,
+      "dst": "18237",
+      "dst_owner": [
+        "大昌書院"
+      ],
+      "dst_title": "신옥즁가인",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "줄임·늘림",
+      "n": 14,
+      "op": "BorrowMut",
+      "same": 0.797,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18238",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(특별)무쌍츈향젼",
+      "src_year": 1915,
+      "syllables": 28331
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.693,
+      "cov_src": 0.759,
+      "dst": "18279",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "(고대)초한전쟁실긔",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "같은 글",
+      "n": 15,
+      "op": "BorrowMut",
+      "same": 0.792,
+      "same_owner": false,
+      "scope": "Whole",
+      "src": "18243",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(초한건곤)장자방실긔",
+      "src_year": 1913,
+      "syllables": 26930
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.514,
+      "cov_src": 0.181,
+      "dst": "18702",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "쟝비마쵸실긔",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 16,
+      "op": "BorrowMut",
+      "same": 0.866,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18204",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大昌書館"
+      ],
+      "src_title": "(무쌍언문)삼국지",
+      "src_year": 1918,
+      "syllables": 26358
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.357,
+      "cov_src": 0.61,
+      "dst": "18187",
+      "dst_owner": [
+        "以文堂"
+      ],
+      "dst_title": "초패왕",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "떼어 냄",
+      "n": 17,
+      "op": "BorrowMut",
+      "same": 0.77,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18244",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(초한건곤)장자방실긔",
+      "src_year": 1913,
+      "syllables": 24041
+    },
+    {
+      "basis": "Unknown",
+      "cov_dst": 0.153,
+      "cov_src": 0.994,
+      "dst": "18204",
+      "dst_owner": [
+        "大昌書館"
+      ],
+      "dst_title": "(무쌍언문)삼국지",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "떼어 냄",
+      "n": 18,
+      "op": "Unresolved",
+      "same": 0.901,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "19021",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博文書館"
+      ],
+      "src_title": "(삼국풍진)한수대젼",
+      "src_year": 1918,
+      "syllables": 21931
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.453,
+      "cov_src": 0.543,
+      "dst": "18477",
+      "dst_owner": [
+        "大昌書館",
+        "普及書館"
+      ],
+      "dst_title": "(특별)옥즁화",
+      "dst_year": 1925,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 19,
+      "op": "BorrowMut",
+      "same": 0.784,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18902",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "(신역)별츈향가",
+      "src_year": 1913,
+      "syllables": 18526
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.45,
+      "cov_src": 0.533,
+      "dst": "18237",
+      "dst_owner": [
+        "大昌書院"
+      ],
+      "dst_title": "신옥즁가인",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 20,
+      "op": "BorrowMut",
+      "same": 0.788,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18902",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "(신역)별츈향가",
+      "src_year": 1913,
+      "syllables": 18183
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.476,
+      "cov_src": 0.97,
+      "dst": "18228",
+      "dst_owner": [
+        "新明書林"
+      ],
+      "dst_title": "대셩용문젼",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "떼어 냄",
+      "n": 21,
+      "op": "BorrowMut",
+      "same": 0.879,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "19000",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "(신번)쇼대셩젼",
+      "src_year": 1914,
+      "syllables": 17457
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.385,
+      "cov_src": 0.117,
+      "dst": "18270",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "(고대명장)관운장실긔",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 22,
+      "op": "BorrowMut",
+      "same": 0.89,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18204",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大昌書館"
+      ],
+      "src_title": "(무쌍언문)삼국지",
+      "src_year": 1918,
+      "syllables": 16892
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.322,
+      "cov_src": 0.179,
+      "dst": "18702",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "쟝비마쵸실긔",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 23,
+      "op": "BorrowMut",
+      "same": 0.894,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18966",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(삼국풍진)화용도실긔",
+      "src_year": 1915,
+      "syllables": 16499
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.319,
+      "cov_src": 0.183,
+      "dst": "18702",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "쟝비마쵸실긔",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 24,
+      "op": "BorrowMut",
+      "same": 0.898,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18203",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大昌書館"
+      ],
+      "src_title": "(무쌍언문)삼국지",
+      "src_year": 1918,
+      "syllables": 16324
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.218,
+      "cov_src": 0.437,
+      "dst": "18238",
+      "dst_owner": [
+        "朝鮮書館"
+      ],
+      "dst_title": "(특별)무쌍츈향젼",
+      "dst_year": 1915,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 25,
+      "op": "BorrowMut",
+      "same": 0.763,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18902",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "(신역)별츈향가",
+      "src_year": 1913,
+      "syllables": 14928
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.208,
+      "cov_src": 0.35,
+      "dst": "18187",
+      "dst_owner": [
+        "以文堂"
+      ],
+      "dst_title": "초패왕",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 26,
+      "op": "BorrowMut",
+      "same": 0.71,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18279",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "光東書局"
+      ],
+      "src_title": "(고대)초한전쟁실긔",
+      "src_year": 1917,
+      "syllables": 13648
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.261,
+      "cov_src": 0.396,
+      "dst": "19039",
+      "dst_owner": [
+        "응동서관"
+      ],
+      "dst_title": "증수 춘향전",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 27,
+      "op": "BorrowMut",
+      "same": 0.76,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18902",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "(신역)별츈향가",
+      "src_year": 1913,
+      "syllables": 13498
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.285,
+      "cov_src": 0.39,
+      "dst": "18236",
+      "dst_owner": [
+        "東美書市"
+      ],
+      "dst_title": "(션한문)츈향젼",
+      "dst_year": 1913,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 28,
+      "op": "BorrowMut",
+      "same": 0.754,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18902",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "(신역)별츈향가",
+      "src_year": 1913,
+      "syllables": 13318
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.185,
+      "cov_src": 0.251,
+      "dst": "18187",
+      "dst_owner": [
+        "以文堂"
+      ],
+      "dst_title": "초패왕",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 29,
+      "op": "BorrowMut",
+      "same": 0.757,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18548",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "匯東書館"
+      ],
+      "src_title": "(초한풍진)홍문연",
+      "src_year": 1916,
+      "syllables": 12300
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.16,
+      "cov_src": 0.296,
+      "dst": "18187",
+      "dst_owner": [
+        "以文堂"
+      ],
+      "dst_title": "초패왕",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 30,
+      "op": "BorrowMut",
+      "same": 0.738,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18243",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(초한건곤)장자방실긔",
+      "src_year": 1913,
+      "syllables": 10488
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.285,
+      "cov_src": 0.32,
+      "dst": "18449",
+      "dst_owner": [
+        "博文書館"
+      ],
+      "dst_title": "흥부젼",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 31,
+      "op": "BorrowMut",
+      "same": 0.778,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18446",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "(신소셜)연의각",
+      "src_year": 1913,
+      "syllables": 9083
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.2,
+      "cov_src": 0.099,
+      "dst": "18270",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "(고대명장)관운장실긔",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 32,
+      "op": "BorrowMut",
+      "same": 0.866,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18203",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大昌書館"
+      ],
+      "src_title": "(무쌍언문)삼국지",
+      "src_year": 1918,
+      "syllables": 8758
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.281,
+      "cov_src": 0.451,
+      "dst": "18952",
+      "dst_owner": [
+        "朝鮮書館"
+      ],
+      "dst_title": "(삼국)리대장젼",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 33,
+      "op": "BorrowMut",
+      "same": 0.741,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18888",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東亞書館"
+      ],
+      "src_title": "리태경젼",
+      "src_year": 1916,
+      "syllables": 8211
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.183,
+      "cov_src": 0.087,
+      "dst": "18270",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "(고대명장)관운장실긔",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 34,
+      "op": "BorrowMut",
+      "same": 0.885,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18966",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(삼국풍진)화용도실긔",
+      "src_year": 1915,
+      "syllables": 8006
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.093,
+      "cov_src": 0.211,
+      "dst": "18238",
+      "dst_owner": [
+        "朝鮮書館"
+      ],
+      "dst_title": "(특별)무쌍츈향젼",
+      "dst_year": 1915,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "일부 공유",
+      "n": 35,
+      "op": "BorrowMut",
+      "same": 0.892,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18405",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "光東書局"
+      ],
+      "src_title": "藥山東臺",
+      "src_year": 1913,
+      "syllables": 7327
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.136,
+      "cov_src": 0.117,
+      "dst": "18702",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "쟝비마쵸실긔",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 36,
+      "op": "BorrowMut",
+      "same": 0.737,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18213",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "永昌書館"
+      ],
+      "src_title": "(고대소설)삼국대젼",
+      "src_year": 1918,
+      "syllables": 6990
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.235,
+      "cov_src": 0.245,
+      "dst": "18286",
+      "dst_owner": [
+        "世昌書館"
+      ],
+      "dst_title": "릉견난사",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 37,
+      "op": "BorrowMut",
+      "same": 0.681,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18476",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "금방울젼",
+      "src_year": 1916,
+      "syllables": 6616
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.16,
+      "cov_src": 0.161,
+      "dst": "18279",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "(고대)초한전쟁실긔",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 38,
+      "op": "BorrowMut",
+      "same": 0.819,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18244",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(초한건곤)장자방실긔",
+      "src_year": 1913,
+      "syllables": 6230
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.19,
+      "cov_src": 0.214,
+      "dst": "18322",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "됴생원젼",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 39,
+      "op": "BorrowMut",
+      "same": 0.681,
+      "same_owner": true,
+      "scope": "Part",
+      "src": "18583",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "쟝학사뎐",
+      "src_year": 1917,
+      "syllables": 5906
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.209,
+      "cov_src": 0.21,
+      "dst": "18583",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "쟝학사뎐",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 40,
+      "op": "BorrowMut",
+      "same": 0.671,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18464",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "완월루",
+      "src_year": 1912,
+      "syllables": 5788
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.241,
+      "cov_src": 0.251,
+      "dst": "18947",
+      "dst_owner": [
+        "永昌書館"
+      ],
+      "dst_title": "(悔心曲)老處女의 秘密",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 41,
+      "op": "BorrowMut",
+      "same": 0.762,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18714",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "廣明書館"
+      ],
+      "src_title": "(로쳐녀)고독각시",
+      "src_year": 1916,
+      "syllables": 5159
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.076,
+      "cov_src": 0.224,
+      "dst": "18213",
+      "dst_owner": [
+        "永昌書館"
+      ],
+      "dst_title": "(고대소설)삼국대젼",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 42,
+      "op": "BorrowMut",
+      "same": 0.696,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18458",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "(삼국풍진)산냥대젼",
+      "src_year": 1916,
+      "syllables": 4694
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.069,
+      "cov_src": 0.064,
+      "dst": "18283",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "(만고충의)벽셩션",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 43,
+      "op": "BorrowMut",
+      "same": 0.73,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18580",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博學書院"
+      ],
+      "src_title": "옥년몽",
+      "src_year": 1913,
+      "syllables": 4328
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.093,
+      "cov_src": 0.073,
+      "dst": "18270",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "(고대명장)관운장실긔",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 44,
+      "op": "BorrowMut",
+      "same": 0.737,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18213",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "永昌書館"
+      ],
+      "src_title": "(고대소설)삼국대젼",
+      "src_year": 1918,
+      "syllables": 4093
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.062,
+      "cov_src": 0.048,
+      "dst": "18283",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "(만고충의)벽셩션",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 45,
+      "op": "BorrowMut",
+      "same": 0.722,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18576",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博學書院"
+      ],
+      "src_title": "옥년몽",
+      "src_year": 1913,
+      "syllables": 3869
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.077,
+      "cov_src": 0.174,
+      "dst": "18702",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "쟝비마쵸실긔",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 46,
+      "op": "BorrowMut",
+      "same": 0.842,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "19021",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博文書館"
+      ],
+      "src_title": "(삼국풍진)한수대젼",
+      "src_year": 1918,
+      "syllables": 3840
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.247,
+      "cov_src": 0.08,
+      "dst": "18939",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "금송아지젼",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 47,
+      "op": "BorrowMut",
+      "same": 0.819,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18601",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市",
+        "匯東書館",
+        "廣益書館"
+      ],
+      "src_title": "일대장관",
+      "src_year": 1918,
+      "syllables": 3632
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.069,
+      "cov_src": 0.169,
+      "dst": "18840",
+      "dst_owner": [
+        "德興書林"
+      ],
+      "dst_title": "(新小說)강상촌",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "일부 공유",
+      "n": 48,
+      "op": "BorrowMut",
+      "same": 0.774,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18466",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東亞書館"
+      ],
+      "src_title": "슈일롱",
+      "src_year": 1916,
+      "syllables": 3630
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.148,
+      "cov_src": 0.14,
+      "dst": "18947",
+      "dst_owner": [
+        "永昌書館"
+      ],
+      "dst_title": "(悔心曲)老處女의 秘密",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "일부 공유",
+      "n": 49,
+      "op": "BorrowMut",
+      "same": 0.816,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18176",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "별삼셜긔",
+      "src_year": 1913,
+      "syllables": 3228
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.187,
+      "cov_src": 0.227,
+      "dst": "18895",
+      "dst_owner": [
+        "漢城書館"
+      ],
+      "dst_title": "장화홍련젼",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 50,
+      "op": "BorrowMut",
+      "same": 0.678,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18907",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "永昌書館"
+      ],
+      "src_title": "(고대소셜)장화홍련젼",
+      "src_year": 1917,
+      "syllables": 3189
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.055,
+      "cov_src": 0.143,
+      "dst": "00459",
+      "dst_owner": [
+        "寶文館"
+      ],
+      "dst_title": "치악산. 상권",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "일부 공유",
+      "n": 51,
+      "op": "BorrowMut",
+      "same": 0.813,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18466",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東亞書館"
+      ],
+      "src_title": "슈일롱",
+      "src_year": 1916,
+      "syllables": 3070
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.082,
+      "cov_src": 0.149,
+      "dst": "18449",
+      "dst_owner": [
+        "博文書館"
+      ],
+      "dst_title": "흥부젼",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 52,
+      "op": "BorrowMut",
+      "same": 0.68,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18451",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新文館"
+      ],
+      "src_title": "(륙젼쇼셜)흥부젼",
+      "src_year": 1913,
+      "syllables": 2622
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.099,
+      "cov_src": 0.093,
+      "dst": "18167",
+      "dst_owner": [
+        "匯東書館"
+      ],
+      "dst_title": "금산사몽유록",
+      "dst_year": 1915,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "일부 공유",
+      "n": 53,
+      "op": "BorrowMut",
+      "same": 0.738,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18176",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "별삼셜긔",
+      "src_year": 1913,
+      "syllables": 2191
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.036,
+      "cov_src": 0.039,
+      "dst": "18702",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "쟝비마쵸실긔",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 54,
+      "op": "Nothing",
+      "same": 0.799,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18270",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "光東書局"
+      ],
+      "src_title": "(고대명장)관운장실긔",
+      "src_year": 1918,
+      "syllables": 1725
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.034,
+      "cov_src": 0.048,
+      "dst": "18548",
+      "dst_owner": [
+        "匯東書館"
+      ],
+      "dst_title": "(초한풍진)홍문연",
+      "dst_year": 1916,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 55,
+      "op": "Nothing",
+      "same": 0.647,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18243",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(초한건곤)장자방실긔",
+      "src_year": 1913,
+      "syllables": 1689
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.078,
+      "cov_src": 0.037,
+      "dst": "18466",
+      "dst_owner": [
+        "東亞書館"
+      ],
+      "dst_title": "슈일롱",
+      "dst_year": 1916,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "일부 공유",
+      "n": 56,
+      "op": "BorrowMut",
+      "same": 0.731,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18642",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "광학셔포"
+      ],
+      "src_title": "신소셜 목단화",
+      "src_year": 1911,
+      "syllables": 1672
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.059,
+      "cov_src": 0.014,
+      "dst": "18417",
+      "dst_owner": [],
+      "dst_title": "(독행쳔리)오관참장긔",
+      "dst_year": 1921,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "일부 공유",
+      "n": 57,
+      "op": "BorrowMut",
+      "same": 0.646,
+      "same_owner": null,
+      "scope": "Part",
+      "src": "18202",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大昌書館"
+      ],
+      "src_title": "(무쌍언문)삼국지",
+      "src_year": 1918,
+      "syllables": 1453
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.036,
+      "cov_src": 0.04,
+      "dst": "18423",
+      "dst_owner": [
+        "積文書館",
+        "普及書館"
+      ],
+      "dst_title": "(原本諺吐)玉樓夢",
+      "dst_year": 1924,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 58,
+      "op": "Nothing",
+      "same": 0.579,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18974",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "積文書館",
+        "普及書館"
+      ],
+      "src_title": "(原本諺吐)玉樓夢",
+      "src_year": 1924,
+      "syllables": 1372
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.019,
+      "cov_src": 0.041,
+      "dst": "18238",
+      "dst_owner": [
+        "朝鮮書館"
+      ],
+      "dst_title": "(특별)무쌍츈향젼",
+      "dst_year": 1915,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 59,
+      "op": "Nothing",
+      "same": 0.813,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18313",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東洋書院"
+      ],
+      "src_title": "(윤리소설)광한루",
+      "src_year": 1913,
+      "syllables": 1371
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.02,
+      "cov_src": 0.014,
+      "dst": "18283",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "(만고충의)벽셩션",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 60,
+      "op": "Nothing",
+      "same": 0.78,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18427",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "太學書館"
+      ],
+      "src_title": "옥련몽",
+      "src_year": 1917,
+      "syllables": 1281
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.038,
+      "cov_src": 0.043,
+      "dst": "18322",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "됴생원젼",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 61,
+      "op": "Nothing",
+      "same": 0.679,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18464",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "완월루",
+      "src_year": 1912,
+      "syllables": 1248
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.048,
+      "cov_src": 0.061,
+      "dst": "18522",
+      "dst_owner": [
+        "永昌書館"
+      ],
+      "dst_title": "사랑의 꿈",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "일부 공유",
+      "n": 62,
+      "op": "BorrowMut",
+      "same": 0.814,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18620",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博文書館"
+      ],
+      "src_title": "(戀愛小說)사랑의 한",
+      "src_year": 1921,
+      "syllables": 1213
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.028,
+      "cov_src": 0.034,
+      "dst": "18423",
+      "dst_owner": [
+        "積文書館",
+        "普及書館"
+      ],
+      "dst_title": "(原本諺吐)玉樓夢",
+      "dst_year": 1924,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 63,
+      "op": "Nothing",
+      "same": 0.593,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18971",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "積文書館",
+        "普及書館"
+      ],
+      "src_title": "(原本諺吐)玉樓夢",
+      "src_year": 1924,
+      "syllables": 1202
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.034,
+      "cov_src": 0.035,
+      "dst": "18974",
+      "dst_owner": [
+        "積文書館",
+        "普及書館"
+      ],
+      "dst_title": "(原本諺吐)玉樓夢",
+      "dst_year": 1924,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 64,
+      "op": "Nothing",
+      "same": 0.601,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18971",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "積文書館",
+        "普及書館"
+      ],
+      "src_title": "(原本諺吐)玉樓夢",
+      "src_year": 1924,
+      "syllables": 1153
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.015,
+      "cov_src": 0.012,
+      "dst": "18283",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "(만고충의)벽셩션",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 65,
+      "op": "Nothing",
+      "same": 0.812,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18584",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博學書院"
+      ],
+      "src_title": "옥년몽",
+      "src_year": 1913,
+      "syllables": 957
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.025,
+      "cov_src": 0.028,
+      "dst": "11913",
+      "dst_owner": [
+        "博文書館"
+      ],
+      "dst_title": "(고ᄃᆡ쇼셜) 리ᄃᆡ봉젼",
+      "dst_year": 1916,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 66,
+      "op": "Nothing",
+      "same": 0.598,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "19020",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "봉황대",
+      "src_year": 1912,
+      "syllables": 843
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.028,
+      "cov_src": 0.032,
+      "dst": "18171",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "부용의상사곡",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 67,
+      "op": "Nothing",
+      "same": 0.686,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18747",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "쳥년회심곡",
+      "src_year": 1914,
+      "syllables": 781
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.008,
+      "cov_src": 0.005,
+      "dst": "18203",
+      "dst_owner": [
+        "大昌書館"
+      ],
+      "dst_title": "(무쌍언문)삼국지",
+      "dst_year": 1918,
+      "fidelity": "Verbatim",
+      "kin": true,
+      "kind": "스침",
+      "n": 68,
+      "op": "Nothing",
+      "same": 0.999,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18204",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大昌書館"
+      ],
+      "src_title": "(무쌍언문)삼국지",
+      "src_year": 1918,
+      "syllables": 741
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.043,
+      "cov_src": 0.029,
+      "dst": "18907",
+      "dst_owner": [
+        "永昌書館"
+      ],
+      "dst_title": "(고대소셜)장화홍련젼",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 69,
+      "op": "Nothing",
+      "same": 0.664,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18910",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東明書館"
+      ],
+      "src_title": "(비극소설)장화홍년뎐",
+      "src_year": 1915,
+      "syllables": 603
+    },
+    {
+      "basis": "Style",
+      "cov_dst": 0.007,
+      "cov_src": 0.006,
+      "dst": "18238",
+      "dst_owner": [
+        "朝鮮書館"
+      ],
+      "dst_title": "(특별)무쌍츈향젼",
+      "dst_year": 1915,
+      "fidelity": "Verbatim",
+      "kin": false,
+      "kind": "스침",
+      "n": 70,
+      "op": "Nothing",
+      "same": 0.933,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18966",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(삼국풍진)화용도실긔",
+      "src_year": 1915,
+      "syllables": 578
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.013,
+      "cov_src": 0.007,
+      "dst": "18624",
+      "dst_owner": [
+        "東洋大學堂"
+      ],
+      "dst_title": "(人情悲劇)옥련긔담",
+      "dst_year": 1924,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 71,
+      "op": "Nothing",
+      "same": 0.736,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18586",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博學書院"
+      ],
+      "src_title": "옥년몽",
+      "src_year": 1913,
+      "syllables": 563
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.017,
+      "cov_src": 0.051,
+      "dst": "18423",
+      "dst_owner": [
+        "積文書館",
+        "普及書館"
+      ],
+      "dst_title": "(原本諺吐)玉樓夢",
+      "dst_year": 1924,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "일부 공유",
+      "n": 72,
+      "op": "BorrowMut",
+      "same": 0.568,
+      "same_owner": false,
+      "scope": "Part",
+      "src": "18529",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "匯東書館"
+      ],
+      "src_title": "(漢文懸吐)淑香傳",
+      "src_year": 1916,
+      "syllables": 554
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.011,
+      "cov_src": 0.037,
+      "dst": "18601",
+      "dst_owner": [
+        "東美書市",
+        "匯東書館",
+        "廣益書館"
+      ],
+      "dst_title": "일대장관",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 73,
+      "op": "Nothing",
+      "same": 0.709,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18324",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "德興書林"
+      ],
+      "src_title": "셤동지젼",
+      "src_year": 1914,
+      "syllables": 536
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.007,
+      "cov_src": 0.017,
+      "dst": "18283",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "(만고충의)벽셩션",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 74,
+      "op": "Nothing",
+      "same": 0.826,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18171",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "부용의상사곡",
+      "src_year": 1914,
+      "syllables": 448
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.009,
+      "cov_src": 0.018,
+      "dst": "18722",
+      "dst_owner": [
+        "永昌書館",
+        "韓興書林",
+        "振興書館"
+      ],
+      "dst_title": "(연애승리)청춘의 한",
+      "dst_year": 1933,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 75,
+      "op": "Nothing",
+      "same": 0.788,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18522",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "永昌書館"
+      ],
+      "src_title": "사랑의 꿈",
+      "src_year": 1923,
+      "syllables": 402
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.008,
+      "cov_src": 0.005,
+      "dst": "18667",
+      "dst_owner": [
+        "博文書館"
+      ],
+      "dst_title": "방화수류졍",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 76,
+      "op": "Nothing",
+      "same": 0.744,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18469",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "금강문",
+      "src_year": 1915,
+      "syllables": 394
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.009,
+      "cov_src": 0.022,
+      "dst": "18222",
+      "dst_owner": [
+        "光文冊肆"
+      ],
+      "dst_title": "(개졍)소대셩젼",
+      "dst_year": 1916,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 77,
+      "op": "Nothing",
+      "same": 0.634,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "19000",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "(신번)쇼대셩젼",
+      "src_year": 1914,
+      "syllables": 387
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.006,
+      "cov_src": 0.004,
+      "dst": "18215",
+      "dst_owner": [
+        "廣益書館"
+      ],
+      "dst_title": "(삼국풍진)졔갈량",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 78,
+      "op": "Nothing",
+      "same": 0.633,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18966",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(삼국풍진)화용도실긔",
+      "src_year": 1915,
+      "syllables": 385
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.008,
+      "cov_src": 0.007,
+      "dst": "18420",
+      "dst_owner": [
+        "世昌書館"
+      ],
+      "dst_title": "(고대소셜)녀장군젼",
+      "dst_year": 1916,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 79,
+      "op": "Nothing",
+      "same": 0.688,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "19005",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "德興書林"
+      ],
+      "src_title": "류충렬전",
+      "src_year": 1915,
+      "syllables": 369
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.012,
+      "cov_src": 0.034,
+      "dst": "18971",
+      "dst_owner": [
+        "積文書館",
+        "普及書館"
+      ],
+      "dst_title": "(原本諺吐)玉樓夢",
+      "dst_year": 1924,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 80,
+      "op": "Nothing",
+      "same": 0.595,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18529",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "匯東書館"
+      ],
+      "src_title": "(漢文懸吐)淑香傳",
+      "src_year": 1916,
+      "syllables": 366
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.02,
+      "cov_src": 0.015,
+      "dst": "18895",
+      "dst_owner": [
+        "漢城書館"
+      ],
+      "dst_title": "장화홍련젼",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 81,
+      "op": "Nothing",
+      "same": 0.613,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18910",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東明書館"
+      ],
+      "src_title": "(비극소설)장화홍년뎐",
+      "src_year": 1915,
+      "syllables": 364
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.005,
+      "cov_src": 0.011,
+      "dst": "19015",
+      "dst_owner": [
+        "廣文書市"
+      ],
+      "dst_title": "김희경젼",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 82,
+      "op": "Nothing",
+      "same": 0.672,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18162",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "(고대소설)녀자츙효록",
+      "src_year": 1920,
+      "syllables": 362
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.006,
+      "cov_src": 0.01,
+      "dst": "18283",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "(만고충의)벽셩션",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 83,
+      "op": "Nothing",
+      "same": 0.731,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18884",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "류록의 한",
+      "src_year": 1914,
+      "syllables": 353
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.016,
+      "cov_src": 0.018,
+      "dst": "18947",
+      "dst_owner": [
+        "永昌書館"
+      ],
+      "dst_title": "(悔心曲)老處女의 秘密",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 84,
+      "op": "Nothing",
+      "same": 0.542,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18925",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮圖書"
+      ],
+      "src_title": "(교졍)졔마무젼",
+      "src_year": 1922,
+      "syllables": 346
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.021,
+      "cov_src": 0.009,
+      "dst": "18955",
+      "dst_owner": [
+        "漢城書館"
+      ],
+      "dst_title": "졍슈경젼",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 85,
+      "op": "Nothing",
+      "same": 0.762,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18506",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "廣益書館"
+      ],
+      "src_title": "신랑의보쌈",
+      "src_year": 1917,
+      "syllables": 340
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.009,
+      "cov_src": 0.008,
+      "dst": "18228",
+      "dst_owner": [
+        "新明書林"
+      ],
+      "dst_title": "대셩용문젼",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 86,
+      "op": "Nothing",
+      "same": 0.636,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18222",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "光文冊肆"
+      ],
+      "src_title": "(개졍)소대셩젼",
+      "src_year": 1916,
+      "syllables": 339
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.013,
+      "cov_src": 0.004,
+      "dst": "18171",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "부용의상사곡",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 87,
+      "op": "Nothing",
+      "same": 0.679,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18580",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博學書院"
+      ],
+      "src_title": "옥년몽",
+      "src_year": 1913,
+      "syllables": 333
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.005,
+      "cov_src": 0.013,
+      "dst": "18283",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "(만고충의)벽셩션",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 88,
+      "op": "Nothing",
+      "same": 0.847,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18747",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "쳥년회심곡",
+      "src_year": 1914,
+      "syllables": 319
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.009,
+      "cov_src": 0.029,
+      "dst": "18974",
+      "dst_owner": [
+        "積文書館",
+        "普及書館"
+      ],
+      "dst_title": "(原本諺吐)玉樓夢",
+      "dst_year": 1924,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 89,
+      "op": "Nothing",
+      "same": 0.61,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18529",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "匯東書館"
+      ],
+      "src_title": "(漢文懸吐)淑香傳",
+      "src_year": 1916,
+      "syllables": 309
+    },
+    {
+      "basis": "Unknown",
+      "cov_dst": 0.009,
+      "cov_src": 0.012,
+      "dst": "18884",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "류록의 한",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 90,
+      "op": "Nothing",
+      "same": 0.68,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18171",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "부용의상사곡",
+      "src_year": 1914,
+      "syllables": 303
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.004,
+      "dst": "18205",
+      "dst_owner": [
+        "大昌書館"
+      ],
+      "dst_title": "(무쌍언문)삼국지",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 91,
+      "op": "Nothing",
+      "same": 0.615,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18215",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "廣益書館"
+      ],
+      "src_title": "(삼국풍진)졔갈량",
+      "src_year": 1917,
+      "syllables": 296
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.004,
+      "cov_src": 0.008,
+      "dst": "18308",
+      "dst_owner": [
+        "博文書館"
+      ],
+      "dst_title": "셔유긔젼집",
+      "dst_year": 1921,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 92,
+      "op": "Nothing",
+      "same": 0.587,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18983",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "(복선화음)당태종젼",
+      "src_year": 1917,
+      "syllables": 288
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.008,
+      "cov_src": 0.004,
+      "dst": "18884",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "류록의 한",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 93,
+      "op": "Nothing",
+      "same": 0.748,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18580",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博學書院"
+      ],
+      "src_title": "옥년몽",
+      "src_year": 1913,
+      "syllables": 260
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.005,
+      "cov_src": 0.006,
+      "dst": "18667",
+      "dst_owner": [
+        "博文書館"
+      ],
+      "dst_title": "방화수류졍",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 94,
+      "op": "Nothing",
+      "same": 0.678,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18762",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東洋書院"
+      ],
+      "src_title": "홍도화",
+      "src_year": 1911,
+      "syllables": 257
+    },
+    {
+      "basis": "Unknown",
+      "cov_dst": 0.002,
+      "cov_src": 0.006,
+      "dst": "18202",
+      "dst_owner": [
+        "大昌書館"
+      ],
+      "dst_title": "(무쌍언문)삼국지",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 95,
+      "op": "Nothing",
+      "same": 0.656,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18270",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "光東書局"
+      ],
+      "src_title": "(고대명장)관운장실긔",
+      "src_year": 1918,
+      "syllables": 252
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.004,
+      "dst": "18945",
+      "dst_owner": [
+        "廣益書館"
+      ],
+      "dst_title": "금낭이산 일명 보심록",
+      "dst_year": 1924,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 96,
+      "op": "Nothing",
+      "same": 0.535,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18306",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東亞書館",
+        "漢陽書籍"
+      ],
+      "src_title": "명사십리",
+      "src_year": 1918,
+      "syllables": 247
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.004,
+      "cov_src": 0.007,
+      "dst": "19039",
+      "dst_owner": [
+        "응동서관"
+      ],
+      "dst_title": "증수 춘향전",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 97,
+      "op": "Nothing",
+      "same": 0.805,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18313",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東洋書院"
+      ],
+      "src_title": "(윤리소설)광한루",
+      "src_year": 1913,
+      "syllables": 245
+    },
+    {
+      "basis": "Unknown",
+      "cov_dst": 0.005,
+      "cov_src": 0.007,
+      "dst": "18236",
+      "dst_owner": [
+        "東美書市"
+      ],
+      "dst_title": "(션한문)츈향젼",
+      "dst_year": 1913,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 98,
+      "op": "Nothing",
+      "same": 0.817,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18313",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東洋書院"
+      ],
+      "src_title": "(윤리소설)광한루",
+      "src_year": 1913,
+      "syllables": 245
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.008,
+      "cov_src": 0.01,
+      "dst": "18321",
+      "dst_owner": [
+        "德興書林"
+      ],
+      "dst_title": "일대용녀남강월",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 99,
+      "op": "Nothing",
+      "same": 0.667,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18747",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "쳥년회심곡",
+      "src_year": 1914,
+      "syllables": 240
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.007,
+      "cov_src": 0.009,
+      "dst": "18732",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "강상연",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 100,
+      "op": "Nothing",
+      "same": 0.622,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18147",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博文書館"
+      ],
+      "src_title": "심쳥젼",
+      "src_year": 1916,
+      "syllables": 233
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.013,
+      "dst": "18168",
+      "dst_owner": [
+        "新舊書館"
+      ],
+      "dst_title": "(언한문)금고긔관",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 101,
+      "op": "Nothing",
+      "same": 0.743,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "19041",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "世昌書館"
+      ],
+      "src_title": "(쥬즁긔션)리태백실긔",
+      "src_year": 1915,
+      "syllables": 230
+    },
+    {
+      "basis": "Unknown",
+      "cov_dst": 0.003,
+      "cov_src": 0.006,
+      "dst": "18580",
+      "dst_owner": [
+        "博學書院"
+      ],
+      "dst_title": "옥년몽",
+      "dst_year": 1913,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 102,
+      "op": "Nothing",
+      "same": 0.816,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18405",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "光東書局"
+      ],
+      "src_title": "藥山東臺",
+      "src_year": 1913,
+      "syllables": 206
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.008,
+      "cov_src": 0.004,
+      "dst": "18171",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "부용의상사곡",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 103,
+      "op": "Nothing",
+      "same": 0.764,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18157",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "(연뎡)구운몽",
+      "src_year": 1913,
+      "syllables": 199
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.005,
+      "cov_src": 0.006,
+      "dst": "18729",
+      "dst_owner": [
+        "東美書市"
+      ],
+      "dst_title": "미인도",
+      "dst_year": 1915,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 104,
+      "op": "Nothing",
+      "same": 0.776,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18884",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "류록의 한",
+      "src_year": 1914,
+      "syllables": 192
+    },
+    {
+      "basis": "Unknown",
+      "cov_dst": 0.005,
+      "cov_src": 0.007,
+      "dst": "18298",
+      "dst_owner": [
+        "大昌書院"
+      ],
+      "dst_title": "(고세소설)화옥쌍긔",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 105,
+      "op": "Nothing",
+      "same": 0.745,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18171",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "부용의상사곡",
+      "src_year": 1914,
+      "syllables": 192
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.003,
+      "dst": "18203",
+      "dst_owner": [
+        "大昌書館"
+      ],
+      "dst_title": "(무쌍언문)삼국지",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 106,
+      "op": "Nothing",
+      "same": 0.613,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18215",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "廣益書館"
+      ],
+      "src_title": "(삼국풍진)졔갈량",
+      "src_year": 1917,
+      "syllables": 190
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.006,
+      "cov_src": 0.002,
+      "dst": "18297",
+      "dst_owner": [
+        "廣益書館"
+      ],
+      "dst_title": "화옥쌍긔",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 107,
+      "op": "Nothing",
+      "same": 0.721,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18427",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "太學書館"
+      ],
+      "src_title": "옥련몽",
+      "src_year": 1917,
+      "syllables": 183
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.007,
+      "cov_src": 0.002,
+      "dst": "18747",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "쳥년회심곡",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 108,
+      "op": "Nothing",
+      "same": 0.682,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18580",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博學書院"
+      ],
+      "src_title": "옥년몽",
+      "src_year": 1913,
+      "syllables": 176
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.004,
+      "cov_src": 0.003,
+      "dst": "18279",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "(고대)초한전쟁실긔",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 109,
+      "op": "Nothing",
+      "same": 0.729,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18548",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "匯東書館"
+      ],
+      "src_title": "(초한풍진)홍문연",
+      "src_year": 1916,
+      "syllables": 173
+    },
+    {
+      "basis": "Unknown",
+      "cov_dst": 0.004,
+      "cov_src": 0.005,
+      "dst": "18298",
+      "dst_owner": [
+        "大昌書院"
+      ],
+      "dst_title": "(고세소설)화옥쌍긔",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 110,
+      "op": "Nothing",
+      "same": 0.724,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18884",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "류록의 한",
+      "src_year": 1914,
+      "syllables": 171
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.002,
+      "dst": "18213",
+      "dst_owner": [
+        "永昌書館"
+      ],
+      "dst_title": "(고대소설)삼국대젼",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 111,
+      "op": "Nothing",
+      "same": 0.701,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18215",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "廣益書館"
+      ],
+      "src_title": "(삼국풍진)졔갈량",
+      "src_year": 1917,
+      "syllables": 153
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.009,
+      "cov_src": 0.004,
+      "dst": "19006",
+      "dst_owner": [
+        "匯東書館"
+      ],
+      "dst_title": "숀오공",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 112,
+      "op": "Nothing",
+      "same": 0.555,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18308",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博文書館"
+      ],
+      "src_title": "셔유긔젼집",
+      "src_year": 1921,
+      "syllables": 151
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.004,
+      "cov_src": 0.003,
+      "dst": "18643",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "리화몽",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 113,
+      "op": "Nothing",
+      "same": 0.636,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "19039",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "응동서관"
+      ],
+      "src_title": "증수 춘향전",
+      "src_year": 1918,
+      "syllables": 142
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.004,
+      "cov_src": 0.01,
+      "dst": "18830",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "(最新小說)셜즁매화",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 114,
+      "op": "Nothing",
+      "same": 0.773,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18907",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "永昌書館"
+      ],
+      "src_title": "(고대소셜)장화홍련젼",
+      "src_year": 1917,
+      "syllables": 141
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.005,
+      "dst": "18238",
+      "dst_owner": [
+        "朝鮮書館"
+      ],
+      "dst_title": "(특별)무쌍츈향젼",
+      "dst_year": 1915,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 115,
+      "op": "Nothing",
+      "same": 0.74,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18446",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "(신소셜)연의각",
+      "src_year": 1913,
+      "syllables": 131
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.004,
+      "cov_src": 0.002,
+      "dst": "18449",
+      "dst_owner": [
+        "博文書館"
+      ],
+      "dst_title": "흥부젼",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 116,
+      "op": "Nothing",
+      "same": 0.762,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18238",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(특별)무쌍츈향젼",
+      "src_year": 1915,
+      "syllables": 125
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.004,
+      "cov_src": 0.001,
+      "dst": "18297",
+      "dst_owner": [
+        "廣益書館"
+      ],
+      "dst_title": "화옥쌍긔",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 117,
+      "op": "Nothing",
+      "same": 0.657,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18576",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博學書院"
+      ],
+      "src_title": "옥년몽",
+      "src_year": 1913,
+      "syllables": 125
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.004,
+      "dst": "18237",
+      "dst_owner": [
+        "大昌書院"
+      ],
+      "dst_title": "신옥즁가인",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 118,
+      "op": "Nothing",
+      "same": 0.641,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18313",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東洋書院"
+      ],
+      "src_title": "(윤리소설)광한루",
+      "src_year": 1913,
+      "syllables": 120
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.001,
+      "dst": "18298",
+      "dst_owner": [
+        "大昌書院"
+      ],
+      "dst_title": "(고세소설)화옥쌍긔",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 119,
+      "op": "Nothing",
+      "same": 0.689,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18576",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博學書院"
+      ],
+      "src_title": "옥년몽",
+      "src_year": 1913,
+      "syllables": 119
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.008,
+      "cov_src": 0.003,
+      "dst": "18188",
+      "dst_owner": [
+        "博文書館"
+      ],
+      "dst_title": "(홍문연회)항장무",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 120,
+      "op": "Nothing",
+      "same": 0.664,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18243",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(초한건곤)장자방실긔",
+      "src_year": 1913,
+      "syllables": 119
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.004,
+      "cov_src": 0.003,
+      "dst": "18643",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "리화몽",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 121,
+      "op": "Nothing",
+      "same": 0.575,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18237",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大昌書院"
+      ],
+      "src_title": "신옥즁가인",
+      "src_year": 1918,
+      "syllables": 113
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.002,
+      "dst": "18539",
+      "dst_owner": [
+        "寶文館"
+      ],
+      "dst_title": "현미경",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 122,
+      "op": "Nothing",
+      "same": 0.642,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18595",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博文書館"
+      ],
+      "src_title": "한월",
+      "src_year": 1913,
+      "syllables": 106
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.004,
+      "cov_src": 0.002,
+      "dst": "18321",
+      "dst_owner": [
+        "德興書林"
+      ],
+      "dst_title": "일대용녀남강월",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 123,
+      "op": "Nothing",
+      "same": 0.514,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18157",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "(연뎡)구운몽",
+      "src_year": 1913,
+      "syllables": 105
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.005,
+      "cov_src": 0.005,
+      "dst": "18714",
+      "dst_owner": [
+        "廣明書館"
+      ],
+      "dst_title": "(로쳐녀)고독각시",
+      "dst_year": 1916,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 124,
+      "op": "Nothing",
+      "same": 0.586,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18167",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "匯東書館"
+      ],
+      "src_title": "금산사몽유록",
+      "src_year": 1915,
+      "syllables": 105
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.004,
+      "cov_src": 0.006,
+      "dst": "18376",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "별쥬부젼",
+      "dst_year": 1916,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 125,
+      "op": "Nothing",
+      "same": 0.679,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18501",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "불노초",
+      "src_year": 1913,
+      "syllables": 102
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.004,
+      "dst": "19039",
+      "dst_owner": [
+        "응동서관"
+      ],
+      "dst_title": "증수 춘향전",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 126,
+      "op": "Nothing",
+      "same": 0.7,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18446",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "(신소셜)연의각",
+      "src_year": 1913,
+      "syllables": 100
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.002,
+      "dst": "18203",
+      "dst_owner": [
+        "大昌書館"
+      ],
+      "dst_title": "(무쌍언문)삼국지",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 127,
+      "op": "Nothing",
+      "same": 0.52,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18810",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新明書林"
+      ],
+      "src_title": "쟝한졀효긔",
+      "src_year": 1915,
+      "syllables": 100
+    },
+    {
+      "basis": "Unknown",
+      "cov_dst": 0.001,
+      "cov_src": 0.002,
+      "dst": "18966",
+      "dst_owner": [
+        "朝鮮書館"
+      ],
+      "dst_title": "(삼국풍진)화용도실긔",
+      "dst_year": 1915,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 128,
+      "op": "Nothing",
+      "same": 0.52,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18810",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新明書林"
+      ],
+      "src_title": "쟝한졀효긔",
+      "src_year": 1915,
+      "syllables": 100
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.003,
+      "dst": "18222",
+      "dst_owner": [
+        "光文冊肆"
+      ],
+      "dst_title": "(개졍)소대셩젼",
+      "dst_year": 1916,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 129,
+      "op": "Nothing",
+      "same": 0.606,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18344",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "光文冊肆"
+      ],
+      "src_title": "(신교)룡문젼",
+      "src_year": 1915,
+      "syllables": 99
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.006,
+      "cov_src": 0.003,
+      "dst": "18391",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "(특별)숙영낭자뎐",
+      "dst_year": 1915,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 130,
+      "op": "Nothing",
+      "same": 0.657,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18492",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "李鍾星"
+      ],
+      "src_title": "보은록",
+      "src_year": 1913,
+      "syllables": 99
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.003,
+      "dst": "19039",
+      "dst_owner": [
+        "응동서관"
+      ],
+      "dst_title": "증수 춘향전",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 131,
+      "op": "Nothing",
+      "same": 0.75,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18449",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博文書館"
+      ],
+      "src_title": "흥부젼",
+      "src_year": 1917,
+      "syllables": 92
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.001,
+      "dst": "18643",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "리화몽",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 132,
+      "op": "Nothing",
+      "same": 0.828,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18238",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(특별)무쌍츈향젼",
+      "src_year": 1915,
+      "syllables": 87
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.002,
+      "dst": "18643",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "리화몽",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 133,
+      "op": "Nothing",
+      "same": 0.651,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18236",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "(션한문)츈향젼",
+      "src_year": 1913,
+      "syllables": 86
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.002,
+      "dst": "18427",
+      "dst_owner": [
+        "太學書館"
+      ],
+      "dst_title": "옥련몽",
+      "dst_year": 1917,
+      "fidelity": "Verbatim",
+      "kin": false,
+      "kind": "스침",
+      "n": 134,
+      "op": "Nothing",
+      "same": 0.919,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "19005",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "德興書林"
+      ],
+      "src_title": "류충렬전",
+      "src_year": 1915,
+      "syllables": 85
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.002,
+      "dst": "00459",
+      "dst_owner": [
+        "寶文館"
+      ],
+      "dst_title": "치악산. 상권",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 135,
+      "op": "Nothing",
+      "same": 0.671,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18492",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "李鍾星"
+      ],
+      "src_title": "보은록",
+      "src_year": 1913,
+      "syllables": 82
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.004,
+      "dst": "18249",
+      "dst_owner": [
+        "大昌書院",
+        "普及書館"
+      ],
+      "dst_title": "렬녀젼",
+      "dst_year": 1920,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 136,
+      "op": "Nothing",
+      "same": 0.617,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18713",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "(륜리소셜)진대방젼",
+      "src_year": 1915,
+      "syllables": 81
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.001,
+      "dst": "18732",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "강상연",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 137,
+      "op": "Nothing",
+      "same": 0.875,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "19039",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "응동서관"
+      ],
+      "src_title": "증수 춘향전",
+      "src_year": 1918,
+      "syllables": 80
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.002,
+      "dst": "18732",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "강상연",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 138,
+      "op": "Nothing",
+      "same": 0.875,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18236",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "(션한문)츈향젼",
+      "src_year": 1913,
+      "syllables": 80
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.002,
+      "dst": "19019",
+      "dst_owner": [
+        "東亞書館"
+      ],
+      "dst_title": "화산기봉",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 139,
+      "op": "Nothing",
+      "same": 0.582,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18298",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大昌書院"
+      ],
+      "src_title": "(고세소설)화옥쌍긔",
+      "src_year": 1914,
+      "syllables": 80
+    },
+    {
+      "basis": "Unknown",
+      "cov_dst": 0.001,
+      "cov_src": 0.001,
+      "dst": "18586",
+      "dst_owner": [
+        "博學書院"
+      ],
+      "dst_title": "옥년몽",
+      "dst_year": 1913,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 140,
+      "op": "Nothing",
+      "same": 0.591,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18580",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博學書院"
+      ],
+      "src_title": "옥년몽",
+      "src_year": 1913,
+      "syllables": 78
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.002,
+      "dst": "18732",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "강상연",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 141,
+      "op": "Nothing",
+      "same": 0.87,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18237",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大昌書院"
+      ],
+      "src_title": "신옥즁가인",
+      "src_year": 1918,
+      "syllables": 77
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.003,
+      "dst": "18477",
+      "dst_owner": [
+        "大昌書館",
+        "普及書館"
+      ],
+      "dst_title": "(특별)옥즁화",
+      "dst_year": 1925,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 142,
+      "op": "Nothing",
+      "same": 0.883,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18732",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "강상연",
+      "src_year": 1919,
+      "syllables": 77
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.001,
+      "dst": "18732",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "강상연",
+      "dst_year": 1919,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 143,
+      "op": "Nothing",
+      "same": 0.7,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18238",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(특별)무쌍츈향젼",
+      "src_year": 1915,
+      "syllables": 76
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.004,
+      "cov_src": 0.001,
+      "dst": "18556",
+      "dst_owner": [
+        "大成書林"
+      ],
+      "dst_title": "(戀愛小說)이십츈광",
+      "dst_year": 1925,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 144,
+      "op": "Nothing",
+      "same": 0.697,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18196",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "匯東書館"
+      ],
+      "src_title": "쌍미긔봉",
+      "src_year": 1916,
+      "syllables": 76
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.002,
+      "dst": "18170",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "옥쇼긔연",
+      "dst_year": 1915,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 145,
+      "op": "Nothing",
+      "same": 0.712,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18298",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大昌書院"
+      ],
+      "src_title": "(고세소설)화옥쌍긔",
+      "src_year": 1914,
+      "syllables": 73
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.002,
+      "dst": "18228",
+      "dst_owner": [
+        "新明書林"
+      ],
+      "dst_title": "대셩용문젼",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 146,
+      "op": "Nothing",
+      "same": 0.819,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18297",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "廣益書館"
+      ],
+      "src_title": "화옥쌍긔",
+      "src_year": 1918,
+      "syllables": 72
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.001,
+      "dst": "18785",
+      "dst_owner": [],
+      "dst_title": "대월셔상긔",
+      "dst_year": 1916,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 147,
+      "op": "Nothing",
+      "same": 0.606,
+      "same_owner": null,
+      "scope": "Trace",
+      "src": "18236",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "(션한문)츈향젼",
+      "src_year": 1913,
+      "syllables": 71
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.002,
+      "dst": "18321",
+      "dst_owner": [
+        "德興書林"
+      ],
+      "dst_title": "일대용녀남강월",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 148,
+      "op": "Nothing",
+      "same": 0.543,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18407",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館",
+        "漢城書館"
+      ],
+      "src_title": "(고대소셜)양산백젼",
+      "src_year": 1915,
+      "syllables": 70
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.008,
+      "dst": "18971",
+      "dst_owner": [
+        "積文書館",
+        "普及書館"
+      ],
+      "dst_title": "(原本諺吐)玉樓夢",
+      "dst_year": 1924,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 149,
+      "op": "Nothing",
+      "same": 0.635,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18727",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大韓每日申報社"
+      ],
+      "src_title": "(政治小說)瑞士建國誌",
+      "src_year": 1907,
+      "syllables": 70
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.002,
+      "dst": "18643",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "리화몽",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 150,
+      "op": "Nothing",
+      "same": 0.571,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18902",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "(신역)별츈향가",
+      "src_year": 1913,
+      "syllables": 70
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.003,
+      "cov_src": 0.001,
+      "dst": "18747",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "쳥년회심곡",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 151,
+      "op": "Nothing",
+      "same": 0.671,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18157",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "唯一書館"
+      ],
+      "src_title": "(연뎡)구운몽",
+      "src_year": 1913,
+      "syllables": 70
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.002,
+      "dst": "18873",
+      "dst_owner": [
+        "朝鮮書館"
+      ],
+      "dst_title": "륙효자젼",
+      "dst_year": 1916,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 152,
+      "op": "Nothing",
+      "same": 0.849,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18492",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "李鍾星"
+      ],
+      "src_title": "보은록",
+      "src_year": 1913,
+      "syllables": 70
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.002,
+      "dst": "18235",
+      "dst_owner": [
+        "博文書館"
+      ],
+      "dst_title": "소학사젼",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 153,
+      "op": "Nothing",
+      "same": 0.54,
+      "same_owner": null,
+      "scope": "Trace",
+      "src": "18785",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [],
+      "src_title": "대월셔상긔",
+      "src_year": 1916,
+      "syllables": 67
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.002,
+      "dst": "18283",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "(만고충의)벽셩션",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 154,
+      "op": "Nothing",
+      "same": 0.866,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18298",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "大昌書院"
+      ],
+      "src_title": "(고세소설)화옥쌍긔",
+      "src_year": 1914,
+      "syllables": 67
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.001,
+      "dst": "18222",
+      "dst_owner": [
+        "光文冊肆"
+      ],
+      "dst_title": "(개졍)소대셩젼",
+      "dst_year": 1916,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 155,
+      "op": "Nothing",
+      "same": 0.545,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "19005",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "德興書林"
+      ],
+      "src_title": "류충렬전",
+      "src_year": 1915,
+      "syllables": 66
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.002,
+      "dst": "18280",
+      "dst_owner": [
+        "漢城書館"
+      ],
+      "dst_title": "쵸한젼",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 156,
+      "op": "Nothing",
+      "same": 0.507,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18244",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "朝鮮書館"
+      ],
+      "src_title": "(초한건곤)장자방실긔",
+      "src_year": 1913,
+      "syllables": 64
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.014,
+      "cov_src": 0.005,
+      "dst": "18410",
+      "dst_owner": [
+        "東昌書屋"
+      ],
+      "dst_title": "(懸吐)漢文春香傳",
+      "dst_year": 1923,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 157,
+      "op": "Nothing",
+      "same": 0.533,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18529",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "匯東書館"
+      ],
+      "src_title": "(漢文懸吐)淑香傳",
+      "src_year": 1916,
+      "syllables": 60
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.004,
+      "dst": "18203",
+      "dst_owner": [
+        "大昌書館"
+      ],
+      "dst_title": "(무쌍언문)삼국지",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 158,
+      "op": "Nothing",
+      "same": 0.575,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18869",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "漢城書館"
+      ],
+      "src_title": "젹벽가",
+      "src_year": 1916,
+      "syllables": 58
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.003,
+      "dst": "18906",
+      "dst_owner": [
+        "廣文書市"
+      ],
+      "dst_title": "신류복젼",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 159,
+      "op": "Nothing",
+      "same": 0.509,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "19000",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東美書市"
+      ],
+      "src_title": "(신번)쇼대셩젼",
+      "src_year": 1914,
+      "syllables": 57
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.002,
+      "dst": "18477",
+      "dst_owner": [
+        "大昌書館",
+        "普及書館"
+      ],
+      "dst_title": "(특별)옥즁화",
+      "dst_year": 1925,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 160,
+      "op": "Nothing",
+      "same": 0.69,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18643",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "리화몽",
+      "src_year": 1923,
+      "syllables": 56
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.002,
+      "dst": "18477",
+      "dst_owner": [
+        "大昌書館",
+        "普及書館"
+      ],
+      "dst_title": "(특별)옥즁화",
+      "dst_year": 1925,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 161,
+      "op": "Nothing",
+      "same": 0.679,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18313",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東洋書院"
+      ],
+      "src_title": "(윤리소설)광한루",
+      "src_year": 1913,
+      "syllables": 56
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.001,
+      "dst": "18306",
+      "dst_owner": [
+        "東亞書館",
+        "漢陽書籍"
+      ],
+      "dst_title": "명사십리",
+      "dst_year": 1918,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 162,
+      "op": "Nothing",
+      "same": 0.559,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18222",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "光文冊肆"
+      ],
+      "src_title": "(개졍)소대셩젼",
+      "src_year": 1916,
+      "syllables": 56
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.001,
+      "dst": "18298",
+      "dst_owner": [
+        "大昌書院"
+      ],
+      "dst_title": "(고세소설)화옥쌍긔",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 163,
+      "op": "Nothing",
+      "same": 0.778,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18580",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博學書院"
+      ],
+      "src_title": "옥년몽",
+      "src_year": 1913,
+      "syllables": 54
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.002,
+      "dst": "18228",
+      "dst_owner": [
+        "新明書林"
+      ],
+      "dst_title": "대셩용문젼",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 164,
+      "op": "Nothing",
+      "same": 0.517,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18906",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "廣文書市"
+      ],
+      "src_title": "신류복젼",
+      "src_year": 1917,
+      "syllables": 53
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.002,
+      "dst": "18884",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "류록의 한",
+      "dst_year": 1914,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 165,
+      "op": "Nothing",
+      "same": 0.547,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18405",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "光東書局"
+      ],
+      "src_title": "藥山東臺",
+      "src_year": 1913,
+      "syllables": 53
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.001,
+      "cov_src": 0.001,
+      "dst": "18288",
+      "dst_owner": [
+        "廣文書市"
+      ],
+      "dst_title": "장익성전",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 166,
+      "op": "Nothing",
+      "same": 0.843,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18452",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "德興書林"
+      ],
+      "src_title": "(고대쇼셜)됴웅젼",
+      "src_year": 1914,
+      "syllables": 51
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.002,
+      "dst": "18493",
+      "dst_owner": [
+        "新舊書林"
+      ],
+      "dst_title": "추텬명월",
+      "dst_year": 1922,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 167,
+      "op": "Nothing",
+      "same": 0.529,
+      "same_owner": true,
+      "scope": "Trace",
+      "src": "18626",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "新舊書林"
+      ],
+      "src_title": "(신소셜)금상쳠화",
+      "src_year": 1921,
+      "syllables": 50
+    },
+    {
+      "basis": "Year",
+      "cov_dst": 0.002,
+      "cov_src": 0.012,
+      "dst": "18971",
+      "dst_owner": [
+        "積文書館",
+        "普及書館"
+      ],
+      "dst_title": "(原本諺吐)玉樓夢",
+      "dst_year": 1924,
+      "fidelity": "Altered",
+      "kin": false,
+      "kind": "스침",
+      "n": 168,
+      "op": "Nothing",
+      "same": 0.541,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18410",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "東昌書屋"
+      ],
+      "src_title": "(懸吐)漢文春香傳",
+      "src_year": 1923,
+      "syllables": 50
+    },
+    {
+      "basis": "Unknown",
+      "cov_dst": 0.001,
+      "cov_src": 0.004,
+      "dst": "18279",
+      "dst_owner": [
+        "光東書局"
+      ],
+      "dst_title": "(고대)초한전쟁실긔",
+      "dst_year": 1917,
+      "fidelity": "Altered",
+      "kin": true,
+      "kind": "스침",
+      "n": 169,
+      "op": "Nothing",
+      "same": 0.765,
+      "same_owner": false,
+      "scope": "Trace",
+      "src": "18188",
+      "src_continues": null,
+      "src_firm_after": null,
+      "src_owner": [
+        "博文書館"
+      ],
+      "src_title": "(홍문연회)항장무",
+      "src_year": 1917,
+      "syllables": 50
+    }
+  ],
+  "rules": {
+    "MoveWhileBorrowed E0505": 2,
+    "TwoMut E0499": 10,
+    "UseAfterMove E0382": 2
+  },
+  "rustc": {
+    "events_flagged_mine": 13,
+    "events_flagged_rustc": 13,
+    "lines": 391,
+    "only_mine": [],
+    "only_rustc": [],
+    "rustc_by_event": {
+      "0": [
+        "E0505"
+      ],
+      "1": [
+        "E0505"
+      ],
+      "17": [
+        "E0499"
+      ],
+      "23": [
+        "E0382",
+        "E0499"
+      ],
+      "24": [
+        "E0499"
+      ],
+      "25": [
+        "E0499"
+      ],
+      "27": [
+        "E0499"
+      ],
+      "30": [
+        "E0499"
+      ],
+      "34": [
+        "E0499"
+      ],
+      "36": [
+        "E0499"
+      ],
+      "4": [
+        "E0499"
+      ],
+      "44": [
+        "E0499"
+      ],
+      "5": [
+        "E0382"
+      ]
+    },
+    "same_codes": true,
+    "same_events": true,
+    "seconds": 0.21022659,
+    "unmapped_errors": [
+      "aborting due to 694 previous errors"
+    ]
+  },
+  "seconds_classify": 0.000576876,
+  "sensitivity": [
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 13,
+        "공유 빌림(&)": 32,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 11
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 4,
+        "UseAfterMove E0382": 6
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.7,
+      "whole": 0.5,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 13,
+        "공유 빌림(&)": 32,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 11
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 4,
+        "UseAfterMove E0382": 6
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.7,
+      "whole": 0.5,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 13,
+        "공유 빌림(&)": 32,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 11
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 5,
+        "UseAfterMove E0382": 6
+      },
+      "rustc_events": 13,
+      "rustc_same_codes": true,
+      "tau": 0.7,
+      "whole": 0.5,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 12,
+        "공유 빌림(&)": 37,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 7
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 1,
+        "UseAfterMove E0382": 4
+      },
+      "rustc_events": 6,
+      "rustc_same_codes": true,
+      "tau": 0.7,
+      "whole": 0.6,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 12,
+        "공유 빌림(&)": 37,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 7
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 1,
+        "UseAfterMove E0382": 4
+      },
+      "rustc_events": 6,
+      "rustc_same_codes": true,
+      "tau": 0.7,
+      "whole": 0.6,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 12,
+        "공유 빌림(&)": 37,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 7
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 3,
+        "MutAndShared E0502": 1,
+        "UseAfterMove E0382": 4
+      },
+      "rustc_events": 7,
+      "rustc_same_codes": true,
+      "tau": 0.7,
+      "whole": 0.6,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 12,
+        "공유 빌림(&)": 40,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 5
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 1,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 5,
+      "rustc_same_codes": true,
+      "tau": 0.7,
+      "whole": 0.7,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 12,
+        "공유 빌림(&)": 40,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 5
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 1,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 5,
+      "rustc_same_codes": true,
+      "tau": 0.7,
+      "whole": 0.7,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 12,
+        "공유 빌림(&)": 40,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 5
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 3,
+        "MutAndShared E0502": 1,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 6,
+      "rustc_same_codes": true,
+      "tau": 0.7,
+      "whole": 0.7,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 22,
+        "공유 빌림(&)": 23,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 11
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 2,
+        "UseAfterMove E0382": 6
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.75,
+      "whole": 0.5,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 22,
+        "공유 빌림(&)": 23,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 11
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 2,
+        "UseAfterMove E0382": 6
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.75,
+      "whole": 0.5,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 22,
+        "공유 빌림(&)": 23,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 11
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 3,
+        "TwoMut E0499": 2,
+        "UseAfterMove E0382": 6
+      },
+      "rustc_events": 13,
+      "rustc_same_codes": true,
+      "tau": 0.75,
+      "whole": 0.5,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 21,
+        "공유 빌림(&)": 28,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 7
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 3,
+        "TwoMut E0499": 1,
+        "UseAfterMove E0382": 4
+      },
+      "rustc_events": 8,
+      "rustc_same_codes": true,
+      "tau": 0.75,
+      "whole": 0.6,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 21,
+        "공유 빌림(&)": 28,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 7
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 3,
+        "TwoMut E0499": 1,
+        "UseAfterMove E0382": 4
+      },
+      "rustc_events": 8,
+      "rustc_same_codes": true,
+      "tau": 0.75,
+      "whole": 0.6,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 21,
+        "공유 빌림(&)": 28,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 7
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 3,
+        "MutAndShared E0502": 3,
+        "TwoMut E0499": 1,
+        "UseAfterMove E0382": 4
+      },
+      "rustc_events": 9,
+      "rustc_same_codes": true,
+      "tau": 0.75,
+      "whole": 0.6,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 21,
+        "공유 빌림(&)": 31,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 5
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 2,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 7,
+      "rustc_same_codes": true,
+      "tau": 0.75,
+      "whole": 0.7,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 21,
+        "공유 빌림(&)": 31,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 5
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 2,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 7,
+      "rustc_same_codes": true,
+      "tau": 0.75,
+      "whole": 0.7,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 21,
+        "공유 빌림(&)": 31,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 5
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 3,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 2,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 8,
+      "rustc_same_codes": true,
+      "tau": 0.75,
+      "whole": 0.7,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 33,
+        "공유 빌림(&)": 14,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 9
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 3,
+        "TwoMut E0499": 4,
+        "UseAfterMove E0382": 5
+      },
+      "rustc_events": 13,
+      "rustc_same_codes": true,
+      "tau": 0.8,
+      "whole": 0.5,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 33,
+        "공유 빌림(&)": 14,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 9
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 3,
+        "TwoMut E0499": 5,
+        "UseAfterMove E0382": 5
+      },
+      "rustc_events": 14,
+      "rustc_same_codes": true,
+      "tau": 0.8,
+      "whole": 0.5,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 33,
+        "공유 빌림(&)": 14,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 9
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 3,
+        "TwoMut E0499": 6,
+        "UseAfterMove E0382": 5
+      },
+      "rustc_events": 15,
+      "rustc_same_codes": true,
+      "tau": 0.8,
+      "whole": 0.5,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 35,
+        "공유 빌림(&)": 15,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 6
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 4,
+        "TwoMut E0499": 4,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 11,
+      "rustc_same_codes": true,
+      "tau": 0.8,
+      "whole": 0.6,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 35,
+        "공유 빌림(&)": 15,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 6
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 4,
+        "TwoMut E0499": 5,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.8,
+      "whole": 0.6,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 35,
+        "공유 빌림(&)": 15,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "복제(clone)": 1,
+        "이동(move)": 6
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 3,
+        "MutAndShared E0502": 4,
+        "TwoMut E0499": 6,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 14,
+      "rustc_same_codes": true,
+      "tau": 0.8,
+      "whole": 0.6,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 35,
+        "공유 빌림(&)": 17,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 5
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 4,
+        "TwoMut E0499": 4,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 11,
+      "rustc_same_codes": true,
+      "tau": 0.8,
+      "whole": 0.7,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 35,
+        "공유 빌림(&)": 17,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 5
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 1,
+        "MutAndShared E0502": 4,
+        "TwoMut E0499": 5,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.8,
+      "whole": 0.7,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 35,
+        "공유 빌림(&)": 17,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 5
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 3,
+        "MutAndShared E0502": 4,
+        "TwoMut E0499": 6,
+        "UseAfterMove E0382": 3
+      },
+      "rustc_events": 14,
+      "rustc_same_codes": true,
+      "tau": 0.8,
+      "whole": 0.7,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 46,
+        "공유 빌림(&)": 7,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 4
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 6,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 11,
+      "rustc_same_codes": true,
+      "tau": 0.85,
+      "whole": 0.5,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 46,
+        "공유 빌림(&)": 7,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 4
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 7,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.85,
+      "whole": 0.5,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 46,
+        "공유 빌림(&)": 7,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 4
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 9,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 14,
+      "rustc_same_codes": true,
+      "tau": 0.85,
+      "whole": 0.5,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 47,
+        "공유 빌림(&)": 7,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 6,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 11,
+      "rustc_same_codes": true,
+      "tau": 0.85,
+      "whole": 0.6,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 47,
+        "공유 빌림(&)": 7,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 7,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.85,
+      "whole": 0.6,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 47,
+        "공유 빌림(&)": 7,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 9,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 14,
+      "rustc_same_codes": true,
+      "tau": 0.85,
+      "whole": 0.6,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 47,
+        "공유 빌림(&)": 7,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 6,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 11,
+      "rustc_same_codes": true,
+      "tau": 0.85,
+      "whole": 0.7,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 47,
+        "공유 빌림(&)": 7,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 7,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.85,
+      "whole": 0.7,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 47,
+        "공유 빌림(&)": 7,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "MutAndShared E0502": 2,
+        "TwoMut E0499": 9,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 14,
+      "rustc_same_codes": true,
+      "tau": 0.85,
+      "whole": 0.7,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 53,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 4
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "TwoMut E0499": 9,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.9,
+      "whole": 0.5,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 53,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 4
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "TwoMut E0499": 10,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 13,
+      "rustc_same_codes": true,
+      "tau": 0.9,
+      "whole": 0.5,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 53,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 4
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "TwoMut E0499": 12,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 15,
+      "rustc_same_codes": true,
+      "tau": 0.9,
+      "whole": 0.5,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 54,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "TwoMut E0499": 9,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.9,
+      "whole": 0.6,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 54,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "TwoMut E0499": 10,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 13,
+      "rustc_same_codes": true,
+      "tau": 0.9,
+      "whole": 0.6,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 54,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "TwoMut E0499": 12,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 15,
+      "rustc_same_codes": true,
+      "tau": 0.9,
+      "whole": 0.6,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 54,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "TwoMut E0499": 9,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.9,
+      "whole": 0.7,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 54,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "TwoMut E0499": 10,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 13,
+      "rustc_same_codes": true,
+      "tau": 0.9,
+      "whole": 0.7,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 54,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 3
+      },
+      "rules": {
+        "MoveWhileBorrowed E0505": 2,
+        "TwoMut E0499": 12,
+        "UseAfterMove E0382": 2
+      },
+      "rustc_events": 15,
+      "rustc_same_codes": true,
+      "tau": 0.9,
+      "whole": 0.7,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 56,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 1
+      },
+      "rules": {
+        "TwoMut E0499": 11
+      },
+      "rustc_events": 11,
+      "rustc_same_codes": true,
+      "tau": 0.95,
+      "whole": 0.5,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 56,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 1
+      },
+      "rules": {
+        "TwoMut E0499": 12
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.95,
+      "whole": 0.5,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 56,
+        "관계 없음(스침)": 112,
+        "미정": 1,
+        "이동(move)": 1
+      },
+      "rules": {
+        "TwoMut E0499": 14
+      },
+      "rustc_events": 14,
+      "rustc_same_codes": true,
+      "tau": 0.95,
+      "whole": 0.5,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 57,
+        "관계 없음(스침)": 112,
+        "미정": 1
+      },
+      "rules": {
+        "TwoMut E0499": 11
+      },
+      "rustc_events": 11,
+      "rustc_same_codes": true,
+      "tau": 0.95,
+      "whole": 0.6,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 57,
+        "관계 없음(스침)": 112,
+        "미정": 1
+      },
+      "rules": {
+        "TwoMut E0499": 12
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.95,
+      "whole": 0.6,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 57,
+        "관계 없음(스침)": 112,
+        "미정": 1
+      },
+      "rules": {
+        "TwoMut E0499": 14
+      },
+      "rustc_events": 14,
+      "rustc_same_codes": true,
+      "tau": 0.95,
+      "whole": 0.6,
+      "window": 3
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 57,
+        "관계 없음(스침)": 112,
+        "미정": 1
+      },
+      "rules": {
+        "TwoMut E0499": 11
+      },
+      "rustc_events": 11,
+      "rustc_same_codes": true,
+      "tau": 0.95,
+      "whole": 0.7,
+      "window": 1
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 57,
+        "관계 없음(스침)": 112,
+        "미정": 1
+      },
+      "rules": {
+        "TwoMut E0499": 12
+      },
+      "rustc_events": 12,
+      "rustc_same_codes": true,
+      "tau": 0.95,
+      "whole": 0.7,
+      "window": 2
+    },
+    {
+      "differ": [],
+      "ops": {
+        "가변 빌림(&mut)": 57,
+        "관계 없음(스침)": 112,
+        "미정": 1
+      },
+      "rules": {
+        "TwoMut E0499": 14
+      },
+      "rustc_events": 14,
+      "rustc_same_codes": true,
+      "tau": 0.95,
+      "whole": 0.7,
+      "window": 3
+    }
+  ],
+  "violations": [
+    {
+      "at": 24,
+      "code": "E0499",
+      "other_publisher": false,
+      "overlap": 1534,
+      "rule": "TwoMut",
+      "source": "18203",
+      "with": [
+        32
+      ]
+    },
+    {
+      "at": 44,
+      "code": "E0499",
+      "other_publisher": true,
+      "overlap": 3960,
+      "rule": "TwoMut",
+      "source": "18213",
+      "with": [
+        9
+      ]
+    },
+    {
+      "at": 36,
+      "code": "E0499",
+      "other_publisher": true,
+      "overlap": 6638,
+      "rule": "TwoMut",
+      "source": "18213",
+      "with": [
+        9,
+        44
+      ]
+    },
+    {
+      "at": 1,
+      "code": "E0505",
+      "other_publisher": true,
+      "overlap": 0,
+      "rule": "MoveWhileBorrowed",
+      "source": "18236",
+      "with": [
+        7
+      ]
+    },
+    {
+      "at": 5,
+      "code": "E0382",
+      "other_publisher": true,
+      "overlap": 0,
+      "rule": "UseAfterMove",
+      "source": "18236",
+      "with": [
+        1
+      ]
+    },
+    {
+      "at": 4,
+      "code": "E0499",
+      "other_publisher": true,
+      "overlap": 28972,
+      "rule": "TwoMut",
+      "source": "18238",
+      "with": [
+        14
+      ]
+    },
+    {
+      "at": 30,
+      "code": "E0499",
+      "other_publisher": true,
+      "overlap": 8776,
+      "rule": "TwoMut",
+      "source": "18243",
+      "with": [
+        15
+      ]
+    },
+    {
+      "at": 17,
+      "code": "E0499",
+      "other_publisher": true,
+      "overlap": 3807,
+      "rule": "TwoMut",
+      "source": "18244",
+      "with": [
+        38
+      ]
+    },
+    {
+      "at": 25,
+      "code": "E0499",
+      "other_publisher": true,
+      "overlap": 9384,
+      "rule": "TwoMut",
+      "source": "18902",
+      "with": [
+        28
+      ]
+    },
+    {
+      "at": 27,
+      "code": "E0499",
+      "other_publisher": true,
+      "overlap": 12529,
+      "rule": "TwoMut",
+      "source": "18902",
+      "with": [
+        20
+      ]
+    },
+    {
+      "at": 34,
+      "code": "E0499",
+      "other_publisher": true,
+      "overlap": 3876,
+      "rule": "TwoMut",
+      "source": "18966",
+      "with": [
+        10
+      ]
+    },
+    {
+      "at": 0,
+      "code": "E0505",
+      "other_publisher": true,
+      "overlap": 0,
+      "rule": "MoveWhileBorrowed",
+      "source": "18966",
+      "with": [
+        10,
+        34
+      ]
+    },
+    {
+      "at": 23,
+      "code": "E0382",
+      "other_publisher": true,
+      "overlap": 0,
+      "rule": "UseAfterMove",
+      "source": "18966",
+      "with": [
+        0
+      ]
+    },
+    {
+      "at": 23,
+      "code": "E0499",
+      "other_publisher": true,
+      "overlap": 8335,
+      "rule": "TwoMut",
+      "source": "18966",
+      "with": [
+        10,
+        34
+      ]
+    }
+  ]
+}

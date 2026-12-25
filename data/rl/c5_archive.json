@@ -1,0 +1,226 @@
+{
+ "variants": {
+  "cgu1": {
+   "gboot": {
+    "native": true,
+    "wasm": true
+   },
+   "fitch": {
+    "native": true,
+    "wasm": true
+   },
+   "flat": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "debuginfo": {
+   "gboot": {
+    "native": true,
+    "wasm": true
+   },
+   "fitch": {
+    "native": true,
+    "wasm": true
+   },
+   "flat": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "debuginfo_remap": {
+   "gboot": {
+    "native": true,
+    "wasm": true
+   },
+   "fitch": {
+    "native": true,
+    "wasm": true
+   },
+   "flat": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "default": {
+   "gboot": {
+    "native": true,
+    "wasm": true
+   },
+   "fitch": {
+    "native": true,
+    "wasm": true
+   },
+   "flat": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "lto_strip_abort": {
+   "gboot": {
+    "native": true,
+    "wasm": true
+   },
+   "fitch": {
+    "native": true,
+    "wasm": true
+   },
+   "flat": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "own_cargo_home_remap": {
+   "gboot": {
+    "native": true,
+    "wasm": true
+   },
+   "fitch": {
+    "native": true,
+    "wasm": true
+   },
+   "flat": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "portable_math": {
+   "gboot": {
+    "native": true,
+    "wasm": true
+   },
+   "fitch": {
+    "native": true,
+    "wasm": true
+   },
+   "flat": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "portable_math_own_cargo_home": {
+   "gboot": {
+    "native": true,
+    "wasm": true
+   },
+   "fitch": {
+    "native": true,
+    "wasm": true
+   },
+   "flat": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "target_cpu_native": {
+   "gboot": {
+    "native": true,
+    "wasm": true
+   },
+   "fitch": {
+    "native": true,
+    "wasm": true
+   },
+   "flat": {
+    "native": true,
+    "wasm": true
+   }
+  },
+  "toolchain_stable_vs_pinned": {
+   "gboot": {
+    "native": true,
+    "wasm": true
+   },
+   "fitch": {
+    "native": true,
+    "wasm": true
+   },
+   "flat": {
+    "native": true,
+    "wasm": true
+   }
+  }
+ },
+ "archive": {
+  "vendor_bytes": 682315,
+  "vendor_files": 156,
+  "source_bytes": 20471,
+  "x86_64-unknown-linux-gnu": {
+   "ok": true,
+   "sha256": "215d1925c9ea5837b708b85de48e723d9cf668c9af8b3dc2965bcf1aa179eda0",
+   "same_as_online_build_with_remap": false,
+   "err": ""
+  },
+  "wasm32-unknown-unknown": {
+   "ok": true,
+   "sha256": "459477034e6cfc3ede1a798f2388a2bec51dc55a71d1767449931c9d922e7ee3",
+   "same_as_online_build_with_remap": true,
+   "err": ""
+  },
+  "offline_build_seconds": 2.06,
+  "archive_tar_xz_bytes": 143720,
+  "followup_manual": {
+   "what": "native portable-math build from the vendored archive (offline, empty CARGO_HOME, remap of the copy path only), codegen-units 16",
+   "archive_copy_1_sha256_prefix": "32126ed81c7e21db",
+   "archive_copy_2_other_path_sha256_prefix": "32126ed81c7e21db",
+   "same_across_paths": true,
+   "with_vendor_path_mapped_to_registry_path_sha256_prefix": "62862d2ed68236c3",
+   "online_build_with_remap_sha256_prefix": "f1d8a6b2731ded3f",
+   "why_differs_from_online": "crate disambiguator of libm differs (Cs2PJkiXlPRUo vs Cs3WSmwVeuMf7): cargo's metadata hash includes the source id (directory source vs crates.io registry), so symbol names and the .llvm.N suffixes change; wasm (no such symbols left) is identical",
+   "kernel_outputs": "identical (variants check)"
+  }
+ },
+ "sizes": {
+  "rust_toolchain_bytes": 717623913,
+  "rust_toolchain_files": 209,
+  "rust_std_wasm32_bytes": 96777024,
+  "python_venv_bytes": 7966625913,
+  "python_venv_files": 41997,
+  "python_packages": 85,
+  "python_torch_in_venv": true,
+  "docker_available": true,
+  "podman_available": false,
+  "artifacts": {
+   "cgu1": {
+    "c5": 592504,
+    "c5k.wasm": 120069
+   },
+   "debuginfo": {
+    "c5": 6120128,
+    "c5k.wasm": 2836948
+   },
+   "debuginfo_remap": {
+    "c5": 6120088,
+    "c5k.wasm": 2836904
+   },
+   "default": {
+    "c5": 607024,
+    "c5k.wasm": 127745
+   },
+   "lto_strip_abort": {
+    "c5": 423528,
+    "c5k.wasm": 106596
+   },
+   "own_cargo_home_remap": {
+    "c5": 623400,
+    "c5k.wasm": 127286
+   },
+   "portable_math": {
+    "c5": 623400,
+    "c5k.wasm": 127286
+   },
+   "portable_math_own_cargo_home": {
+    "c5": 623400,
+    "c5k.wasm": 127286
+   },
+   "target_cpu_native": {
+    "c5": 607128,
+    "c5k.wasm": 128796
+   },
+   "toolchain_stable_vs_pinned": {
+    "c5": 607024,
+    "c5k.wasm": 127745
+   }
+  }
+ }
+}

@@ -1,0 +1,337 @@
+{
+ "seed_index": {
+  "total": 5.87,
+  "top": [
+   {
+    "fn": "~:0:<method 'sort' of 'numpy.ndarray' objects>",
+    "calls": 308,
+    "tottime": 4.454,
+    "cumtime": 4.454,
+    "share": 0.759
+   },
+   {
+    "fn": "~:0:<built-in method numpy._core._multiarray_umath._unique_hash>",
+    "calls": 307,
+    "tottime": 0.78,
+    "cumtime": 0.78,
+    "share": 0.133
+   },
+   {
+    "fn": "_arraysetops_impl.py:350:_unique1d",
+    "calls": 308,
+    "tottime": 0.169,
+    "cumtime": 5.547,
+    "share": 0.029
+   },
+   {
+    "fn": "~:0:<method 'flatten' of 'numpy.ndarray' objects>",
+    "calls": 308,
+    "tottime": 0.117,
+    "cumtime": 0.117,
+    "share": 0.02
+   },
+   {
+    "fn": "~:0:<built-in method numpy.ascontiguousarray>",
+    "calls": 1,
+    "tottime": 0.077,
+    "cumtime": 0.077,
+    "share": 0.013
+   },
+   {
+    "fn": "br_reuse.py:33:seeds",
+    "calls": 306,
+    "tottime": 0.073,
+    "cumtime": 0.103,
+    "share": 0.012
+   },
+   {
+    "fn": "shape_base.py:378:stack",
+    "calls": 1,
+    "tottime": 0.071,
+    "cumtime": 0.071,
+    "share": 0.012
+   },
+   {
+    "fn": "~:0:<method 'repeat' of 'numpy.ndarray' objects>",
+    "calls": 1,
+    "tottime": 0.044,
+    "cumtime": 0.044,
+    "share": 0.007
+   },
+   {
+    "fn": "~:0:<method 'astype' of 'numpy.ndarray' objects>",
+    "calls": 2448,
+    "tottime": 0.026,
+    "cumtime": 0.026,
+    "share": 0.005
+   },
+   {
+    "fn": "rs_profile.py:31:prep",
+    "calls": 1,
+    "tottime": 0.025,
+    "cumtime": 5.869,
+    "share": 0.004
+   },
+   {
+    "fn": "~:0:<method 'nonzero' of 'numpy.ndarray' objects>",
+    "calls": 1,
+    "tottime": 0.013,
+    "cumtime": 0.013,
+    "share": 0.002
+   },
+   {
+    "fn": "_function_base_impl.py:1414:diff",
+    "calls": 1,
+    "tottime": 0.013,
+    "cumtime": 0.013,
+    "share": 0.002
+   },
+   {
+    "fn": "~:0:<built-in method numpy.zeros>",
+    "calls": 306,
+    "tottime": 0.003,
+    "cumtime": 0.003,
+    "share": 0.0
+   },
+   {
+    "fn": "_arraysetops_impl.py:145:unique",
+    "calls": 308,
+    "tottime": 0.002,
+    "cumtime": 5.626,
+    "share": 0.0
+   },
+   {
+    "fn": "~:0:<built-in method builtins.len>",
+    "calls": 3999,
+    "tottime": 0.0,
+    "cumtime": 0.0,
+    "share": 0.0
+   }
+  ],
+  "wall": 5.87
+ },
+ "b1_trials_120": {
+  "total": 0.76,
+  "top": [
+   {
+    "fn": "~:0:<method 'argsort' of 'numpy.ndarray' objects>",
+    "calls": 718,
+    "tottime": 0.367,
+    "cumtime": 0.367,
+    "share": 0.486
+   },
+   {
+    "fn": "~:0:<built-in method numpy._core._multiarray_umath._unique_hash>",
+    "calls": 240,
+    "tottime": 0.088,
+    "cumtime": 0.088,
+    "share": 0.117
+   },
+   {
+    "fn": "~:0:<method 'searchsorted' of 'numpy.ndarray' objects>",
+    "calls": 240,
+    "tottime": 0.071,
+    "cumtime": 0.071,
+    "share": 0.095
+   },
+   {
+    "fn": "br_reuse.py:33:seeds",
+    "calls": 240,
+    "tottime": 0.042,
+    "cumtime": 0.055,
+    "share": 0.056
+   },
+   {
+    "fn": "_arraysetops_impl.py:350:_unique1d",
+    "calls": 480,
+    "tottime": 0.026,
+    "cumtime": 0.274,
+    "share": 0.034
+   },
+   {
+    "fn": "br_reuse.py:81:detect",
+    "calls": 120,
+    "tottime": 0.023,
+    "cumtime": 0.715,
+    "share": 0.03
+   },
+   {
+    "fn": "_arraysetops_impl.py:806:_isin",
+    "calls": 240,
+    "tottime": 0.023,
+    "cumtime": 0.32,
+    "share": 0.03
+   },
+   {
+    "fn": "br_reuse.py:90:damage",
+    "calls": 120,
+    "tottime": 0.016,
+    "cumtime": 0.029,
+    "share": 0.021
+   },
+   {
+    "fn": "~:0:<method 'cumsum' of 'numpy.ndarray' objects>",
+    "calls": 240,
+    "tottime": 0.015,
+    "cumtime": 0.015,
+    "share": 0.02
+   },
+   {
+    "fn": "br_reuse.py:54:<genexpr>",
+    "calls": 240,
+    "tottime": 0.012,
+    "cumtime": 0.012,
+    "share": 0.016
+   },
+   {
+    "fn": "~:0:<method 'astype' of 'numpy.ndarray' objects>",
+    "calls": 1920,
+    "tottime": 0.011,
+    "cumtime": 0.011,
+    "share": 0.014
+   },
+   {
+    "fn": "~:0:<method 'sort' of 'numpy.ndarray' objects>",
+    "calls": 240,
+    "tottime": 0.01,
+    "cumtime": 0.01,
+    "share": 0.013
+   },
+   {
+    "fn": "br_reuse.py:101:trial",
+    "calls": 120,
+    "tottime": 0.007,
+    "cumtime": 0.755,
+    "share": 0.009
+   },
+   {
+    "fn": "br_reuse.py:57:chain",
+    "calls": 118,
+    "tottime": 0.007,
+    "cumtime": 0.023,
+    "share": 0.009
+   },
+   {
+    "fn": "~:0:<method 'reduce' of 'numpy.ufunc' objects>",
+    "calls": 5801,
+    "tottime": 0.005,
+    "cumtime": 0.005,
+    "share": 0.006
+   }
+  ],
+  "wall": 0.76
+ },
+ "b3_pairs_total": 5784,
+ "b3_detect_150_pairs": {
+  "total": 1.14,
+  "top": [
+   {
+    "fn": "~:0:<method 'argsort' of 'numpy.ndarray' objects>",
+    "calls": 900,
+    "tottime": 0.573,
+    "cumtime": 0.573,
+    "share": 0.503
+   },
+   {
+    "fn": "~:0:<method 'searchsorted' of 'numpy.ndarray' objects>",
+    "calls": 300,
+    "tottime": 0.131,
+    "cumtime": 0.131,
+    "share": 0.115
+   },
+   {
+    "fn": "~:0:<built-in method numpy._core._multiarray_umath._unique_hash>",
+    "calls": 300,
+    "tottime": 0.113,
+    "cumtime": 0.113,
+    "share": 0.099
+   },
+   {
+    "fn": "br_reuse.py:33:seeds",
+    "calls": 300,
+    "tottime": 0.075,
+    "cumtime": 0.097,
+    "share": 0.066
+   },
+   {
+    "fn": "br_reuse.py:81:detect",
+    "calls": 150,
+    "tottime": 0.043,
+    "cumtime": 1.14,
+    "share": 0.038
+   },
+   {
+    "fn": "_arraysetops_impl.py:350:_unique1d",
+    "calls": 600,
+    "tottime": 0.043,
+    "cumtime": 0.415,
+    "share": 0.037
+   },
+   {
+    "fn": "_arraysetops_impl.py:806:_isin",
+    "calls": 300,
+    "tottime": 0.036,
+    "cumtime": 0.484,
+    "share": 0.032
+   },
+   {
+    "fn": "~:0:<method 'cumsum' of 'numpy.ndarray' objects>",
+    "calls": 300,
+    "tottime": 0.024,
+    "cumtime": 0.024,
+    "share": 0.021
+   },
+   {
+    "fn": "br_reuse.py:54:<genexpr>",
+    "calls": 210,
+    "tottime": 0.022,
+    "cumtime": 0.022,
+    "share": 0.019
+   },
+   {
+    "fn": "~:0:<method 'astype' of 'numpy.ndarray' objects>",
+    "calls": 2400,
+    "tottime": 0.019,
+    "cumtime": 0.019,
+    "share": 0.016
+   },
+   {
+    "fn": "br_reuse.py:57:chain",
+    "calls": 150,
+    "tottime": 0.015,
+    "cumtime": 0.044,
+    "share": 0.013
+   },
+   {
+    "fn": "~:0:<method 'sort' of 'numpy.ndarray' objects>",
+    "calls": 300,
+    "tottime": 0.013,
+    "cumtime": 0.013,
+    "share": 0.011
+   },
+   {
+    "fn": "~:0:<method 'nonzero' of 'numpy.ndarray' objects>",
+    "calls": 300,
+    "tottime": 0.007,
+    "cumtime": 0.007,
+    "share": 0.006
+   },
+   {
+    "fn": "~:0:<method 'flatten' of 'numpy.ndarray' objects>",
+    "calls": 600,
+    "tottime": 0.004,
+    "cumtime": 0.004,
+    "share": 0.004
+   },
+   {
+    "fn": "~:0:<method 'repeat' of 'numpy.ndarray' objects>",
+    "calls": 150,
+    "tottime": 0.003,
+    "cumtime": 0.003,
+    "share": 0.003
+   }
+  ],
+  "wall": 1.14
+ },
+ "_seconds": 39.1
+}

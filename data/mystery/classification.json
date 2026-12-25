@@ -1,0 +1,34 @@
+{
+  "source": "National Library of Korea Korean paperback novel collection",
+  "category": "추리탐정소설",
+  "nl_list_titles": [
+    "명금",
+    "血淚의 美人(혈누의 미인)",
+    "雙玉笛(쌍옥적)",
+    "지킬과 하이드",
+    "暗夜의 총소리(암야의 총소리)",
+    "(偵探小說) 黑衣盜(흑의도)",
+    "斷髮令(단발령)",
+    "指環黨(지환당)",
+    "신랑의 보쌈",
+    "三快亭(삼쾌졍)",
+    "西海風波(셔해풍파)",
+    "우중행인",
+    "구의산"
+  ],
+  "nl_list_count": 13,
+  "local_found_record_ids": [
+    "CNTS-00047818506",
+    "CNTS-00047818588",
+    "CNTS-00047818599",
+    "CNTS-00047818606",
+    "CNTS-00047818636",
+    "CNTS-00047818672",
+    "CNTS-00047818697",
+    "CNTS-00047818753",
+    "CNTS-00047818817",
+    "CNTS-00047818935"
+  ],
+  "local_found_document_count": 10,
+  "local_found_work_group_count": 9
+}

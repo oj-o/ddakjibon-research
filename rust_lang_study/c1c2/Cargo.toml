@@ -1,0 +1,16 @@
+[package]
+name = "rl_c1c2"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# 별도 연구 ⑩ C1(형으로 쓴 주석 도식)과 C2(해석 규칙의 컴파일). rust_study/, rust_study_methods/와 따로 선 작업 공간.
+[workspace]
+
+[dependencies]
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.149"
+
+[profile.release]
+opt-level = 3
+debug = false

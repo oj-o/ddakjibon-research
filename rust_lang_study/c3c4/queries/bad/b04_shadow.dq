@@ -1,0 +1,4 @@
+# 짧은 말이 앞에 있어 긴 말이 결코 걸리지 않음(정규식의 왼쪽 먼저 규칙)
+corpus "data/rl/c4_corpus.jsonl" sha256 "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040"
+layer kept
+find any("순사", "순사보", "재판", "재판소")

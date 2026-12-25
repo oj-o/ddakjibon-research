@@ -1,0 +1,8 @@
+# Q6. ㅅ계 합용병서(ᄭ ᄯ ᄲ)는 발행처의 습관인가. 책이 많은 다섯 발행처.
+corpus "data/rl/c4_corpus.jsonl" sha256 "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040"
+name "Q6 ㅅ계 합용병서 [ᄭᄯᄲ] · 큰 발행처 다섯"
+layer kept
+from publisher in ["新舊書林", "博文書館", "唯一書館", "朝鮮書館", "德興書林"]
+find jamo("[ᄭᄯᄲ]")
+group publisher
+show count, books, total, rate

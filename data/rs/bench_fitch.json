@@ -1,0 +1,81 @@
+{
+ "witnesses": 6,
+ "sites": 3776,
+ "trees": 105,
+ "boot": 300,
+ "python": {
+  "median": 2.66643,
+  "min": 2.66521,
+  "runs": 3
+ },
+ "numpy_weighted": {
+  "median": 0.05448,
+  "min": 0.0544,
+  "runs": 5
+ },
+ "rust_direct_1": {
+  "median": 0.39479,
+  "min": 0.39379,
+  "runs": 5,
+  "process_wall": 1.987
+ },
+ "rust_direct_8": {
+  "median": 0.05775,
+  "min": 0.05729,
+  "runs": 5,
+  "process_wall": 0.308
+ },
+ "rust_weighted_1": {
+  "median": 0.03698,
+  "min": 0.03681,
+  "runs": 5,
+  "process_wall": 0.203
+ },
+ "rust_weighted_8": {
+  "median": 0.0097,
+  "min": 0.00925,
+  "runs": 5,
+  "process_wall": 0.057
+ },
+ "equal": {
+  "numpy_weighted": true,
+  "rust": {
+   "direct": true,
+   "weighted": true
+  }
+ },
+ "eight_witnesses": {
+  "trees": 10395,
+  "boot": 20,
+  "python": {
+   "median": 24.1435,
+   "min": 24.1435,
+   "runs": 1
+  },
+  "rust_direct_1": {
+   "median": 3.90161,
+   "min": 3.90115,
+   "runs": 3,
+   "process_wall": 11.728
+  },
+  "rust_weighted_1": {
+   "median": 0.84288,
+   "min": 0.84059,
+   "runs": 3,
+   "process_wall": 2.552
+  },
+  "rust_weighted_8": {
+   "median": 0.44065,
+   "min": 0.44013,
+   "runs": 3,
+   "process_wall": 1.358
+  },
+  "note": "합성: 실제 6개 증인에 2개를 조금 바꿔 복사. 부트스트랩 20회만",
+  "equal_rust": {
+   "direct": true,
+   "weighted": true
+  }
+ },
+ "_seconds": 70.9,
+ "binary": "rust_study/target/release/rsbench"
+}

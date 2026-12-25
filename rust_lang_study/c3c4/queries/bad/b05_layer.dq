@@ -1,0 +1,4 @@
+# 층위에 없는 글자: plain 층위에는 아래아가 없다(ㅏ로 읽었다)
+corpus "data/rl/c4_corpus.jsonl" sha256 "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040"
+layer plain
+find any("ᄒᆞ고", "ᄉᆞ랑")

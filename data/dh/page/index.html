@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>딱지본 소설 관계 지도</title>
+<meta name="claude:search" content="딱지본 소설 303책의 유형과 관계를 기계학습으로 살핀 연구 페이지. 작품을 점으로 놓은 관계망 지도에서 제목을 찾거나 유형을 골라 이웃 작품을 보고, 분류 학습 성적, 도서관 구분과 본문이 어긋난 책, 시기별 유형, 화제를 읽는다. 붉은 머리띠와 흰 바탕의 한국어 디지털인문학 데이터 지도.">
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191513);--ink:light-dark(#1c1614,#f3ece8);--sub:light-dark(#655a55,#b3a69f);--line:light-dark(#e4dcd7,#3a322e);--a:light-dark(#c2281d,#e0503f);--b:light-dark(#1f5fbf,#4d8be8);--c:light-dark(#00977a,#00a888);--band:light-dark(#b3231a,#7d1a13);--soft:light-dark(#f6efeb,#241e1b);--mute:light-dark(#b5aaa4,#6d615b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(4vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+header.band{background:var(--band);color:#fff;padding-block:clamp(22px,3vw,40px)}
+h1,h2{font-family:"Song Myung","Noto Serif KR",serif;font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin-block:0 10px}h2{font-size:clamp(25px,3.2vw,36px);margin-block:0 8px}h3{font-size:17px;margin:0 0 8px}
+p{margin-block:0 14px;max-width:44em}header p{margin-bottom:0}.sub{color:var(--sub);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.tools label{flex:1 1 210px;font-size:14px;color:var(--sub)}
+input,select{display:block;width:100%;min-height:44px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:4px;padding:6px 10px;margin-top:3px}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px}.map svg{width:100%;height:min(74vh,640px);background:var(--soft);display:block;touch-action:pan-y}
+.map circle{cursor:pointer;stroke:var(--soft);stroke-width:2}.map text{font-size:13px;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--soft);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:10px}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+#card h3{font:400 25px/1.2 "Song Myung",serif}#card dl{display:grid;grid-template-columns:5.5em 1fr;gap:4px 8px;margin:10px 0;font-size:15px}dt{color:var(--sub)}dd{margin:0}
+.near{display:flex;flex-wrap:wrap;gap:6px}.near button{min-height:44px;font:inherit;font-size:14px;text-align:left;color:var(--ink);background:var(--soft);border:0;border-radius:4px;padding:6px 11px;cursor:pointer}.near button:hover{background:var(--line)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}.soft{background:var(--soft)}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;padding:5px 0}.bar div{height:12px;position:relative;background:var(--line)}.bar b{position:absolute;inset:0 auto 0 0;background:var(--a);border-radius:0 4px 4px 0}.bar.base b{background:var(--mute)}.bar u{position:absolute;top:5px;height:2px;background:var(--ink)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ul{margin:0;padding:0;list-style:none}.odd li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.odd button{flex:1;min-height:44px;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer}.odd button:hover{color:var(--a)}.odd span{align-self:center;color:var(--sub);font-size:14px;text-align:right}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}th{font-weight:600}
+.curve{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--mute)}.curve i{flex:1;background:var(--a);border-radius:4px 4px 0 0}.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.topic li{padding:10px 0;border-bottom:1px solid var(--line)}.topic span{display:block;color:var(--sub);font-size:14px}
+footer li{padding:5px 0 5px 16px;position:relative}footer li::before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;background:var(--a)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:5px 9px;border-radius:4px;display:none;max-width:260px;z-index:5}
+@media(max-width:860px){.map,.two{grid-template-columns:minmax(0,1fr)}.map svg{height:440px}}@media(max-width:480px){.bar{grid-template-columns:7.2em minmax(0,1fr) 2.6em;font-size:14px}th,td{padding:7px 5px;font-size:13px}}
+</style></head><body>
+<header class="band"><div><h1>본문만 읽어도 고대소설과 신소설은 갈라진다</h1>
+<p>1907~1935년 딱지본 소설 303책을 여러 방법으로 학습한 결과입니다. 점 하나가 작품 하나(이본과 개작은 한 점)이고, 서로를 가장 가까운 여섯 안에 꼽은 작품끼리 이었습니다.</p></div></header>
+<main>
+<section class="band"><div class="tools"><label>작품 찾기<input id="find" list="names" placeholder="예: 홍루지, 연의각" autocomplete="off"></label><datalist id="names"></datalist><label>유형만 보기<select id="type"><option value="">모든 유형</option></select></label></div>
+<div class="map"><div><svg id="net" role="img" aria-label="작품 관계망"></svg><div class="key"><span><i style="background:var(--a)"></i>고전 계열</span><span><i style="background:var(--b)"></i>신소설 계열</span><span><i style="background:var(--c)"></i>1920년대 대중소설</span></div><p class="sub" id="netnote" style="margin-top:8px"></p></div><aside id="card" aria-live="polite"><p>불러오는 중입니다.</p></aside></div></section>
+<section class="band soft"><div><h2>무엇이 두 소설을 가르는가</h2><p>처음 보는 작품에서 맞힌 정도(매크로 F1, 1이 만점)입니다. 검은 선은 95% 신뢰구간, 회색은 본문을 읽지 않은 기준선입니다.</p></div><div class="two"><div><h3>도서관의 고대/신소설 구분</h3><div id="lib"></div></div><div><h3>Claude가 나눈 12유형</h3><div id="typ"></div></div></div><p class="sub" style="margin-top:18px">신경망은 고대/신소설 구분에서 단순한 분류기와 비슷하고, 12유형에서는 어휘만 쓴 분류기보다 낮습니다. 유형마다 책이 14~46책뿐이라 큰 모델이 배우기에 적은 탓일 수 있습니다. 신경망은 한 가지 나누기를 세 번 학습한 평균이고 나머지는 나누기를 다섯 번 바꾼 평균이라 작은 차이는 견줄 수 없습니다.</p></section>
+<section class="band"><div><h2>책의 개성을 배워도 유형은 또렷해지지 않는다</h2><p>정답을 주지 않고, 같은 책에서 떨어진 두 대목을 가깝게 놓도록 문자 모델을 학습했습니다. 학습에 쓰지 않은 책으로 쟀습니다. 같은 책의 짝은 훨씬 잘 찾게 되었지만, 가까운 이웃이 같은 유형일 비율은 오르지 않았습니다. 책마다의 말투와 내용은 유형과 다른 축이라는 뜻일 수 있습니다.</p></div><div class="two"><div><h3>같은 책의 다른 대목을 찾은 비율</h3><div id="same"></div></div><div><h3>이웃이 같은 유형인 비율</h3><div id="kind"></div></div></div></section>
+<section class="band soft"><div><h2>도서관 구분과 본문이 어긋난 책</h2><p>문체, 표기, 어휘, 의미 네 재료 가운데 셋 이상이 총서 구분과 반대로 읽은 책입니다. 판소리 개작본이 신소설 쪽에 여럿 모였습니다. 잘못된 분류라기보다 먼저 읽어 볼 후보입니다. 제목을 누르면 지도에서 보입니다.</p></div><div class="two odd"><div><h3>고대소설총서에 있지만 신소설처럼 읽힌 책</h3><ul id="toNew"></ul></div><div><h3>신소설총서에 있지만 고대소설처럼 읽힌 책</h3><ul id="toOld"></ul></div></div></section>
+<section class="band"><div><h2>본문에서 되찾을 수 있는 유형, 없는 유형</h2><p>막대는 유형별 F1입니다. 애정 신소설과 추리물은 절반 넘게 가정 신소설로 읽혔습니다. 말씨와 어휘가 같은 작품들을 줄거리로 나눈 유형이기 때문일 수 있습니다.</p><div id="per"></div></div></section>
+<section class="band soft"><div><h2>이 자료의 고전소설은 1914년부터 크게 늘어난다</h2><p>시기마다 나온 작품 수입니다. 같은 작품의 이본은 시기마다 한 번만 셌습니다. 모은 자료에 남은 책의 수이므로 실제 출판량과 다를 수 있습니다.</p><div class="scroll"><table id="when"></table></div></div></section>
+<section class="band"><div class="two"><div><h2>영웅소설의 싸움은 책의 7할쯤에 몰린다</h2><p class="sub" id="warnote"></p><div class="curve" id="war"></div><div class="ends"><span>책의 처음</span><span>끝</span></div></div><div><h2>사전 없이 찾은 화제</h2><p class="sub">조사가 여러 가지로 붙는 글자열을 명사로 보고 뽑은 화제 16개 가운데 안정된 것입니다.</p><ul class="topic" id="topics"></ul></div></div></section>
+</main>
+<footer class="band"><div><h2>읽을 때 주의할 점</h2><ul>
+<li>12유형은 Claude가 표제와 줄거리를 보고 정한 1차 분류이며 사람이 확인하지 않았습니다. 유형 점수는 분류가 옳은 정도가 아니라 본문에서 되찾을 수 있는 정도입니다.</li>
+<li>이본, 권, 개작은 한 묶음으로 두어 학습과 시험에 나뉘지 않게 했습니다. 표제에 나온 낱말과 본문 앞뒤 3%는 지웠습니다. 다만 딱지본 문자 모델은 사전학습 때 시험 책 대부분을 정답 없이 읽었습니다.</li>
+<li>지도에서 가깝다는 것은 어휘와 의미 벡터가 비슷하다는 뜻입니다. 베끼거나 번안했다는 증거가 아닙니다.</li>
+<li>한문에 토를 단 책 6종은 지도와 화제에서 뺐습니다. 전사 오류와 띄어쓰기 차이가 결과에 섞여 있습니다.</li>
+<li>화제와 군집, 서사 곡선은 탐색 분석입니다. 새 자료로 확인해야 합니다.</li></ul><p class="sub" id="made" style="margin-top:14px"></p></div></footer><div id="tip"></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),clean=t=>t.replace(/\(.*?\)\s*/g,"").replace("고ᄃᆡ","고대"),ERA={"고전":"--a","신소설":"--b","1920년대":"--c"};
+fetch("data.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(e=>{$("card").innerHTML="<p>자료를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.</p>";console.error(e)});
+function start(D){
+ const at={},by={};D.books.forEach(b=>{by[b.id]=b;if(b.node!=null)(at[b.node]??=[]).push(b)});const near=D.nodes.map(()=>[]);D.edges.forEach(([a,b])=>{near[a].push(b);near[b].push(a)});const main=k=>by[D.nodes[k].id];
+ const best={};near.forEach((v,k)=>{const c=D.nodes[k].c;(best[c]??=[]).push(k)});const hubs=Object.values(best).filter(v=>v.length>9).map(v=>v.sort((a,b)=>near[b].length-near[a].length)[0]);
+ let pick=null,type="";const types=[...new Set(D.books.map(b=>b.type))].sort();$("type").innerHTML+=types.map(t=>`<option>${esc(t)}</option>`).join("");$("names").innerHTML=D.books.map(b=>`<option value="${esc(clean(b.title))} (${b.id})">`).join("");
+ const N=D.network;$("netnote").textContent=`작품 ${N.nodes}개, 연결 ${N.edges}개. 이어진 두 작품이 같은 유형일 비율은 ${Math.round(N.same_type*100)}%이고, 유형을 무작위로 섞으면 ${Math.round(N.same_type_shuffled*100)}%입니다.`;
+ const q=(v,p)=>[...v].sort((a,b)=>a-b)[Math.floor(p*(v.length-1))],X=D.nodes.map(n=>n.x),Y=D.nodes.map(n=>n.y),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+ function draw(){const s=$("net"),w=s.clientWidth,h=s.clientHeight,m=26;if(!w)return;s.setAttribute("viewBox",`0 0 ${w} ${h}`);const px=n=>m+(n.x-x0)/(x1-x0)*(w-2*m),py=n=>m+(n.y-y0)/(y1-y0)*(h-2*m),hot=pick==null?null:new Set([pick,...near[pick]]),on=k=>hot?hot.has(k):!type||at[k].some(b=>b.type===type);
+  let o=D.edges.map(([a,b])=>{const A=D.nodes[a],B=D.nodes[b],l=hot?(a===pick||b===pick):on(a)&&on(b);return`<line x1="${px(A)}" y1="${py(A)}" x2="${px(B)}" y2="${py(B)}" stroke="var(${l?"--sub":"--line"})" stroke-width="${hot&&l?2:1}"/>`}).join("");
+  o+=D.nodes.map((n,k)=>`<circle data-k="${k}" cx="${px(n)}" cy="${py(n)}" r="${k===pick?11:6+Math.min(3,near[k].length/3)}" fill="var(${ERA[main(k).era]})" opacity="${on(k)?1:.16}"/>`).join("");
+  const named=hot?[...hot]:type?[]:hubs,L=named.map(k=>({k,x:px(D.nodes[k]),y:py(D.nodes[k])+4})).sort((a,b)=>a.y-b.y);
+  L.forEach((l,i)=>{l.r=l.x>w*.7;l.t=clean(main(l.k).title);l.w=l.t.length*13;const left=q=>q.r?q.x-12-q.w:q.x+12;for(let j=0;j<i;j++){const q=L[j];if(left(l)<left(q)+q.w&&left(q)<left(l)+l.w&&l.y<q.y+17)l.y=q.y+17}});
+  L.forEach(l=>o+=`<text x="${l.x+(l.r?-12:12)}" y="${l.y}" text-anchor="${l.r?"end":"start"}"${l.k===pick?' font-weight="600"':""}>${esc(l.t)}</text>`);s.innerHTML=o}
+ function card(b){pick=b.node;const k=b.node,kin=k==null?[]:at[k].filter(x=>x!==b),row=(a,v)=>v?`<dt>${a}</dt><dd>${esc(v)}</dd>`:"";
+  $("card").innerHTML=`<h3>${esc(clean(b.title))}</h3><dl>${row("유형",b.type)}${row("총서",b.series)}${row("발행",[b.year,b.publisher].filter(Boolean).join(", "))}${row("본문 판정",b.lib?`${b.lib.to} (${Math.round(b.lib.p*100)}%)`:"")}${row("모델이 고른 유형",b.guess+(b.guess===b.type?"":", 1차 분류와 다름"))}</dl>`
+  +(kin.length?`<p class="sub">같은 작품으로 묶은 책: ${esc(kin.map(x=>clean(x.title)+(x.year?" "+x.year:"")).join(", "))}</p>`:"")+(k==null?`<p class="sub">한문현토본이라 지도에는 없습니다.</p>`:near[k].length?`<h3 style="font:600 16px/1.5 inherit">가까운 작품</h3><div class="near">${near[k].map(j=>`<button data-id="${D.nodes[j].id}">${esc(clean(main(j).title))}</button>`).join("")}</div>`:`<p class="sub">서로 가깝게 꼽은 작품이 없습니다.</p>`);draw()}
+ const go=(id,scroll)=>{card(by[id]);if(scroll)$("net").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+ $("net").addEventListener("click",e=>{const k=e.target.dataset?.k;if(k!=null)go(D.nodes[k].id);else{pick=null;draw()}});
+ $("net").addEventListener("pointermove",e=>{const k=e.target.dataset?.k,t=$("tip");if(k==null){t.style.display="none";return}t.textContent=clean(main(k).title)+" · "+main(k).type;t.style.display="block";t.style.left=Math.min(e.clientX+12,innerWidth-270)+"px";t.style.top=e.clientY+14+"px"});$("net").addEventListener("pointerleave",()=>$("tip").style.display="none");
+ $("card").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.id)});
+ $("find").addEventListener("input",e=>{const v=e.target.value.trim(),m=v.match(/\((\d{5})\)$/);const b=m?by[m[1]]:v.length>1&&D.books.find(b=>clean(b.title)===v);if(b)go(b.id)});$("find").addEventListener("change",e=>{const v=e.target.value.trim();if(v&&!/\(\d{5}\)$/.test(v)){const b=D.books.find(b=>clean(b.title).includes(v));if(b)go(b.id);else $("card").innerHTML="<p>그 제목의 작품이 없습니다. 옛 표기(예: 츈향젼)로도 찾아보세요.</p>"}});
+ $("type").addEventListener("change",e=>{type=e.target.value;pick=null;draw()});
+ const bars=(t,key,base)=>{const r={...D.tasks[t].results};Object.entries(D.neural).forEach(([k,v])=>{const[a,b]=k.split("|");if(a===t)r["신경망: "+({"딱지본 사전학습":"사전학습","처음부터":"처음부터","KURE 미세조정":"KURE"}[b])]=v});$(key).innerHTML=Object.entries(r).filter(([k])=>!/·(모두|어휘)$/.test(k)).map(([k,v])=>`<div class="bar${base.includes(k)?" base":""}"><span>${esc(k==="서지(발행년·발행처)"?"발행년·발행처만":k==="책 길이"?"책 길이만":k==="최다 범주"?"많은 쪽으로 찍기":k)}</span><div><b style="width:${v.f1*100}%"></b>${v.ci?`<u style="left:${v.ci[0]*100}%;width:${(v.ci[1]-v.ci[0])*100}%"></u>`:""}</div><span>${v.f1.toFixed(2)}</span></div>`).join("")};
+ const base=["최다 범주","책 길이","서지(발행년·발행처)"];bars("총서 구분","lib",base);bars("12유형","typ",base);
+  const G=D.contrast["딱지본 사전학습"],pct=(id,k,c)=>$(id).innerHTML=[["학습 전",G.before[k]],["학습 후",G.after[k]],["우연",G.after[c]]].map(([n,v],i)=>`<div class="bar${i===2?" base":""}"><span>${n}</span><div><b style="width:${v*100}%"></b></div><span>${Math.round(v*100)}%</span></div>`).join("");pct("same","same_book","chance_book");pct("kind","same_type","chance_type");
+ const odd=D.books.filter(b=>b.lib&&b.lib.to!==b.series&&b.lib.agree>=3).sort((a,b)=>b.lib.p-a.lib.p),li=b=>`<li><button data-id="${b.id}">${esc(clean(b.title))}</button><span>${esc(b.type)}</span></li>`;$("toNew").innerHTML=odd.filter(b=>b.series==="고대소설").map(li).join("");$("toOld").innerHTML=odd.filter(b=>b.series==="신소설").map(li).join("");
+ document.querySelector(".odd").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.id,true)});
+ const T=D.tasks["12유형"];$("per").innerHTML=T.names.map((n,i)=>{const r=T.confusion[i],j=r.map((v,x)=>[x===i?-1:v,x]).sort((a,b)=>b[0]-a[0])[0];return{n,f:T.per_class[n],to:T.names[j[1]],m:j[0],s:r.reduce((a,b)=>a+b)}}).sort((a,b)=>b.f-a.f).map(v=>`<div class="bar"><span>${esc(v.n)}</span><div><b style="width:${v.f*100}%"></b></div><span>${v.f.toFixed(2)}</span></div>${v.f<.4?`<p class="sub" style="margin:-2px 0 8px">${v.s}책 가운데 ${v.m}책이 ${esc(v.to)}(으)로 읽힘</p>`:""}`).join("");
+ const P=D.periods,ps=Object.keys(P),max=Math.max(...ps.flatMap(p=>Object.values(P[p])));$("when").innerHTML=`<thead><tr><th>유형</th>${ps.map(p=>`<th class="n">${p.replace("~1913","1913년까지").replace("1920~","1920년부터")}</th>`).join("")}</tr></thead>`+[...T.names].sort((a,b)=>{const c=t=>{const v=ps.map(p=>P[p][t]);return v.reduce((s,x,i)=>s+x*i,0)/v.reduce((s,x)=>s+x,0)};return c(a)-c(b)}).map(t=>`<tr><td>${esc(t)}</td>${ps.map(p=>{const v=P[p][t];return`<td class="n" style="background:color-mix(in srgb,var(--a) ${Math.round(v/max*55)}%,var(--bg))">${v}</td>`}).join("")}</tr>`).join("");
+ const W=D.curves["군담"]["영웅·군담(창작)"];$("warnote").textContent=`영웅소설 작품군 ${W.books}개를 10등분해 군담 어휘(원수, 적진, 적장 등)가 나온 비율의 평균입니다. 일곱째 칸이 평균의 ${W.curve[6]}배로 가장 높습니다.`;$("war").innerHTML=W.curve.map((v,i)=>`<i title="${i+1}번째 칸: 평균의 ${v}배" style="height:${v/Math.max(...W.curve)*100}%"></i>`).join("");
+ $("topics").innerHTML=D.topics.filter(t=>t.stability>=.74&&!t.words.includes("이은")).slice(0,6).map(t=>`<li>${esc(t.words.slice(0,8).join(", "))}<span>${esc(t.types[0][0])}에 많음</span></li>`).join("");$("made").textContent="계산한 때 "+D.made+". 공개 모델이 읽은 인물 관계 분석은 끝나는 대로 더합니다.";
+ card(D.books.find(b=>clean(b.title).includes("연의각")&&b.node!=null)||D.books[0]);pick=null;draw();const ro=new ResizeObserver(draw);ro.observe($("net"));
+}}</script></body></html>

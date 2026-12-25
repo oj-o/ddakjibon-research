@@ -1,0 +1,3428 @@
+{
+"counts": {
+"gemma|ellipsis_stitched": 76,
+"gemma|not_in_text": 129,
+"gemma|verbatim_but_key_short": 39,
+"qwen|ellipsis_stitched": 4,
+"qwen|not_in_text": 140,
+"qwen|verbatim_but_key_short": 39
+},
+"rows": [
+{
+"model": "gemma",
+"doc": "CNTS-00047818207",
+"tie": 6,
+"quote": "상이 대로하사 뎐운치 ᄲᅡᆯ니잡아내려",
+"why": "not_in_text",
+"hangul_share": 0.82
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818613",
+"tie": 0,
+"quote": "孫聖模 海軍大尉 三十歲內外 蕙媛 妻 二十五歲內外",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818613",
+"tie": 1,
+"quote": "柳基元 海軍大尉(孫聖模의同僚) 三十歲內外 東淑 妻 二十四歲內外",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.03
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818613",
+"tie": 2,
+"quote": "朴夫人 母 五十歲內外 聖順 妹 二十三歲內外",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818613",
+"tie": 4,
+"quote": "聖順 妹 二十三歲內外",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818613",
+"tie": 5,
+"quote": "春蟾 家婢 三十歲內外",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818613",
+"tie": 6,
+"quote": "柳基元 海軍大尉(孫聖模의同僚)",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.07
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 0,
+"quote": "吾與香娘로幸有洛浦之遇라欲結黃昏之約하노니",
+"why": "not_in_text",
+"hangul_share": 0.24
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 1,
+"quote": "李翰林震元은相公思白之孫이오楊州牧雄之子니",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.19
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 2,
+"quote": "本府妓月梅之女春香也-니芳年二八에",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.12
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 3,
+"quote": "道令이率房子하고騎驢出南門하야",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.33
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 4,
+"quote": "香娘이知道令之來하고以侍婢月桂로",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.25
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 5,
+"quote": "府使怒氣騰々하야高聲大叱曰",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.15
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 6,
+"quote": "使道分付曰使致于庭하라色掌이即出捉入한대",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.25
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 7,
+"quote": "上曰善哉라汝言也여眞股肱也며耳目也며心腹也라",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.23
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 8,
+"quote": "許盲曰不出幾日하야必有好事하리니",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.31
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 9,
+"quote": "太守-亦起而牽衣强挽하니太守는謂誰오靈光守李世馨也",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.16
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 10,
+"quote": "李御史之妻는曰金氏니三淸洞金樂祧之第三女也",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.1
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 11,
+"quote": "李御史-與香娘으로數日留連於別堂하니",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.22
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 12,
+"quote": "色掌이忙赴春香家하야聲告春香曰大事及於汝矣",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.14
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 14,
+"quote": "月梅-驚起把袖하고垂涕而言曰李郞李郞이여",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.2
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 15,
+"quote": "侍婢月桂-撫其手足하고啜其藥餌하아",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.24
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 16,
+"quote": "遂顚倒而走하야忙呼春香告之曰",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.14
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818410",
+"tie": 17,
+"quote": "府使-愛之重之하야敎正嚴勤이라",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.27
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818188",
+"tie": 14,
+"quote": "후일(後日)에패공(沛公)의대쟝(大將)이되야",
+"why": "not_in_text",
+"hangul_share": 0.48
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818727",
+"tie": 1,
+"quote": "一子을生하니名은華祿他라",
+"why": "not_in_text",
+"hangul_share": 0.42
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818727",
+"tie": 10,
+"quote": "乃斯知念地方에志士-戚里尼가是라...維霖慯露의家에來하야",
+"why": "ellipsis_stitched",
+"hangul_share": 0.24
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818417",
+"tie": 8,
+"quote": "관정의아들이라관평이니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818417",
+"tie": 9,
+"quote": "관공이관정의집으로간대운쟝이문에나와마자",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818417",
+"tie": 16,
+"quote": "원소의게가서조죠를파하야지라",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818847",
+"tie": 13,
+"quote": "내 외종슈께 편지하노라하더라",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818954",
+"tie": 3,
+"quote": "태조(太祖)와 맞서 싸우며 뎍쟝(敵將)을 마저싸호려 하더니",
+"why": "not_in_text",
+"hangul_share": 0.7
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818765",
+"tie": 1,
+"quote": "그부인졍씨는 그딸졍아를 업고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818699",
+"tie": 13,
+"quote": "박장임의 쳔사못난 쳔당벼살이여",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818699",
+"tie": 15,
+"quote": "장자난 미리견쳯쓰... 차자난교회에난",
+"why": "ellipsis_stitched",
+"hangul_share": 0.83
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047819000",
+"tie": 1,
+"quote": "부인(夫人)이... 잉태(孕胎)하 여십삭(十朔)이차매",
+"why": "ellipsis_stitched",
+"hangul_share": 0.44
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047819000",
+"tie": 6,
+"quote": "이승상(丞相)이... 삼자(三子)를두엇스니",
+"why": "ellipsis_stitched",
+"hangul_share": 0.5
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818691",
+"tie": 1,
+"quote": "내ᄯᅡᆯ이랍네",
+"why": "not_in_text",
+"hangul_share": 0.57
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818691",
+"tie": 13,
+"quote": "태희소져를 구해주고 서울로 보내니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818691",
+"tie": 14,
+"quote": "태희소져를 구해주고 서울로 보내니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818856",
+"tie": 12,
+"quote": "옥셤이가소져를다리고드러가",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818523",
+"tie": 11,
+"quote": "민승지가...자근댁령감...민양덕",
+"why": "ellipsis_stitched",
+"hangul_share": 0.67
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818523",
+"tie": 16,
+"quote": "이월이가...안션달의오래비집으로갓치드러가",
+"why": "ellipsis_stitched",
+"hangul_share": 0.86
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818583",
+"tie": 0,
+"quote": "소씨와 한림이 한가지로하니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818583",
+"tie": 1,
+"quote": "후쥬를 쳡으로 하여 셩혼하엿사오니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00133611939",
+"tie": 7,
+"quote": "장국진이 졀륜도를 날여치니... 달왕의머리 금광을졧차 ᄯᅥ러지난지라",
+"why": "ellipsis_stitched",
+"hangul_share": 0.84
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818529",
+"tie": 0,
+"quote": "淑香之年及五歲也... 鈿이亦挈其家屬하고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.15
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818529",
+"tie": 2,
+"quote": "鈿이旣娶蔣氏에因贅其家러니",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.31
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818529",
+"tie": 5,
+"quote": "吾若如娘子之女면寧有貽慼如是之甚이리오願娘子난隨我陋止",
+"why": "not_in_text",
+"hangul_share": 0.19
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818529",
+"tie": 6,
+"quote": "遂與同枕하니喜可知矣러라",
+"why": "not_in_text",
+"hangul_share": 0.33
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818529",
+"tie": 7,
+"quote": "魏公이夢에有男子... 遂名之曰仙하니라",
+"why": "ellipsis_stitched",
+"hangul_share": 0.26
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818529",
+"tie": 11,
+"quote": "趙章이... 欲題詩其上而固難其人이러니聞洛陽李仙之名",
+"why": "ellipsis_stitched",
+"hangul_share": 0.15
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818529",
+"tie": 12,
+"quote": "魏公이怒叱曰... 殺一賤妾에豈拘法理乎-리오",
+"why": "ellipsis_stitched",
+"hangul_share": 0.18
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818529",
+"tie": 13,
+"quote": "魏公이亦服其色하며又嘉其行하야顧謂淑香曰",
+"why": "not_in_text",
+"hangul_share": 0.25
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818529",
+"tie": 14,
+"quote": "四香이密吉夫人曰昨夕에淑香氏-不審何物而手持入房",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.08
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818529",
+"tie": 17,
+"quote": "淑香이... 遂隨同去하야往見其居하니",
+"why": "ellipsis_stitched",
+"hangul_share": 0.28
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818747",
+"tie": 9,
+"quote": "리츈화(春華)-대로하야쟝찻위력(威力)로핍박(逼迫)고져",
+"why": "not_in_text",
+"hangul_share": 0.55
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818279",
+"tie": 3,
+"quote": "장량이이후에패공을돕고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818279",
+"tie": 5,
+"quote": "한신이이후에패공을돕고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818279",
+"tie": 6,
+"quote": "소하가패공을돕고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818279",
+"tie": 8,
+"quote": "유방과항우가천하를다투어",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818279",
+"tie": 12,
+"quote": "항우가장량을죽이려하나",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818279",
+"tie": 14,
+"quote": "한신을집극낭(執戟郞)을삼고",
+"why": "not_in_text",
+"hangul_share": 0.64
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818279",
+"tie": 15,
+"quote": "한신이패왕을쳐서",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818279",
+"tie": 16,
+"quote": "항양이항우을명하야",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818703",
+"tie": 11,
+"quote": "리참셔가 츈운으로 잇슬 때에 쇼져가 친이 노은",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818602",
+"tie": 12,
+"quote": "허원도...이웃우주사집에쳌입하엿더라",
+"why": "ellipsis_stitched",
+"hangul_share": 0.84
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818602",
+"tie": 17,
+"quote": "장덕이와김덕이...함께채홍을속여팔아넘기려했다",
+"why": "ellipsis_stitched",
+"hangul_share": 0.88
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818634",
+"tie": 15,
+"quote": "양국츙이... 안록산을 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯섯히 섯",
+"why": "ellipsis_stitched",
+"hangul_share": 0.96
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818262",
+"tie": 14,
+"quote": "림씨가장효효하야린아를거두어",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047819007",
+"tie": 8,
+"quote": "진왕이이름을듣고고조게쥬문하니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818317",
+"tie": 1,
+"quote": "배비쟝이 ᄯᅳᆺ밧게 방자를 부르것다",
+"why": "not_in_text",
+"hangul_share": 0.81
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818317",
+"tie": 14,
+"quote": "배비쟝이 ᄯᅳᆺ밧게 방자를 부르것다",
+"why": "not_in_text",
+"hangul_share": 0.81
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818167",
+"tie": 0,
+"quote": "금산사로 올나유산할새... 일좌루각이 공즁에 외외하얏난지라",
+"why": "ellipsis_stitched",
+"hangul_share": 0.89
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818577",
+"tie": 15,
+"quote": "수양아들로뎡하고 늣칠년을두고 길넛난대",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818574",
+"tie": 6,
+"quote": "내가 츈희의 신분을 가로채어 귀족의 ᄯᅡᆯ이 되여볼가",
+"why": "not_in_text",
+"hangul_share": 0.87
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047819004",
+"tie": 14,
+"quote": "슝흑호난슝후호의친졔",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818976",
+"tie": 8,
+"quote": "됴숙경은... 신옥균(申玉均)이란 사람과... 배필을 마졋스니",
+"why": "ellipsis_stitched",
+"hangul_share": 0.63
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818976",
+"tie": 13,
+"quote": "리승지 집의 하인이... 막쇠 ᄯᅩ난",
+"why": "ellipsis_stitched",
+"hangul_share": 0.69
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818222",
+"tie": 6,
+"quote": "소대셩과채봉을정약함이업섯드면",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818625",
+"tie": 0,
+"quote": "김씨부인은... 남슌이는 해만 툭 떨어지면",
+"why": "ellipsis_stitched",
+"hangul_share": 0.84
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818625",
+"tie": 1,
+"quote": "홍참의... 자식 한아를 양육하실 때에",
+"why": "ellipsis_stitched",
+"hangul_share": 0.82
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818625",
+"tie": 8,
+"quote": "옥단이... 우리 모녀를 깡그리 잡아먹었스면",
+"why": "ellipsis_stitched",
+"hangul_share": 0.85
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818632",
+"tie": 10,
+"quote": "췰로니ᄯᅦ스는ᄯᅳᆯ차셔드러왓다",
+"why": "not_in_text",
+"hangul_share": 0.69
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818170",
+"tie": 17,
+"quote": "안남국왕(安南國王)의 녀아(女兒)옥란(玉鸞)이니",
+"why": "not_in_text",
+"hangul_share": 0.44
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818548",
+"tie": 6,
+"quote": "항냥이... 한신을집극냥을삼으니",
+"why": "ellipsis_stitched",
+"hangul_share": 0.81
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818548",
+"tie": 13,
+"quote": "장냥이... 패왕의게 고하매... 내사후하리라",
+"why": "ellipsis_stitched",
+"hangul_share": 0.73
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818920",
+"tie": 10,
+"quote": "슈복의 사촌으로 쳔천만천 의외에 슈복이가 귀국 햇다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818149",
+"tie": 1,
+"quote": "리상셔와리낭자라",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818149",
+"tie": 14,
+"quote": "리졍이...달목을...사로잡고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.62
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818149",
+"tie": 15,
+"quote": "장백이...달목을...사로잡고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.62
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818149",
+"tie": 16,
+"quote": "류긔...달목을...사로잡고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.6
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818149",
+"tie": 17,
+"quote": "곽긔...달목을...사로잡고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.6
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818649",
+"tie": 3,
+"quote": "사남은 리존위의 동생이요",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818857",
+"tie": 1,
+"quote": "자셩이난내아들",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818857",
+"tie": 7,
+"quote": "자셩이난뎡쥰모의아들",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818857",
+"tie": 9,
+"quote": "김졍자의오라버니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818857",
+"tie": 11,
+"quote": "김졍슌은황씨를해치려한다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818525",
+"tie": 0,
+"quote": "김젼이... 아들낫키를바라더니... 한낫녀아라",
+"why": "ellipsis_stitched",
+"hangul_share": 0.74
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818525",
+"tie": 3,
+"quote": "리생이... 슉향을위하야... 구혼코져왓나이다",
+"why": "ellipsis_stitched",
+"hangul_share": 0.74
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818525",
+"tie": 9,
+"quote": "후토부인이... 슉향을보고 황망히나려",
+"why": "ellipsis_stitched",
+"hangul_share": 0.83
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818525",
+"tie": 11,
+"quote": "태을진군으로셔... 슉향을... 쥭은줄알고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.71
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818525",
+"tie": 14,
+"quote": "리션이... 부모긔고하되... 공이허락하며",
+"why": "ellipsis_stitched",
+"hangul_share": 0.71
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818722",
+"tie": 9,
+"quote": "그녀자를 ᄯᅡ리던 ᄯᅳᆺ을 ᄭᅳᆫ여바리게 되엿스니",
+"why": "not_in_text",
+"hangul_share": 0.65
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818771",
+"tie": 12,
+"quote": "장시어의 첩으로 장씨부인을 구박하고 모함한 인물",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818642",
+"tie": 2,
+"quote": "리참판의후ᄎᆔ부인인대",
+"why": "not_in_text",
+"hangul_share": 0.82
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818642",
+"tie": 6,
+"quote": "박승지의아들과셩례하니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818642",
+"tie": 13,
+"quote": "의쥬집과 셤월이 모계를ᄭᅮᆷ여",
+"why": "not_in_text",
+"hangul_share": 0.79
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818855",
+"tie": 14,
+"quote": "도새...소저를구호하난지라",
+"why": "ellipsis_stitched",
+"hangul_share": 0.79
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818855",
+"tie": 15,
+"quote": "능션이...현경문의첩이되려",
+"why": "ellipsis_stitched",
+"hangul_share": 0.79
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818884",
+"tie": 6,
+"quote": "류낭(柳娘)과 류록등(柳綠等)이 다 모혓더라",
+"why": "not_in_text",
+"hangul_share": 0.57
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818800",
+"tie": 10,
+"quote": "오대영은 쟝필영을 쟭여흔젹업시치여바리면",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818595",
+"tie": 3,
+"quote": "리호덕의ᄯᅡᆯ자식 하나ᄲᅮᆫ이니",
+"why": "not_in_text",
+"hangul_share": 0.62
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818595",
+"tie": 4,
+"quote": "리호덕의ᄯᅡᆯ자식 하나ᄲᅮᆫ이니",
+"why": "not_in_text",
+"hangul_share": 0.62
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818595",
+"tie": 6,
+"quote": "김진사내외오 ᄯᅡᆯ자식 김금동",
+"why": "not_in_text",
+"hangul_share": 0.79
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818595",
+"tie": 7,
+"quote": "김진사내외오 ᄯᅡᆯ자식 김금동",
+"why": "not_in_text",
+"hangul_share": 0.79
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818595",
+"tie": 9,
+"quote": "허소져를 졍녕 김금동과 셩례를",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818283",
+"tie": 4,
+"quote": "황각로의딸을위하야...황쇼져를보내여",
+"why": "ellipsis_stitched",
+"hangul_share": 0.84
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047819019",
+"tie": 2,
+"quote": "공이이런쟝씨와죵고지락이관관하더니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047819019",
+"tie": 14,
+"quote": "리셩이이곳을지나니적장훈육이",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818243",
+"tie": 0,
+"quote": "자방(子房)이... 패공(沛公)을... 돕고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.36
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818243",
+"tie": 6,
+"quote": "한신(韓信)이... 패공(沛公)의... 돕고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.36
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818802",
+"tie": 6,
+"quote": "봉죠랄 쳡쳡이 뎡하야 쳔거하야 쥭이려",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818749",
+"tie": 8,
+"quote": "월돈...이범을...죽이랴고하난대",
+"why": "ellipsis_stitched",
+"hangul_share": 0.67
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818749",
+"tie": 12,
+"quote": "아돈이...막과와갓치...배를탈새",
+"why": "ellipsis_stitched",
+"hangul_share": 0.67
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818749",
+"tie": 14,
+"quote": "두번과위격...네아해가...배를탈새",
+"why": "ellipsis_stitched",
+"hangul_share": 0.68
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818678",
+"tie": 4,
+"quote": "오박사의딸영자",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818175",
+"tie": 16,
+"quote": "장문표난 ᄯᅳᆺ밧게 쳔만번 la la l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l",
+"why": "not_in_text",
+"hangul_share": 0.18
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818187",
+"tie": 1,
+"quote": "항우-ㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴ",
+"why": "not_in_text",
+"hangul_share": 0.02
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818187",
+"tie": 12,
+"quote": "장감이...이셰게고하되",
+"why": "ellipsis_stitched",
+"hangul_share": 0.75
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818539",
+"tie": 13,
+"quote": "리협판은김감역의친구이자빙쥬를딸처럼돌봐준",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818539",
+"tie": 16,
+"quote": "리협판은김감역의친구이자빙쥬를딸처럼돌봐준",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818539",
+"tie": 17,
+"quote": "리협판집의하인으로빙쥬를해치려한인물이다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818153",
+"tie": 1,
+"quote": "평왕이이졔오왕을멸치아니하오면",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818153",
+"tie": 14,
+"quote": "구쳔이이졔오왕을멸치아니하오면",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818281",
+"tie": 11,
+"quote": "황운이아달황희를봉하야",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818146",
+"tie": 8,
+"quote": "조가(趙哥)의쳐(妻)비록자색(姿色)이잇스나행(行)실(實)이부졍(不正)",
+"why": "not_in_text",
+"hangul_share": 0.45
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818477",
+"tie": 16,
+"quote": "어사ᄯᅩ(御使道)난...신관(新官)을청(請)하야",
+"why": "ellipsis_stitched",
+"hangul_share": 0.35
+},
+{
+"model": "gemma",
+"doc": "CNTS-00133611897",
+"tie": 13,
+"quote": "토행손(土行孫)과셩친(成親)하고",
+"why": "not_in_text",
+"hangul_share": 0.47
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818379",
+"tie": 3,
+"quote": "태자위를밧고기를ᄭᅬ하고",
+"why": "not_in_text",
+"hangul_share": 0.83
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818578",
+"tie": 6,
+"quote": "테나-듸에의ᄯᅡᆯ인에포닌",
+"why": "not_in_text",
+"hangul_share": 0.69
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818578",
+"tie": 7,
+"quote": "에포닌은ᄯᅡᆯᄶᅣᆫ의救命을爲하야...마리우스의危命을代身한者",
+"why": "ellipsis_stitched",
+"hangul_share": 0.47
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818578",
+"tie": 14,
+"quote": "에포닌은...아버지의秘密을...알고잇섯다",
+"why": "ellipsis_stitched",
+"hangul_share": 0.64
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818578",
+"tie": 16,
+"quote": "에포닌은...ᄶᅣᆫ, ᄯᅡᆯᄶᅣᆫ의秘密을...알고잇섯다",
+"why": "ellipsis_stitched",
+"hangul_share": 0.38
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818497",
+"tie": 9,
+"quote": "황공삼이...연희를가로채려",
+"why": "ellipsis_stitched",
+"hangul_share": 0.79
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818497",
+"tie": 12,
+"quote": "옥이가...영록을...구졔하던말로",
+"why": "ellipsis_stitched",
+"hangul_share": 0.67
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818497",
+"tie": 13,
+"quote": "옥이가...연희를...구졔하던말로",
+"why": "ellipsis_stitched",
+"hangul_share": 0.67
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818497",
+"tie": 14,
+"quote": "권경부가...권주부의동생",
+"why": "ellipsis_stitched",
+"hangul_share": 0.77
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818259",
+"tie": 7,
+"quote": "모친하대괴가중의재산이부요하더라",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818259",
+"tie": 14,
+"quote": "졍셔와건쟝이함께과거를치러",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818586",
+"tie": 5,
+"quote": "초왕이즽쳡하야양원슈랄구하리라",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818666",
+"tie": 6,
+"quote": "김참셔와 리씨부인사이에 츯생한ᄯᅡᆯ 효연",
+"why": "not_in_text",
+"hangul_share": 0.84
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818666",
+"tie": 11,
+"quote": "김용목은 김참셔의 양자로 들어온",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818666",
+"tie": 13,
+"quote": "김참셔의 후실로 들어와",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818236",
+"tie": 7,
+"quote": "사령(使令)들을...본관(本官)이...분부(分付)하되",
+"why": "ellipsis_stitched",
+"hangul_share": 0.38
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818236",
+"tie": 8,
+"quote": "통인(通引)을불너...분부(分付)를한다",
+"why": "ellipsis_stitched",
+"hangul_share": 0.48
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818236",
+"tie": 12,
+"quote": "운봉(雲峯)영장(營將)이...츈향(春香)을...분부(分付)하되",
+"why": "ellipsis_stitched",
+"hangul_share": 0.35
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818309",
+"tie": 6,
+"quote": "삼장(三藏)이...법명(法名)을팔계(八戒)라하노라",
+"why": "ellipsis_stitched",
+"hangul_share": 0.44
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818309",
+"tie": 9,
+"quote": "오졍(悟淨)이...행자(行者)를...부르니",
+"why": "ellipsis_stitched",
+"hangul_share": 0.39
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818309",
+"tie": 10,
+"quote": "오령(悟能)과오졍(悟淨)이...함께",
+"why": "ellipsis_stitched",
+"hangul_share": 0.42
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818309",
+"tie": 12,
+"quote": "관음보살(觀音菩薩)이...손오공(悟空)을불너",
+"why": "ellipsis_stitched",
+"hangul_share": 0.46
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818309",
+"tie": 14,
+"quote": "삼장(三藏)이...백흠(伯欽)을ᄯᅡ라",
+"why": "ellipsis_stitched",
+"hangul_share": 0.35
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818309",
+"tie": 17,
+"quote": "행자(行者)가...인삼과(人蔘果)를ᄯᅡ나리치고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.44
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818696",
+"tie": 0,
+"quote": "셔씨부인은 죠필환의 전처이자 봉남의 친어머니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818696",
+"tie": 2,
+"quote": "봉남이난 셔씨부인의 아들",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818576",
+"tie": 10,
+"quote": "나탁이이졔소보살을가르치라하노라",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818536",
+"tie": 1,
+"quote": "후쥬ㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴㄴ",
+"why": "not_in_text",
+"hangul_share": 0.02
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818536",
+"tie": 12,
+"quote": "강유와제갈첨이대장군으로함께",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818203",
+"tie": 12,
+"quote": "장비가...조죠를...쯯차...",
+"why": "ellipsis_stitched",
+"hangul_share": 0.47
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818203",
+"tie": 17,
+"quote": "제갈량은...류현덕을도와일신이현달하고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.85
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818514",
+"tie": 6,
+"quote": "에도라는 저의親友이오니",
+"why": "not_in_text",
+"hangul_share": 0.82
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818511",
+"tie": 6,
+"quote": "옥매는 리백작의 ᄯᅡ님",
+"why": "not_in_text",
+"hangul_share": 0.8
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818427",
+"tie": 9,
+"quote": "연왕이이후로도라와양친게뵈압고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818427",
+"tie": 10,
+"quote": "연왕이이후로도라와양친게뵈압고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047819012",
+"tie": 7,
+"quote": "리영식(李永植)이...슌무즁군(巡撫中軍)이",
+"why": "ellipsis_stitched",
+"hangul_share": 0.39
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047819012",
+"tie": 12,
+"quote": "리영식(李永植)이...홍군(洪軍)을",
+"why": "ellipsis_stitched",
+"hangul_share": 0.37
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047819012",
+"tie": 14,
+"quote": "허항(許沆)의...홍군(洪軍)이",
+"why": "ellipsis_stitched",
+"hangul_share": 0.35
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047819012",
+"tie": 16,
+"quote": "한쥬셔(韓注書)가...홍경래(景來)를보고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.45
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047819012",
+"tie": 17,
+"quote": "우군측(禹君則)이...손태영(孫泰永)을",
+"why": "ellipsis_stitched",
+"hangul_share": 0.38
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818469",
+"tie": 6,
+"quote": "그 외삼촌의 아내",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818469",
+"tie": 8,
+"quote": "그녀의 이모이자 신교장의 아내",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818469",
+"tie": 13,
+"quote": "그녀를 ᄯᅡ라가셔 섯셕을 ᄯᅡ라가난데",
+"why": "not_in_text",
+"hangul_share": 0.76
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818469",
+"tie": 14,
+"quote": "그녀를 즭의모양으로 즭으로 ᄯᅡ라가난데",
+"why": "not_in_text",
+"hangul_share": 0.89
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818469",
+"tie": 16,
+"quote": "그녀의 며나리 갓흔 녀자",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818202",
+"tie": 8,
+"quote": "동승이이졔죠죠를치랴하거날",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 0,
+"quote": "燕王이與鸞城로成婚할새",
+"why": "not_in_text",
+"hangul_share": 0.36
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 1,
+"quote": "燕王이與仙淑人으로成婚",
+"why": "not_in_text",
+"hangul_share": 0.27
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 2,
+"quote": "燕王이與蓮娘으로成婚",
+"why": "not_in_text",
+"hangul_share": 0.3
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 3,
+"quote": "天子-親臨臺上하사顧燕王曰",
+"why": "not_in_text",
+"hangul_share": 0.15
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 4,
+"quote": "太㜷-欣然曰吾亦有此意러니兒子之言",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.12
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 5,
+"quote": "太爺-曰人이有過然後에勉其前程하나니",
+"why": "not_in_text",
+"hangul_share": 0.28
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 6,
+"quote": "燕王이笑曰吾家-本以寒微로今日盛滿",
+"why": "not_in_text",
+"hangul_share": 0.12
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 7,
+"quote": "楊生이與梅娘으로戱雙陸而賭酒",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.21
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 8,
+"quote": "楊生이與氷娘으로倚欄而歎",
+"why": "not_in_text",
+"hangul_share": 0.25
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 9,
+"quote": "霍尙書-猜疑하야徃來妾家之人을一一",
+"why": "not_in_text",
+"hangul_share": 0.18
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 10,
+"quote": "秦王이笑曰吾-年不過三十에官爵이",
+"why": "not_in_text",
+"hangul_share": 0.19
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 11,
+"quote": "紅鸞城與仙淑人이來現이어날",
+"why": "not_in_text",
+"hangul_share": 0.31
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 12,
+"quote": "紅鸞城仙淑人蓮淑人이亦出簾外",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.07
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 13,
+"quote": "仙淑人이亦悽然改容曰今日座席에",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.13
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 14,
+"quote": "天子-親臨臺上하사顧燕王曰",
+"why": "not_in_text",
+"hangul_share": 0.15
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 15,
+"quote": "霍尙書-賞春於蕩春園이라約夜宴",
+"why": "not_in_text",
+"hangul_share": 0.13
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 16,
+"quote": "氷娘이笑曰先生은盡手段而周旋",
+"why": "not_in_text",
+"hangul_share": 0.14
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818974",
+"tie": 17,
+"quote": "鸞城이笑曰汝欲乘之어든與我賭雙陸",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.19
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 0,
+"quote": "吾與娘으로上此臺도亦是偶然之事오",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.25
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 1,
+"quote": "吾與娘으로曾有三章之約이나",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.31
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 2,
+"quote": "尹小姐난凖備酒食하야男奴女僕이紛々顚倒",
+"why": "not_in_text",
+"hangul_share": 0.21
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 3,
+"quote": "黃小姐난準備酒食하야男奴女僕이紛々顚倒",
+"why": "not_in_text",
+"hangul_share": 0.21
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 4,
+"quote": "朕之楊昌曲은漢之周亞夫-라도不能當이라",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.26
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 5,
+"quote": "脫解-被圍陣中하야急聚蠻兵於一處",
+"why": "not_in_text",
+"hangul_share": 0.12
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 6,
+"quote": "小菩薩이率洞中蠻兵하고欲救脫解而來",
+"why": "not_in_text",
+"hangul_share": 0.18
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 7,
+"quote": "盧均은奸惡之輩-라豈待見其容儀而後에知之리오",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.23
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 8,
+"quote": "盧均이煽動韓應文等諫官하야彈駁이幷起",
+"why": "not_in_text",
+"hangul_share": 0.22
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 9,
+"quote": "衞氏-指小姐曰相公은急求婚處하소셔",
+"why": "not_in_text",
+"hangul_share": 0.24
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 10,
+"quote": "一枝蓮이笑曰妾이蒙元帥再生之恩",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.13
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 11,
+"quote": "都督이召孫夜叉而分付曰導元帥而速歸",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.06
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 12,
+"quote": "紅娘이大叱하고乍轉星眸에流矢가正中其胷",
+"why": "not_in_text",
+"hangul_share": 0.26
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 13,
+"quote": "盧均이沈吟曰此必有故-라하고即入帳中",
+"why": "not_in_text",
+"hangul_share": 0.22
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 14,
+"quote": "紅元帥-因執仙娘之手而歎曰娘은處於江州",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.05
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 15,
+"quote": "使斬來楊丞相小室仙娘之首故로",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.07
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 16,
+"quote": "副元帥紅渾脫은封鸞城侯하야行兵部尙書",
+"why": "not_in_text",
+"hangul_share": 0.17
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818971",
+"tie": 17,
+"quote": "燕王이欣然執手曰分路於鐵木洞前",
+"why": "not_in_text",
+"hangul_share": 0.07
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 0,
+"quote": "楊公子-與紅娘之情根은堅如金石이라",
+"why": "not_in_text",
+"hangul_share": 0.18
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 1,
+"quote": "楊處士-與其妻許氏로登山採菜하며",
+"why": "not_in_text",
+"hangul_share": 0.19
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 2,
+"quote": "處士-與其妻許氏로登山採菜하며",
+"why": "not_in_text",
+"hangul_share": 0.2
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 3,
+"quote": "天子-親考多士之文하실새...選置第一",
+"why": "ellipsis_stitched",
+"hangul_share": 0.16
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 4,
+"quote": "馬達이上元帥之表於天陛하고",
+"why": "not_in_text",
+"hangul_share": 0.23
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 5,
+"quote": "蓮玉이歸家하야...江南紅之婢蓮玉이라",
+"why": "ellipsis_stitched",
+"hangul_share": 0.26
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 6,
+"quote": "道士-笑曰老夫난雲遊踪跡이라...白雲道士-라",
+"why": "ellipsis_stitched",
+"hangul_share": 0.17
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 7,
+"quote": "紅娘之情誼日深하야坐則同榻하고",
+"why": "not_in_text",
+"hangul_share": 0.27
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 9,
+"quote": "楊元帥-與紅司馬로率大軍而突入洞中",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.06
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 10,
+"quote": "紅娘之愛一枝蓮이尤爲深切이라",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.21
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 11,
+"quote": "祝融이...投降于明陣이어날元帥-欣然款待",
+"why": "ellipsis_stitched",
+"hangul_share": 0.19
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 12,
+"quote": "馬達이...仙娘奴主-安身之處",
+"why": "ellipsis_stitched",
+"hangul_share": 0.07
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 13,
+"quote": "天子-下詔於紅渾脫하시니詔에曰",
+"why": "not_in_text",
+"hangul_share": 0.27
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 14,
+"quote": "紅司馬-欲取其頭上頂子",
+"why": "not_in_text",
+"hangul_share": 0.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 15,
+"quote": "元帥-欣然款待하야...祝融王",
+"why": "ellipsis_stitched",
+"hangul_share": 0.13
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 16,
+"quote": "馬達이...還歸南方之路",
+"why": "ellipsis_stitched",
+"hangul_share": 0.08
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818423",
+"tie": 17,
+"quote": "道士-笑曰...楊元帥-大喜하야",
+"why": "ellipsis_stitched",
+"hangul_share": 0.12
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818204",
+"tie": 5,
+"quote": "손권이이믜내비록유비를쯭이하리라",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818204",
+"tie": 6,
+"quote": "관흥이이믜내아비의원수를갑고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818204",
+"tie": 14,
+"quote": "유장이이믜내아라앎이업스니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818668",
+"tie": 2,
+"quote": "형(兄)이... 아달 쥰(儁)이 재조(才操) 긔특(奇特)하매",
+"why": "ellipsis_stitched",
+"hangul_share": 0.41
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818668",
+"tie": 3,
+"quote": "화츈(瑃)이... 아자(兒子)를 ᄭᅮ러내치라하고",
+"why": "ellipsis_stitched",
+"hangul_share": 0.5
+},
+{
+"model": "gemma",
+"doc": "CNTS-00047818668",
+"tie": 14,
+"quote": "심시(沈氏)난... 졍부인(鄭夫人) 쇼생(所生)만 사랑하고자",
+"why": "ellipsis_stitched",
+"hangul_share": 0.47
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818613",
+"tie": 4,
+"quote": "柳基元 海軍大尉(孫聖模의同僚) 三十歲內外",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.05
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 0,
+"quote": "李翰林震元은相公思白之孫이오楊州牧雄之子니",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.19
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 1,
+"quote": "府使之子는曰夢龍이니時年十六에未成突弁之禮故로",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.22
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 2,
+"quote": "本府妓月梅之女春香也-니芳年二八에聰明秀麗하고",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.17
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 3,
+"quote": "欲結黃昏之約하노니香娘之家-安在오",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.24
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 4,
+"quote": "香娘이與婢月桂로持白玉壺一瓶酒하고出餞李道令于",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.17
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 5,
+"quote": "府使拍案瞋目曰是何言也오府使는乃守此土治此民之官也오",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.12
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 6,
+"quote": "色掌이忙赴春香家하야聲告春香曰大事及於汝矣라",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.18
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 7,
+"quote": "香娘이謂月桂曰汝徃吾家하야房內第一架上에",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.2
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 10,
+"quote": "李御史之妻는曰金氏니三淸洞金樂祧之第三女也라",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.14
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 11,
+"quote": "月梅-驚起把袖하고垂涕而言曰李郞李郞이여何其行色之草草",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.15
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 12,
+"quote": "府使-見而嘆曰吾只知其色이오不知其才乂若是也와라",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.17
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 14,
+"quote": "李御史-至京復命한대上이稱嘆不己曰美哉美哉라",
+"why": "not_in_text",
+"hangul_share": 0.18
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818410",
+"tie": 15,
+"quote": "遂請靈光郡守李君하야見以私禮曰今日에寘酒請君者",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.13
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818836",
+"tie": 13,
+"quote": "명일노 곳 출쥬케 합시다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819021",
+"tie": 13,
+"quote": "장비와장합이교봉하더니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818709",
+"tie": 7,
+"quote": "김규범 (인) 우졍애 (인)",
+"why": "not_in_text",
+"hangul_share": 0.67
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818709",
+"tie": 9,
+"quote": "최문희 (인) 리은덕 (인)",
+"why": "not_in_text",
+"hangul_share": 0.67
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 0,
+"quote": "一子을生하니名은華祿他라",
+"why": "not_in_text",
+"hangul_share": 0.42
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 2,
+"quote": "亞魯拿의父親은世代耕田人이라",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.29
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 3,
+"quote": "此人은維霖慯露의最히親善한朋友",
+"why": "not_in_text",
+"hangul_share": 0.27
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 4,
+"quote": "日耳曼王의名은羅德福이라...卽其太子亞露覇",
+"why": "ellipsis_stitched",
+"hangul_share": 0.18
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 5,
+"quote": "又一權臣이有하니...亞露覇의刻剝百姓",
+"why": "ellipsis_stitched",
+"hangul_share": 0.21
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 6,
+"quote": "倪士勒이人馬을整齊하고...追赶前來",
+"why": "ellipsis_stitched",
+"hangul_share": 0.22
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 10,
+"quote": "僕이佐之하면義帥一到에",
+"why": "not_in_text",
+"hangul_share": 0.36
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 12,
+"quote": "及且那班好漢을得見할時에난",
+"why": "not_in_text",
+"hangul_share": 0.31
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 13,
+"quote": "一은名翁德華丁이오一은名師格哇",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.27
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 14,
+"quote": "一은名盧多利라",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.29
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 15,
+"quote": "其子華祿他가在傍이라가",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.36
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818727",
+"tie": 17,
+"quote": "其父을將하야綑縛拿去하야",
+"why": "not_in_text",
+"hangul_share": 0.42
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818663",
+"tie": 0,
+"quote": "봉경이가 점점 자랄수록 그 모친의 생각을 하고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818663",
+"tie": 1,
+"quote": "네 어미 내가 성하기나 했더라면 같이 다니기나 했을 걸",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818663",
+"tie": 13,
+"quote": "아바지 나는 오늘부터 남복을 하겟슴니다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818522",
+"tie": 0,
+"quote": "영호는졍애을사랑하고졍애도영호을사랑한다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818522",
+"tie": 1,
+"quote": "영호는졍애을사랑하고졍애도영호을사랑한다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818627",
+"tie": 3,
+"quote": "한니발은、 싯뵤-와會하야",
+"why": "not_in_text",
+"hangul_share": 0.75
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818856",
+"tie": 2,
+"quote": "김판셔가민부인을보고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818856",
+"tie": 3,
+"quote": "허의졍이부인리씨를보고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818523",
+"tie": 8,
+"quote": "로파가 금쥔을 불너 내고 그 방문을 턱 턱 잠으니 금쥔이 잇슬 처소가 업셔",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818579",
+"tie": 3,
+"quote": "발왕이 애로미피 사하는 신하를 명하야",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 0,
+"quote": "父母-捨我而去之矣",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 1,
+"quote": "母兮母兮여何失淑香",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.11
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 2,
+"quote": "李魏公의子니仙은其名",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.3
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 3,
+"quote": "魏公이與其妻王氏로沐浴齋戒",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.15
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 4,
+"quote": "張丞相應漢之家而年老致仕者",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 5,
+"quote": "吾-方以無後로爲恨하러니此可以収而養之矣",
+"why": "not_in_text",
+"hangul_share": 0.2
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 7,
+"quote": "四香이偸取夫人의鳳釵及丞相의玉龍刀",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.18
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 8,
+"quote": "遂與同枕하니喜可知矣",
+"why": "not_in_text",
+"hangul_share": 0.2
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 9,
+"quote": "願娘子난隨我陋止하야相依爲命이可乎",
+"why": "not_in_text",
+"hangul_share": 0.24
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 10,
+"quote": "遂令吏卒로驅迫淑香하야係於三木",
+"why": "not_in_text",
+"hangul_share": 0.2
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 11,
+"quote": "黃犬者난老嫗之素所受養而平日에常多有異",
+"why": "not_in_text",
+"hangul_share": 0.11
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 12,
+"quote": "魏公이入官하야告于知縣",
+"why": "not_in_text",
+"hangul_share": 0.27
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 13,
+"quote": "鈿이旣娶蔣氏에因贅其家",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.18
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 14,
+"quote": "魏公이怒叱曰邑宰의痛拙이一至此哉",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.19
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 15,
+"quote": "丞相이艴然怒曰若久於此則幾敗吾家事也",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.06
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 16,
+"quote": "留與黃犬하야以備使令",
+"why": "not_in_text",
+"hangul_share": 0.2
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818529",
+"tie": 17,
+"quote": "仙이墮情溺愛하야無夕不往",
+"why": "not_in_text",
+"hangul_share": 0.25
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818817",
+"tie": 1,
+"quote": "셔판셔와 이동집이 피차 맹셰하얏난대",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818817",
+"tie": 9,
+"quote": "이동집이 칠셩을향하야",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818313",
+"tie": 10,
+"quote": "余友東洋書院主人閔公은朝鮮書籍發行에中心大家로",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.13
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818167",
+"tie": 3,
+"quote": "진평(陳平)은묘책(妙策)을드리오고",
+"why": "not_in_text",
+"hangul_share": 0.56
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818167",
+"tie": 8,
+"quote": "공명(孔明)이 사々왈(謝辞曰)",
+"why": "not_in_text",
+"hangul_share": 0.33
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818830",
+"tie": 0,
+"quote": "김진사 ᄯᅡᆯ이라",
+"why": "not_in_text",
+"hangul_share": 0.62
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819004",
+"tie": 3,
+"quote": "소획의 딸을 후궁에 드리고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819004",
+"tie": 6,
+"quote": "장자 백읍고(伯邑考)를 불너",
+"why": "not_in_text",
+"hangul_share": 0.62
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819004",
+"tie": 7,
+"quote": "승상 비간(比干)과",
+"why": "not_in_text",
+"hangul_share": 0.56
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819004",
+"tie": 8,
+"quote": "수상 상용(商容)과",
+"why": "not_in_text",
+"hangul_share": 0.56
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819004",
+"tie": 9,
+"quote": "총신 비중(費仲)이",
+"why": "not_in_text",
+"hangul_share": 0.56
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819004",
+"tie": 11,
+"quote": "서백후(西伯侯) 희창(姬昌)",
+"why": "not_in_text",
+"hangul_share": 0.36
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819004",
+"tie": 13,
+"quote": "달기가 쥬왕의 마음을 혹하게 하다가",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818272",
+"tie": 5,
+"quote": "최건위 대경 왈",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818605",
+"tie": 1,
+"quote": "리춘백의 유복자",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818605",
+"tie": 15,
+"quote": "신라왕의 공쥬난",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818656",
+"tie": 16,
+"quote": "명관이오",
+"why": "verbatim_but_key_short",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818310",
+"tie": 11,
+"quote": "보살 ᄭᅴ 뵈라",
+"why": "not_in_text",
+"hangul_share": 0.67
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818548",
+"tie": 12,
+"quote": "장감이항복하엿나니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818347",
+"tie": 8,
+"quote": "소승상이단지를하야보답하니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818347",
+"tie": 10,
+"quote": "소녀의유모옥단은소녀와가치고락을지내여",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819016",
+"tie": 0,
+"quote": "부인은 류대의 향패 내게 일러 절사하게 되니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819016",
+"tie": 1,
+"quote": "류랑으로 성친하여 신혼 초일부터",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819016",
+"tie": 4,
+"quote": "다만 일녀 뿐이라 부부 매양 슬허하나",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818800",
+"tie": 5,
+"quote": "오대영이 난영에게 악심을 먹고 동경을 와",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818800",
+"tie": 6,
+"quote": "장필영을 죽여 흔적 없이 치워 버리면",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818800",
+"tie": 9,
+"quote": "시골에서 고생하시는 부모로 하여금",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818800",
+"tie": 10,
+"quote": "우리 부모께서 당초에 내가 공부에 유의한 것을",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818800",
+"tie": 15,
+"quote": "내가 돈 백원을 드릴 터이니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818581",
+"tie": 10,
+"quote": "신대신과 리도사가 북나들듯 가보고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818283",
+"tie": 5,
+"quote": "황각로와위부인이차탄왈이는텬뎡연분이나",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818243",
+"tie": 0,
+"quote": "항백(項伯)은항우(項羽)의숙부(叔父)라",
+"why": "not_in_text",
+"hangul_share": 0.43
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818243",
+"tie": 9,
+"quote": "패왕(覇王)이강즁(江中)의셔의제(義帝)를쥭이고",
+"why": "not_in_text",
+"hangul_share": 0.52
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818587",
+"tie": 16,
+"quote": "박춘식이 솔모루도 아니 살난더라",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818802",
+"tie": 14,
+"quote": "금단이가 너굴의게 잡히면",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818678",
+"tie": 13,
+"quote": "심 목사 ᄭᅡ지 셔 도 계 심 니 가",
+"why": "not_in_text",
+"hangul_share": 0.83
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818187",
+"tie": 10,
+"quote": "항백이내와슈십년친밀하더니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818244",
+"tie": 0,
+"quote": "한왕이 한신을 대장군을 삼으리라",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818244",
+"tie": 7,
+"quote": "동예가 항복하기를 정원이라 하니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818244",
+"tie": 9,
+"quote": "항우가 한왕을 취하니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818244",
+"tie": 10,
+"quote": "항우가 우희로 더불어 옥누의 올나 질겨 마시며",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818244",
+"tie": 16,
+"quote": "장감이 한왕의 지경의 림하면",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818244",
+"tie": 17,
+"quote": "동예가 한왕의 지경의 림하면",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819015",
+"tie": 6,
+"quote": "백년 기약을 정하매",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047819015",
+"tie": 11,
+"quote": "평장날로 더불어 동년붕우요",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818281",
+"tie": 1,
+"quote": "황운과 셜연이 서로 정혼하였다... 일륜대례를 맺으매",
+"why": "ellipsis_stitched",
+"hangul_share": 0.88
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818858",
+"tie": 2,
+"quote": "어머니 난 나요 나야",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818578",
+"tie": 12,
+"quote": "마리우스의外祖父",
+"why": "not_in_text",
+"hangul_share": 0.62
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818236",
+"tie": 1,
+"quote": "츈향모(春香母)가츈향(春香)을흠쳐안고",
+"why": "not_in_text",
+"hangul_share": 0.55
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818236",
+"tie": 4,
+"quote": "향단(香丹)아잘잇거라",
+"why": "not_in_text",
+"hangul_share": 0.64
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818236",
+"tie": 14,
+"quote": "츈향모(春香母)가츈향(春香)을흠쳐안고",
+"why": "not_in_text",
+"hangul_share": 0.55
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818813",
+"tie": 6,
+"quote": "김재호난자긔형님이야",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818610",
+"tie": 13,
+"quote": "성운경이가 박춘식을 차져보고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818238",
+"tie": 2,
+"quote": "내아비ᄭᅦ셔",
+"why": "not_in_text",
+"hangul_share": 0.67
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818238",
+"tie": 8,
+"quote": "대부인도라가셧소",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818514",
+"tie": 7,
+"quote": "라타세ᅋᅳ는나의親友임니다",
+"why": "not_in_text",
+"hangul_share": 0.69
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818514",
+"tie": 10,
+"quote": "ᄲᅵ코ᅋᅳ氏를稱讃하며",
+"why": "not_in_text",
+"hangul_share": 0.36
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818511",
+"tie": 9,
+"quote": "박흥식이 로인하야 큰 고통을 밧게 되엿다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818654",
+"tie": 0,
+"quote": "리수일과 심순애는 이생에 다시 부부가 되어 백세를 누리기로 맹세함",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818654",
+"tie": 4,
+"quote": "순애의 모친은 순애의 가사에 매치여 있는 것은 수일의 일인 줄을 알며",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818654",
+"tie": 7,
+"quote": "최만경은 리수일의 집에 와서 리수일의 옷자락을 잡고 매달림",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818654",
+"tie": 9,
+"quote": "류필균은 정옥이라 하는 아름다운 매녀가 한 사람이 있으니 혼약을 매겼던",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818654",
+"tie": 17,
+"quote": "심택은 백락관을 찾아와 수일을 순애에게 보여달라고 애원함",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818202",
+"tie": 0,
+"quote": "형장의 큰 뜻을 업슴을 알게함이러니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818202",
+"tie": 10,
+"quote": "제갈량이 현덕을 돕기로 결심하다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818202",
+"tie": 11,
+"quote": "심배가 원상을 돕고",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818202",
+"tie": 12,
+"quote": "심배가 원소의 모사가 되다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818202",
+"tie": 13,
+"quote": "조비가 조조의 아들이라",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818202",
+"tie": 14,
+"quote": "원상이 원소의 아들이라",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818202",
+"tie": 16,
+"quote": "조조가 심배를 죽이다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818202",
+"tie": 17,
+"quote": "조조가 제갈량을 부르고자 하다",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 0,
+"quote": "燕王이與蓮驃騎로成婚할새",
+"why": "not_in_text",
+"hangul_share": 0.33
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 1,
+"quote": "仙淑人은碧城仙이오",
+"why": "not_in_text",
+"hangul_share": 0.33
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 2,
+"quote": "蓮娘은祝融之第七女라",
+"why": "not_in_text",
+"hangul_share": 0.2
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 3,
+"quote": "燕王이聞黃小姐之入城하고",
+"why": "not_in_text",
+"hangul_share": 0.25
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 4,
+"quote": "秦王이與燕王으로結兄弟之誼함애",
+"why": "not_in_text",
+"hangul_share": 0.33
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 5,
+"quote": "長星은拜兵部尙書하야",
+"why": "not_in_text",
+"hangul_share": 0.3
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 6,
+"quote": "機星은楊昌曲之第四子요",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.18
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 7,
+"quote": "仁星은十歲요",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.33
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 8,
+"quote": "梅娘이與霍尙書로親狎하야",
+"why": "not_in_text",
+"hangul_share": 0.33
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 9,
+"quote": "氷々이流秋波하야視生而微笑",
+"why": "not_in_text",
+"hangul_share": 0.23
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 10,
+"quote": "霍尙書-沈惑於雪中梅하니",
+"why": "not_in_text",
+"hangul_share": 0.17
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 11,
+"quote": "霍尙書-知之하고呼張風等諸人",
+"why": "not_in_text",
+"hangul_share": 0.14
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 12,
+"quote": "副元帥楊長星은封秦王하고",
+"why": "not_in_text",
+"hangul_share": 0.25
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 13,
+"quote": "長星은就國하고送鸞城하야",
+"why": "not_in_text",
+"hangul_share": 0.42
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 14,
+"quote": "鸞城이與仙淑人으로設宴席於翠鳳樓",
+"why": "not_in_text",
+"hangul_share": 0.19
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 15,
+"quote": "鸞城이與仙蓮兩淑人으로設宴席",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.21
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 16,
+"quote": "仙淑人이與蓮娘으로徃紫雲樓",
+"why": "not_in_text",
+"hangul_share": 0.23
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818974",
+"tie": 17,
+"quote": "仁星이告於父親曰",
+"why": "not_in_text",
+"hangul_share": 0.12
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 0,
+"quote": "吾與娘으로 同時少年이라",
+"why": "not_in_text",
+"hangul_share": 0.36
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 1,
+"quote": "燕王楊昌曲은 臣之妾이라",
+"why": "not_in_text",
+"hangul_share": 0.27
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 2,
+"quote": "尹小姐난 燕國上元夫人이오",
+"why": "not_in_text",
+"hangul_share": 0.25
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 3,
+"quote": "黃小姐난 燕國下元夫人이오",
+"why": "not_in_text",
+"hangul_share": 0.25
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 4,
+"quote": "黃閣老- 聞之하고 即入內堂이어늘",
+"why": "not_in_text",
+"hangul_share": 0.33
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 5,
+"quote": "楊昌曲은 即 卿之妹夫-니",
+"why": "not_in_text",
+"hangul_share": 0.18
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 6,
+"quote": "妾이 甞學一陣法하니",
+"why": "not_in_text",
+"hangul_share": 0.33
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 7,
+"quote": "靑雲이 拜別師兄이 於焉九年이라",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.29
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 8,
+"quote": "師兄아 靑雲이 豈欲作惡業이리오",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.36
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 9,
+"quote": "蘇裕卿- 應諾而去하니라",
+"why": "not_in_text",
+"hangul_share": 0.27
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 10,
+"quote": "前部先鋒雷天風이 爲第一隊하고",
+"why": "not_in_text",
+"hangul_share": 0.21
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 11,
+"quote": "參知政事盧均이 承襲家風하야",
+"why": "not_in_text",
+"hangul_share": 0.23
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 12,
+"quote": "左賢王盧均이 告於單于曰",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.09
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 13,
+"quote": "胡將拓跋剌이 率數百騎而至",
+"why": "not_in_text",
+"hangul_share": 0.08
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 14,
+"quote": "元帥- 携一枝蓮之手하고",
+"why": "not_in_text",
+"hangul_share": 0.18
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 15,
+"quote": "黃小姐- 曾欲謀害하야",
+"why": "not_in_text",
+"hangul_share": 0.2
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 16,
+"quote": "斬耶律單于之首하고",
+"why": "not_in_text",
+"hangul_share": 0.22
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818971",
+"tie": 17,
+"quote": "紅娘이 走馬欲追러니",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.33
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818215",
+"tie": 0,
+"quote": "내게 공명이 있음은 고기의 물이 있음과 같흐니",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818215",
+"tie": 16,
+"quote": "위명뎨는 사마즁달에게 죈서를 나리워",
+"why": "not_in_text",
+"hangul_share": 1.0
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 0,
+"quote": "紅娘이薦尹小姐하니紅之藻鑑이絶人",
+"why": "not_in_text",
+"hangul_share": 0.25
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 1,
+"quote": "尹尙書-至楊府하야禮畢坐定",
+"why": "not_in_text",
+"hangul_share": 0.15
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 2,
+"quote": "碧城仙은眞是唐突女子러이다",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.31
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 3,
+"quote": "黃刺史-以放蕩之習과好色之心으로",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.19
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 4,
+"quote": "子난今蘇州刺史黃汝玉이오",
+"why": "not_in_text",
+"hangul_share": 0.25
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 5,
+"quote": "尹尙書-至楊府하야禮畢坐定",
+"why": "not_in_text",
+"hangul_share": 0.15
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 6,
+"quote": "三娘이湧身하야受而負之하고疾走如矢",
+"why": "not_in_text",
+"hangul_share": 0.29
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 7,
+"quote": "白雲道士所授玉笛하고上蓮花峰",
+"why": "not_in_text",
+"hangul_share": 0.14
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 8,
+"quote": "楊元帥-率大軍布陣하고以軍法으로受降",
+"why": "not_in_text",
+"hangul_share": 0.22
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 9,
+"quote": "祝融大王이忿然曰寡人이雖不敏이나",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.25
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 11,
+"quote": "紅司馬-望見하고愛其才貌하니同是少年女子",
+"why": "not_in_text",
+"hangul_share": 0.2
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 12,
+"quote": "黃閣老-至楊府하야見員外而傳聖旨",
+"why": "not_in_text",
+"hangul_share": 0.12
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 13,
+"quote": "尹尙書-至楊府하야禮畢坐定",
+"why": "not_in_text",
+"hangul_share": 0.15
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 14,
+"quote": "孫夜叉-挺鎗躍馬하고大笑曰汝能遁甲",
+"why": "not_in_text",
+"hangul_share": 0.12
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 15,
+"quote": "哪咤이大驚曰將軍이身氣不平則寡人이當侍左右",
+"why": "verbatim_but_key_short",
+"hangul_share": 0.14
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 16,
+"quote": "黃刺史-命左右하야持壯元詩來하라",
+"why": "not_in_text",
+"hangul_share": 0.25
+},
+{
+"model": "qwen",
+"doc": "CNTS-00047818423",
+"tie": 17,
+"quote": "黃閣老-至楊府하야見員外而傳聖旨",
+"why": "not_in_text",
+"hangul_share": 0.12
+}
+]
+}

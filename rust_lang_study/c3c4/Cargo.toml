@@ -1,0 +1,22 @@
+[package]
+name = "rl_c3c4"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# 별도 연구 ⑩ C3(소유·빌림으로 읽는 본문 재사용)과 C4(말뭉치 질의 언어). 다른 작업 공간과 따로 선다.
+[workspace]
+
+[features]
+# 범주를 하나 더한다(공동 발행 = Rc). 켜고 빌드하면 컴파일러가 손봐야 할 match를 모두 알린다(E0004). 결과에는 쓰지 않는다.
+extra_op = []
+
+[dependencies]
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.149"
+regex = "=1.12.3"
+sha2 = "=0.10.9"
+
+[profile.release]
+opt-level = 3
+debug = false

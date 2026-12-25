@@ -1,0 +1,27 @@
+{
+ "books": 306,
+ "syllables": 12037620,
+ "python_numpy": {
+  "median": 0.93087,
+  "min": 0.90768,
+  "runs": 5
+ },
+ "rust_1": {
+  "median": 0.14361,
+  "min": 0.1202,
+  "runs": 5,
+  "process_wall": 0.895
+ },
+ "rust_8": {
+  "median": 0.02321,
+  "min": 0.02091,
+  "runs": 5,
+  "process_wall": 0.332
+ },
+ "equal": {
+  "rust": true
+ },
+ "note": "원본이 이미 numpy(정렬이 C)",
+ "_seconds": 42.1,
+ "binary": "rust_study/target/release/rsbench"
+}

@@ -1,0 +1,9 @@
+# Q9. 연애·자유결혼의 말은 1920년대에 늘었는가(신소설과 대중소설, 10년 단위).
+corpus "data/rl/c4_corpus.jsonl" sha256 "d79104d1ce296bf19a37e3be4996a75949279b412df7f72a6cad96cee6440040"
+name "Q9 연애·자유결혼어 · 10년 단위"
+layer kept
+let love = ["자유결혼", "자유연애", "연애", "련애", "사랑"]
+from series = "신" and year >= 1900
+find any(love)
+group decade
+show count, books, total, rate

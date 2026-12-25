@@ -1,0 +1,47 @@
+{
+ "books": 297,
+ "syllables": 11747827,
+ "features": 667512,
+ "nnz": 11232957,
+ "python_sklearn": {
+  "median": 22.45749,
+  "min": 21.31179,
+  "runs": 3
+ },
+ "numpy": {
+  "median": 1.32976,
+  "min": 1.32743,
+  "runs": 3
+ },
+ "rust_1": {
+  "median": 2.19911,
+  "min": 2.149,
+  "runs": 5,
+  "process_wall": 11.214
+ },
+ "rust_8": {
+  "median": 1.59633,
+  "min": 1.58389,
+  "runs": 5,
+  "process_wall": 8.178
+ },
+ "equal": {
+  "numpy": true,
+  "rust": true,
+  "rust64": true
+ },
+ "_seconds": 105.5,
+ "binary": "rust_study/target/release/rsbench",
+ "rust64_1": {
+  "median": 1.00879,
+  "min": 0.99421,
+  "runs": 5,
+  "process_wall": 5.332
+ },
+ "rust64_8": {
+  "median": 0.36898,
+  "min": 0.36472,
+  "runs": 5,
+  "process_wall": 2.055
+ }
+}

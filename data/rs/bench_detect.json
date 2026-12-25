@@ -1,0 +1,33 @@
+{
+ "pairs": 300,
+ "pairs_in_study": 5784,
+ "blocks": 70,
+ "python_numpy_numba": {
+  "median": 2.15186,
+  "min": 2.10502,
+  "runs": 5
+ },
+ "python_pool_8": {
+  "median": 0.32884,
+  "min": 0.32526,
+  "runs": 5
+ },
+ "rust_1": {
+  "median": 0.75592,
+  "min": 0.75515,
+  "runs": 5,
+  "process_wall": 3.893
+ },
+ "rust_8": {
+  "median": 0.10333,
+  "min": 0.10113,
+  "runs": 5,
+  "process_wall": 0.669
+ },
+ "equal": {
+  "rust": true
+ },
+ "note": "원본: 씨앗·정렬은 numpy, LCS는 numba, 사슬 잇기는 순수 Python",
+ "_seconds": 53.4,
+ "binary": "rust_study/target/release/rsbench"
+}

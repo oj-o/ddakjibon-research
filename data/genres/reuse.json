@@ -1,0 +1,668 @@
+{
+ "pairs": [
+  {
+   "small": "CNTS-00047819037",
+   "small_title": "(일세명장)쟝백뎐",
+   "big": "CNTS-00047818149",
+   "big_title": "쥬원장창업실긔",
+   "share": 0.903,
+   "small_len": 35472,
+   "big_len": 58849
+  },
+  {
+   "small": "CNTS-00047818236",
+   "small_title": "(션한문)츈향젼",
+   "big": "CNTS-00047819039",
+   "big_title": "증수 춘향전",
+   "share": 0.781,
+   "small_len": 54453,
+   "big_len": 59297
+  },
+  {
+   "small": "CNTS-00047818237",
+   "small_title": "신옥즁가인",
+   "big": "CNTS-00047818477",
+   "big_title": "(특별)옥즁화",
+   "share": 0.781,
+   "small_len": 43735,
+   "big_len": 45304
+  },
+  {
+   "small": "CNTS-00047818203",
+   "small_title": "(무쌍언문)삼국지",
+   "big": "CNTS-00047818966",
+   "big_title": "(삼국풍진)화용도실긔",
+   "share": 0.735,
+   "small_len": 93265,
+   "big_len": 96966
+  },
+  {
+   "small": "CNTS-00047819000",
+   "small_title": "(신번)쇼대셩젼",
+   "big": "CNTS-00047818228",
+   "big_title": "대셩용문젼",
+   "share": 0.524,
+   "small_len": 19147,
+   "big_len": 38465
+  },
+  {
+   "small": "CNTS-00047819021",
+   "small_title": "(삼국풍진)한수대젼",
+   "big": "CNTS-00047818204",
+   "big_title": "(무쌍언문)삼국지",
+   "share": 0.508,
+   "small_len": 23477,
+   "big_len": 151540
+  },
+  {
+   "small": "CNTS-00047818477",
+   "small_title": "(특별)옥즁화",
+   "big": "CNTS-00047818236",
+   "big_title": "(션한문)츈향젼",
+   "share": 0.449,
+   "small_len": 45304,
+   "big_len": 54453
+  },
+  {
+   "small": "CNTS-00047818477",
+   "small_title": "(특별)옥즁화",
+   "big": "CNTS-00047819039",
+   "big_title": "증수 춘향전",
+   "share": 0.436,
+   "small_len": 45304,
+   "big_len": 59297
+  },
+  {
+   "small": "CNTS-00047818237",
+   "small_title": "신옥즁가인",
+   "big": "CNTS-00047818236",
+   "big_title": "(션한문)츈향젼",
+   "share": 0.429,
+   "small_len": 43735,
+   "big_len": 54453
+  },
+  {
+   "small": "CNTS-00047818237",
+   "small_title": "신옥즁가인",
+   "big": "CNTS-00047819039",
+   "big_title": "증수 춘향전",
+   "share": 0.425,
+   "small_len": 43735,
+   "big_len": 59297
+  },
+  {
+   "small": "CNTS-00047818236",
+   "small_title": "(션한문)츈향젼",
+   "big": "CNTS-00047818238",
+   "big_title": "(특별)무쌍츈향젼",
+   "share": 0.329,
+   "small_len": 54453,
+   "big_len": 82870
+  },
+  {
+   "small": "CNTS-00047818477",
+   "small_title": "(특별)옥즁화",
+   "big": "CNTS-00047818238",
+   "big_title": "(특별)무쌍츈향젼",
+   "share": 0.324,
+   "small_len": 45304,
+   "big_len": 82870
+  },
+  {
+   "small": "CNTS-00047818237",
+   "small_title": "신옥즁가인",
+   "big": "CNTS-00047818238",
+   "big_title": "(특별)무쌍츈향젼",
+   "share": 0.309,
+   "small_len": 43735,
+   "big_len": 82870
+  },
+  {
+   "small": "CNTS-00047819039",
+   "small_title": "증수 춘향전",
+   "big": "CNTS-00047818238",
+   "big_title": "(특별)무쌍츈향젼",
+   "share": 0.296,
+   "small_len": 59297,
+   "big_len": 82870
+  },
+  {
+   "small": "CNTS-00047818702",
+   "small_title": "쟝비마쵸실긔",
+   "big": "CNTS-00047818204",
+   "big_title": "(무쌍언문)삼국지",
+   "share": 0.253,
+   "small_len": 54521,
+   "big_len": 151540
+  },
+  {
+   "small": "CNTS-00047818243",
+   "small_title": "(초한건곤)장자방실긔",
+   "big": "CNTS-00047818279",
+   "big_title": "(고대)초한전쟁실긔",
+   "share": 0.249,
+   "small_len": 37750,
+   "big_len": 41489
+  },
+  {
+   "small": "CNTS-00047818270",
+   "small_title": "(고대명장)관운장실긔",
+   "big": "CNTS-00047818204",
+   "big_title": "(무쌍언문)삼국지",
+   "share": 0.211,
+   "small_len": 46618,
+   "big_len": 151540
+  },
+  {
+   "small": "CNTS-00047818624",
+   "small_title": "(人情悲劇)옥련긔담",
+   "big": "CNTS-00047818802",
+   "big_title": "(新小說)소양뎡",
+   "share": 0.204,
+   "small_len": 45350,
+   "big_len": 57663
+  },
+  {
+   "small": "CNTS-00047818902",
+   "small_title": "(신역)별츈향가",
+   "big": "CNTS-00047818477",
+   "big_title": "(특별)옥즁화",
+   "share": 0.192,
+   "small_len": 36298,
+   "big_len": 45304
+  },
+  {
+   "small": "CNTS-00047818244",
+   "small_title": "(초한건곤)장자방실긔",
+   "big": "CNTS-00047818187",
+   "big_title": "초패왕",
+   "share": 0.189,
+   "small_len": 41912,
+   "big_len": 72746
+  },
+  {
+   "small": "CNTS-00047818902",
+   "small_title": "(신역)별츈향가",
+   "big": "CNTS-00047818237",
+   "big_title": "신옥즁가인",
+   "share": 0.187,
+   "small_len": 36298,
+   "big_len": 43735
+  },
+  {
+   "small": "CNTS-00047818902",
+   "small_title": "(신역)별츈향가",
+   "big": "CNTS-00047818238",
+   "big_title": "(특별)무쌍츈향젼",
+   "share": 0.18,
+   "small_len": 36298,
+   "big_len": 82870
+  },
+  {
+   "small": "CNTS-00047818702",
+   "small_title": "쟝비마쵸실긔",
+   "big": "CNTS-00047818203",
+   "big_title": "(무쌍언문)삼국지",
+   "share": 0.172,
+   "small_len": 54521,
+   "big_len": 93265
+  },
+  {
+   "small": "CNTS-00047818702",
+   "small_title": "쟝비마쵸실긔",
+   "big": "CNTS-00047818966",
+   "big_title": "(삼국풍진)화용도실긔",
+   "share": 0.168,
+   "small_len": 54521,
+   "big_len": 96966
+  },
+  {
+   "small": "CNTS-00047818888",
+   "small_title": "리태경젼",
+   "big": "CNTS-00047818952",
+   "big_title": "(삼국)리대장젼",
+   "share": 0.161,
+   "small_len": 19366,
+   "big_len": 33862
+  },
+  {
+   "small": "CNTS-00047818213",
+   "small_title": "(고대소설)삼국대젼",
+   "big": "CNTS-00047818203",
+   "big_title": "(무쌍언문)삼국지",
+   "share": 0.153,
+   "small_len": 63339,
+   "big_len": 93265
+  },
+  {
+   "small": "CNTS-00047818902",
+   "small_title": "(신역)별츈향가",
+   "big": "CNTS-00047818236",
+   "big_title": "(션한문)츈향젼",
+   "share": 0.146,
+   "small_len": 36298,
+   "big_len": 54453
+  },
+  {
+   "small": "CNTS-00047818213",
+   "small_title": "(고대소설)삼국대젼",
+   "big": "CNTS-00047818966",
+   "big_title": "(삼국풍진)화용도실긔",
+   "share": 0.145,
+   "small_len": 63339,
+   "big_len": 96966
+  },
+  {
+   "small": "CNTS-00047818902",
+   "small_title": "(신역)별츈향가",
+   "big": "CNTS-00047819039",
+   "big_title": "증수 춘향전",
+   "share": 0.145,
+   "small_len": 36298,
+   "big_len": 59297
+  },
+  {
+   "small": "CNTS-00047818939",
+   "small_title": "금송아지젼",
+   "big": "CNTS-00047818601",
+   "big_title": "일대장관",
+   "share": 0.131,
+   "small_len": 15633,
+   "big_len": 48606
+  },
+  {
+   "small": "CNTS-00047818270",
+   "small_title": "(고대명장)관운장실긔",
+   "big": "CNTS-00047818203",
+   "big_title": "(무쌍언문)삼국지",
+   "share": 0.128,
+   "small_len": 46618,
+   "big_len": 93265
+  },
+  {
+   "small": "CNTS-00047818405",
+   "small_title": "藥山東臺",
+   "big": "CNTS-00047818238",
+   "big_title": "(특별)무쌍츈향젼",
+   "share": 0.122,
+   "small_len": 36963,
+   "big_len": 82870
+  },
+  {
+   "small": "CNTS-00047819021",
+   "small_title": "(삼국풍진)한수대젼",
+   "big": "CNTS-00047818702",
+   "big_title": "쟝비마쵸실긔",
+   "share": 0.112,
+   "small_len": 23477,
+   "big_len": 54521
+  },
+  {
+   "small": "CNTS-00047818279",
+   "small_title": "(고대)초한전쟁실긔",
+   "big": "CNTS-00047818187",
+   "big_title": "초패왕",
+   "share": 0.099,
+   "small_len": 41489,
+   "big_len": 72746
+  },
+  {
+   "small": "CNTS-00047818270",
+   "small_title": "(고대명장)관운장실긔",
+   "big": "CNTS-00047818966",
+   "big_title": "(삼국풍진)화용도실긔",
+   "share": 0.097,
+   "small_len": 46618,
+   "big_len": 96966
+  },
+  {
+   "small": "CNTS-00047818446",
+   "small_title": "(신소셜)연의각",
+   "big": "CNTS-00047818449",
+   "big_title": "흥부젼",
+   "share": 0.097,
+   "small_len": 30178,
+   "big_len": 34921
+  },
+  {
+   "small": "CNTS-00047818613",
+   "small_title": "사랑의 각셩",
+   "big": "CNTS-00047818522",
+   "big_title": "사랑의 꿈",
+   "share": 0.096,
+   "small_len": 8919,
+   "big_len": 24337
+  },
+  {
+   "small": "CNTS-00047818458",
+   "small_title": "(삼국풍진)산냥대젼",
+   "big": "CNTS-00047818213",
+   "big_title": "(고대소설)삼국대젼",
+   "share": 0.094,
+   "small_len": 22281,
+   "big_len": 63339
+  },
+  {
+   "small": "CNTS-00047818243",
+   "small_title": "(초한건곤)장자방실긔",
+   "big": "CNTS-00047818187",
+   "big_title": "초패왕",
+   "share": 0.091,
+   "small_len": 37750,
+   "big_len": 72746
+  },
+  {
+   "small": "CNTS-00047818971",
+   "small_title": "(原本諺吐)玉樓夢",
+   "big": "CNTS-00047818423",
+   "big_title": "(原本諺吐)玉樓夢",
+   "share": 0.089,
+   "small_len": 37085,
+   "big_len": 38819
+  },
+  {
+   "small": "CNTS-00047818548",
+   "small_title": "(초한풍진)홍문연",
+   "big": "CNTS-00047818187",
+   "big_title": "초패왕",
+   "share": 0.088,
+   "small_len": 52191,
+   "big_len": 72746
+  },
+  {
+   "small": "CNTS-00047818974",
+   "small_title": "(原本諺吐)玉樓夢",
+   "big": "CNTS-00047818423",
+   "big_title": "(原本諺吐)玉樓夢",
+   "share": 0.087,
+   "small_len": 36430,
+   "big_len": 38819
+  },
+  {
+   "small": "CNTS-00047818974",
+   "small_title": "(原本諺吐)玉樓夢",
+   "big": "CNTS-00047818971",
+   "big_title": "(原本諺吐)玉樓夢",
+   "share": 0.085,
+   "small_len": 36430,
+   "big_len": 37085
+  },
+  {
+   "small": "CNTS-00047818529",
+   "small_title": "(漢文懸吐)淑香傳",
+   "big": "CNTS-00047818423",
+   "big_title": "(原本諺吐)玉樓夢",
+   "share": 0.081,
+   "small_len": 11444,
+   "big_len": 38819
+  },
+  {
+   "small": "CNTS-00047818529",
+   "small_title": "(漢文懸吐)淑香傳",
+   "big": "CNTS-00047818971",
+   "big_title": "(原本諺吐)玉樓夢",
+   "share": 0.08,
+   "small_len": 11444,
+   "big_len": 37085
+  },
+  {
+   "small": "CNTS-00047818410",
+   "small_title": "(懸吐)漢文春香傳",
+   "big": "CNTS-00047818974",
+   "big_title": "(原本諺吐)玉樓夢",
+   "share": 0.073,
+   "small_len": 4479,
+   "big_len": 36430
+  },
+  {
+   "small": "CNTS-00047818529",
+   "small_title": "(漢文懸吐)淑香傳",
+   "big": "CNTS-00047818974",
+   "big_title": "(原本諺吐)玉樓夢",
+   "share": 0.072,
+   "small_len": 11444,
+   "big_len": 36430
+  },
+  {
+   "small": "CNTS-00047818410",
+   "small_title": "(懸吐)漢文春香傳",
+   "big": "CNTS-00047818423",
+   "big_title": "(原本諺吐)玉樓夢",
+   "share": 0.071,
+   "small_len": 4479,
+   "big_len": 38819
+  },
+  {
+   "small": "CNTS-00047818410",
+   "small_title": "(懸吐)漢文春香傳",
+   "big": "CNTS-00047818971",
+   "big_title": "(原本諺吐)玉樓夢",
+   "share": 0.071,
+   "small_len": 4479,
+   "big_len": 37085
+  },
+  {
+   "small": "CNTS-00047818714",
+   "small_title": "(로쳐녀)고독각시",
+   "big": "CNTS-00047818947",
+   "big_title": "(悔心曲)老處女의 秘密",
+   "share": 0.07,
+   "small_len": 21851,
+   "big_len": 23203
+  },
+  {
+   "small": "CNTS-00047818279",
+   "small_title": "(고대)초한전쟁실긔",
+   "big": "CNTS-00047818244",
+   "big_title": "(초한건곤)장자방실긔",
+   "share": 0.069,
+   "small_len": 41489,
+   "big_len": 41912
+  },
+  {
+   "small": "CNTS-00047818907",
+   "small_title": "(고대소셜)장화홍련젼",
+   "big": "CNTS-00047818895",
+   "big_title": "장화홍련젼",
+   "share": 0.066,
+   "small_len": 14930,
+   "big_len": 19696
+  },
+  {
+   "small": "CNTS-00047818476",
+   "small_title": "금방울젼",
+   "big": "CNTS-00047818286",
+   "big_title": "릉견난사",
+   "share": 0.061,
+   "small_len": 28768,
+   "big_len": 29434
+  },
+  {
+   "small": "CNTS-00047818947",
+   "small_title": "(悔心曲)老處女의 秘密",
+   "big": "CNTS-00047818176",
+   "big_title": "별삼셜긔",
+   "share": 0.057,
+   "small_len": 23203,
+   "big_len": 25016
+  },
+  {
+   "small": "CNTS-00047818583",
+   "small_title": "쟝학사뎐",
+   "big": "CNTS-00047818322",
+   "big_title": "됴생원젼",
+   "share": 0.051,
+   "small_len": 29408,
+   "big_len": 34112
+  },
+  {
+   "small": "CNTS-00047818466",
+   "small_title": "슈일롱",
+   "big": "CNTS-00047818840",
+   "big_title": "(新小說)강상촌",
+   "share": 0.048,
+   "small_len": 22872,
+   "big_len": 57153
+  },
+  {
+   "small": "CNTS-00047818466",
+   "small_title": "슈일롱",
+   "big": "CNTS-00133700459",
+   "big_title": "치악산. 상권",
+   "share": 0.048,
+   "small_len": 22872,
+   "big_len": 59124
+  },
+  {
+   "small": "CNTS-00047818451",
+   "small_title": "(륙젼쇼셜)흥부젼",
+   "big": "CNTS-00047818449",
+   "big_title": "흥부젼",
+   "share": 0.047,
+   "small_len": 18700,
+   "big_len": 34921
+  },
+  {
+   "small": "CNTS-00047818583",
+   "small_title": "쟝학사뎐",
+   "big": "CNTS-00047818464",
+   "big_title": "완월루",
+   "share": 0.045,
+   "small_len": 29408,
+   "big_len": 30892
+  },
+  {
+   "small": "CNTS-00047818702",
+   "small_title": "쟝비마쵸실긔",
+   "big": "CNTS-00047818213",
+   "big_title": "(고대소설)삼국대젼",
+   "share": 0.044,
+   "small_len": 54521,
+   "big_len": 63339
+  },
+  {
+   "small": "CNTS-00047818410",
+   "small_title": "(懸吐)漢文春香傳",
+   "big": "CNTS-00047818529",
+   "big_title": "(漢文懸吐)淑香傳",
+   "share": 0.035,
+   "small_len": 4479,
+   "big_len": 11444
+  },
+  {
+   "small": "CNTS-00047818620",
+   "small_title": "(戀愛小說)사랑의 한",
+   "big": "CNTS-00047818522",
+   "big_title": "사랑의 꿈",
+   "share": 0.034,
+   "small_len": 21322,
+   "big_len": 24337
+  },
+  {
+   "small": "CNTS-00047818167",
+   "small_title": "금산사몽유록",
+   "big": "CNTS-00047818176",
+   "big_title": "별삼셜긔",
+   "share": 0.031,
+   "small_len": 23605,
+   "big_len": 25016
+  },
+  {
+   "small": "CNTS-00047818947",
+   "small_title": "(悔心曲)老處女의 秘密",
+   "big": "CNTS-00047818925",
+   "big_title": "(교졍)졔마무젼",
+   "share": 0.029,
+   "small_len": 23203,
+   "big_len": 33590
+  },
+  {
+   "small": "CNTS-00047819000",
+   "small_title": "(신번)쇼대셩젼",
+   "big": "CNTS-00047818222",
+   "big_title": "(개졍)소대셩젼",
+   "share": 0.028,
+   "small_len": 19147,
+   "big_len": 49238
+  },
+  {
+   "small": "CNTS-00047818243",
+   "small_title": "(초한건곤)장자방실긔",
+   "big": "CNTS-00047818548",
+   "big_title": "(초한풍진)홍문연",
+   "share": 0.027,
+   "small_len": 37750,
+   "big_len": 52191
+  },
+  {
+   "small": "CNTS-00047818270",
+   "small_title": "(고대명장)관운장실긔",
+   "big": "CNTS-00047818213",
+   "big_title": "(고대소설)삼국대젼",
+   "share": 0.026,
+   "small_len": 46618,
+   "big_len": 63339
+  },
+  {
+   "small": "CNTS-00047818417",
+   "small_title": "(독행쳔리)오관참장긔",
+   "big": "CNTS-00047818202",
+   "big_title": "(무쌍언문)삼국지",
+   "share": 0.026,
+   "small_len": 26078,
+   "big_len": 113124
+  },
+  {
+   "small": "CNTS-00047818466",
+   "small_title": "슈일롱",
+   "big": "CNTS-00047818642",
+   "big_title": "신소셜 목단화",
+   "share": 0.026,
+   "small_len": 22872,
+   "big_len": 48770
+  },
+  {
+   "small": "CNTS-00047818313",
+   "small_title": "(윤리소설)광한루",
+   "big": "CNTS-00047818238",
+   "big_title": "(특별)무쌍츈향젼",
+   "share": 0.025,
+   "small_len": 35224,
+   "big_len": 82870
+  },
+  {
+   "small": "CNTS-00047818283",
+   "small_title": "(만고충의)벽셩션",
+   "big": "CNTS-00047818580",
+   "big_title": "옥년몽",
+   "share": 0.024,
+   "small_len": 66639,
+   "big_len": 76826
+  },
+  {
+   "small": "CNTS-00047818283",
+   "small_title": "(만고충의)벽셩션",
+   "big": "CNTS-00047818576",
+   "big_title": "옥년몽",
+   "share": 0.021,
+   "small_len": 66639,
+   "big_len": 91611
+  },
+  {
+   "small": "CNTS-00047818270",
+   "small_title": "(고대명장)관운장실긔",
+   "big": "CNTS-00047818702",
+   "big_title": "쟝비마쵸실긔",
+   "share": 0.021,
+   "small_len": 46618,
+   "big_len": 54521
+  }
+ ],
+ "quantiles": {
+  "0.5": 0.0001,
+  "0.9": 0.001,
+  "0.99": 0.0036,
+  "0.995": 0.0049,
+  "0.998": 0.0113
+ }
+}
