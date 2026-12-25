@@ -369,3 +369,5 @@
 | 12-25 17:13 | 시작 | start (try 1): SLM_OFFLOAD=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A3-r64 |
 | 12-25 17:25 | 요청 | oj-o |
 | 12-25 17:28 | 요청 | 로그인, 공개 저장소 |
+| 12-25 19:00 | 설계 | 현재까지의 연구를 GitHub 공개 저장소(oj-o/ddakjibon-research)에 푸시. PDF는 이력에서도 뺌. 비밀값은 저장소 밖 마스크 파일에서 읽게 바꿈. 이후 진행은 판정마다 로그 커밋으로 푸시 |
+| 12-25 19:50 | 설계 | ⑪ E단계 성능평가를 설계해 대기열에 넣음(연구용 판 바로 뒤): release·small·zero, E1~E8. 선별 시험의 천장(repair 1.0)과 둔감(T3·T4) 문제를 풀 시험을 포함. 이후 연구 후보 F1~F5 기록 |

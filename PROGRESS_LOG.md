@@ -20,3 +20,12 @@
   - ok scripts/slm_select.py X-R3pua 
   - ok scripts/slm_unskip.py A3-r64 
 - 바뀐 파일: 8개
+
+## 2026-12-25 19:49
+
+- 실행 중: `scripts/slm_select.py A3-r64 `
+- 최근 완료:
+  - ok scripts/slm_loser.py 
+  - ok scripts/slm_select.py X-R3pua 
+  - ok scripts/slm_unskip.py A3-r64 
+- 바뀐 파일: 5개
