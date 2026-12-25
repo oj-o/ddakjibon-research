@@ -1,6 +1,6 @@
 """Study ⑪, stage E: the performance evaluation of the release SLM (EXPERIMENT_SLM.md §10).
 
-    slm_eval.py MODEL        MODEL: release (the release adapter), small (the best 2.1B fold-0 seed of the A4 runner-up),
+    slm_eval.py MODEL        MODEL: release (the release adapter), small (the best 2.1B Kanana fold-0 run of stage A, same representation),
                              zero (the release's base model with its own tokenizer and no training)
 
 On study ⑥'s fold-0 test books (63) it runs, per model, and saves each test as it ends (data/slm/eval/<MODEL>.json; done tests are skipped):
@@ -34,8 +34,8 @@ def load(which):
         m = sd.model("slm"); return m, next(r for r in rows() if r["key"] == card["source_run"]), f"release ({card['source_run']})"
     if which == "zero":
         m = sd.model("base"); return m, None, f"{card['config']['model']}, R1, untrained"        # a fresh LoRA has b = 0: the base model itself
-    small = [r for r in rows() if r.get("status") == "done" and r["key"].startswith("A4-top2") and r.get("config", {}).get("fold", 0) == 0]
-    small += [r for r in rows() if r.get("status") == "done" and r["key"] == "A2-kanana-base"]
+    small = [r for r in rows() if r.get("status") == "done" and r["config"]["model"].startswith("kanana-2.1b") and r["stage"] in ("A1", "A2", "A3", "A4", "A4old")
+             and r["config"].get("fold", 0) == 0 and r["config"].get("rep") == card["config"]["rep"]]       # the best 2.1B Kanana run of stage A with the release's representation
     best = min(small, key=lambda r: r["bpc_mean"]); cfg = dict(best["config"]); m = ss.Slm(cfg); m.adapt()
     state = torch.load(Path("runs/slm") / f"{best['key']}.pt", map_location="cpu", weights_only=False); state.pop("_extra", None); names = dict(m.net.named_parameters())
     with torch.no_grad():

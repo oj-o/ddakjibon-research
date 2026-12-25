@@ -131,22 +131,48 @@
  },
  "A3": {
   "status": "decided",
-  "winner": "A2-kanana8b",
+  "winner": "A3-r64",
   "config": {
    "model": "kanana-8b-instruct",
    "rep": "R3",
-   "r": 16,
+   "r": 64,
    "emb": false,
    "seed": 1
   },
-  "bpc": 3.3994,
+  "bpc": 3.3766,
   "skipped": {
-   "A3-r64": "skipped: memory",
    "A3-r64emb": "skipped: memory"
   },
-  "duels": [],
+  "duels": [
+   {
+    "champion": "A2-kanana8b",
+    "candidate": "A3-r64",
+    "bpc": [
+     3.3994,
+     3.3766
+    ],
+    "gain": 0.0228,
+    "ci": [
+     0.0179,
+     0.0273
+    ],
+    "winner": "A3-r64",
+    "by": "BPC"
+   }
+  ],
   "reference": {},
   "top2": [
+   {
+    "key": "A3-r64",
+    "config": {
+     "model": "kanana-8b-instruct",
+     "rep": "R3",
+     "r": 64,
+     "emb": false,
+     "seed": 1
+    },
+    "bpc": 3.3766
+   },
    {
     "key": "A2-kanana8b",
     "config": {
@@ -157,64 +183,15 @@
      "seed": 1
     },
     "bpc": 3.3994
-   },
-   {
-    "key": "A2-kanana-base",
-    "config": {
-     "model": "kanana-2.1b-base",
-     "rep": "R3",
-     "r": 16,
-     "emb": false,
-     "seed": 1
-    },
-    "bpc": 3.5662
    }
   ],
   "top2_rule": "A3의 승자 + 나머지 A1~A3 설정 가운데 평균 BPC가 가장 낮은 것"
  },
  "A4": {
-  "status": "decided",
-  "winner": "A2-kanana8b (시드 3개)",
-  "config": {
-   "model": "kanana-8b-instruct",
-   "rep": "R3",
-   "r": 16,
-   "emb": false,
-   "seed": 1
-  },
-  "bpc": 3.4017,
-  "seed_bpc": {
-   "A2-kanana8b (시드 3개)": [
-    3.3994,
-    3.4157,
-    3.3899
-   ],
-   "A2-kanana-base (시드 3개)": [
-    3.5662,
-    3.5526,
-    3.5663
-   ]
-  },
-  "seed_sd": {
-   "A2-kanana8b (시드 3개)": 0.013,
-   "A2-kanana-base (시드 3개)": 0.0079
-  },
-  "duels": [
-   {
-    "champion": "A2-kanana8b (시드 3개)",
-    "candidate": "A2-kanana-base (시드 3개)",
-    "bpc": [
-     3.4017,
-     3.5617
-    ],
-    "gain": -0.16,
-    "ci": [
-     -0.1661,
-     -0.1542
-    ],
-    "winner": "A2-kanana8b (시드 3개)",
-    "by": "BPC"
-   }
+  "status": "waiting",
+  "missing": [
+   "A4-top1-s2",
+   "A4-top1-s3"
   ]
  },
  "rows": {
@@ -393,18 +370,6 @@
    "seconds": 11684,
    "warning": null
   },
-  "A3-r64": {
-   "status": "skipped: memory",
-   "config": {
-    "model": "kanana-8b-instruct",
-    "rep": "R3",
-    "r": 64,
-    "emb": false,
-    "seed": 1
-   },
-   "note": "no micro-batch size fits: [(4, 'OOM'), (8, 19.45), (16, 18.64)]",
-   "peak_gb": 18.64
-  },
   "A3-r64emb": {
    "status": "skipped: memory",
    "config": {
@@ -417,7 +382,7 @@
    "note": "no micro-batch size fits: [(4, 'OOM'), (8, 'OOM'), (16, 'OOM')]",
    "peak_gb": 19.94
   },
-  "A4-top1-s2": {
+  "A4-top2-s2": {
    "status": "done",
    "config": {
     "model": "kanana-8b-instruct",
@@ -442,7 +407,7 @@
    "seconds": 13229,
    "warning": null
   },
-  "A4-top1-s3": {
+  "A4-top2-s3": {
    "status": "done",
    "config": {
     "model": "kanana-8b-instruct",
@@ -467,7 +432,7 @@
    "seconds": 10164,
    "warning": null
   },
-  "A4-top2-s2": {
+  "A4old-top2-s2": {
    "status": "done",
    "config": {
     "model": "kanana-2.1b-base",
@@ -492,7 +457,7 @@
    "seconds": 3296,
    "warning": null
   },
-  "A4-top2-s3": {
+  "A4old-top2-s3": {
    "status": "done",
    "config": {
     "model": "kanana-2.1b-base",
@@ -515,6 +480,57 @@
    "size": 2088644096,
    "peak_gb": 15.2,
    "seconds": 2998,
+   "warning": null
+  },
+  "X-R3pua": {
+   "status": "done",
+   "config": {
+    "model": "kanana-2.1b-instruct",
+    "rep": "R3",
+    "r": 16,
+    "emb": false,
+    "seed": 1,
+    "new": "pua"
+   },
+   "bpc_mean": 3.6079,
+   "follow": 0.5667,
+   "t3": 0.9117,
+   "t4": 0.9583,
+   "repair": 1.0,
+   "copied": 0.0,
+   "best_step": 2775,
+   "steps": 4443,
+   "tokens_per_char": 0.9833,
+   "new_tokens": 626,
+   "trainable": 24124928,
+   "size": 2088106496,
+   "peak_gb": 15.18,
+   "seconds": 3626,
+   "warning": null
+  },
+  "A3-r64": {
+   "status": "done",
+   "config": {
+    "model": "kanana-8b-instruct",
+    "rep": "R3",
+    "r": 64,
+    "emb": false,
+    "seed": 1
+   },
+   "bpc_mean": 3.3766,
+   "follow": 0.6467,
+   "t3": 0.9083,
+   "t4": 0.9667,
+   "repair": 1.0,
+   "copied": 0.0,
+   "best_step": 1530,
+   "steps": 4083,
+   "tokens_per_char": 0.9036,
+   "new_tokens": 929,
+   "trainable": 175382528,
+   "size": 8037896192,
+   "peak_gb": 18.65,
+   "seconds": 11233,
    "warning": null
   }
  }

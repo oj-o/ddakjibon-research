@@ -1,5 +1,5 @@
 {
- "made": "12-25 19:49",
+ "made": "12-25 20:24",
  "events": [
   {
    "t": "12-15 21:00",
@@ -1866,6 +1866,60 @@
    "ts": 1798195800.0,
    "kind": "설계",
    "text": "⑪ E단계 성능평가를 설계해 대기열에 넣음(연구용 판 바로 뒤): release·small·zero, E1~E8. 선별 시험의 천장(repair 1.0)과 둔감(T3·T4) 문제를 풀 시험을 포함. 이후 연구 후보 F1~F5 기록"
+  },
+  {
+   "t": "12-25 20:20",
+   "ts": 1798197600.0,
+   "kind": "완료",
+   "text": "done: SLM_OFFLOAD=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A3-r64"
+  },
+  {
+   "t": "12-25 20:20",
+   "ts": 1798197600.0,
+   "kind": "시작",
+   "text": "start (try 1): scripts/slm_decide.py"
+  },
+  {
+   "t": "12-25 20:20",
+   "ts": 1798197600.0,
+   "kind": "완료",
+   "text": "done: scripts/slm_decide.py"
+  },
+  {
+   "t": "12-25 20:20",
+   "ts": 1798197600.0,
+   "kind": "시작",
+   "text": "start (try 1): scripts/slm_release.py"
+  },
+  {
+   "t": "12-25 20:20",
+   "ts": 1798197600.0,
+   "kind": "실패",
+   "text": "FAILED (try 1, exit 1): scripts/slm_release.py"
+  },
+  {
+   "t": "12-25 20:20",
+   "ts": 1798197600.0,
+   "kind": "판정",
+   "text": "⑪ A3 재판정: 8B r=64가 r=16보다 BPC 0.0228 [0.018, 0.027] 낮아 승자. A4가 옛 설정의 것이 되어 연구용 판을 멈춤"
+  },
+  {
+   "t": "12-25 20:22",
+   "ts": 1798197720.0,
+   "kind": "시작",
+   "text": "passed over by control: scripts/slm_release.py"
+  },
+  {
+   "t": "12-25 20:22",
+   "ts": 1798197720.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_OFFLOAD=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A4-top1-s2"
+  },
+  {
+   "t": "12-25 20:25",
+   "ts": 1798197900.0,
+   "kind": "결정",
+   "text": "⑪ A4 다시: 옛 8B r=16 시드 실행은 새 A4-top2와 같은 설정이라 이름만 바꿔 재사용. 8B r=64 시드 2·3만 새로 돌림(약 6시간). B단계도 Adam 상태 CPU"
   }
  ],
  "stages": [
@@ -2547,10 +2601,10 @@
    "why": ""
   }
  ],
- "busy_share": 0.492,
- "span_hours": 170.8,
+ "busy_share": 0.491,
+ "span_hours": 171.4,
  "busy_hours": 84.1,
- "failures": 29,
+ "failures": 30,
  "plan": [
   {
    "stage": "4. 신경망 학습 (분류와 대조학습)",
@@ -2658,6 +2712,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798195766.560347,
+ "now": 1798197866.883328,
  "running": []
 }

@@ -29,3 +29,12 @@
   - ok scripts/slm_select.py X-R3pua 
   - ok scripts/slm_unskip.py A3-r64 
 - 바뀐 파일: 5개
+
+## 2026-12-25 20:24
+
+- 실행 중: `scripts/slm_select.py A4-top1-s2 `
+- 최근 완료:
+  - ok SLM_OFFLOAD=1 scripts/slm_select.py A3-r64 
+  - ok scripts/slm_decide.py 
+  - skipped scripts/slm_release.py 
+- 바뀐 파일: 8개
