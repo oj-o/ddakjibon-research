@@ -8,7 +8,9 @@ OUT = Path("data/timeline"); STATE = Path.home() / ".local/state/job-monitor"; K
 MINE = ("dh-", "genre-", "br-", "nv-", "add-", "open-")       # stages of this study on the shared GPU and CPU
 PLAN = {"genre-1-qwen": 180, "genre-2-gemma": 200, "genre-3-gemma": 35, "genre-4-qwen": 35, "dh-5-people-gemma": 210, "dh-6-people-qwen": 210, "dh-4-neural": 115}   # first estimates (dh_eta.py, 12-18)
 # the media-art work (from 2026-12-21 21:50) is a separate project: its requests are kept out of the research timeline
-ART = re.compile(r"미디어아트|음향|쉐이더|셰이더|푸시|커밋|untit|연구 패키지|^1번 완료$|^구현$|연구와 별개로")
+ART = re.compile(r"미디어아트|음향|쉐이더|셰이더|untit|연구 패키지|^1번 완료$|^구현$|연구와 별개로")
+ART_GIT = re.compile(r"푸시|커밋")          # push/commit requests were media-art ones only until 12-23; from 12-25 they are the research's GitHub requests
+ART_GIT_UNTIL = "2026-12-23"
 fmt = lambda t: dt.datetime.fromtimestamp(t, KST).strftime("%m-%d %H:%M")
 parse = lambda s: dt.datetime.strptime(s, "%Y-%m-%d %H:%M").replace(tzinfo=KST).timestamp()
 
@@ -21,7 +23,7 @@ def requests():
             except ValueError: continue
             if r.get("type") != "user" or r.get("isMeta") or r.get("toolUseResult"): continue
             c = r.get("message", {}).get("content"); t = c if isinstance(c, str) else " ".join(x.get("text", "") for x in c if isinstance(x, dict) and x.get("type") == "text") if isinstance(c, list) else ""
-            if t and not t.startswith(("<", "This session is being continued", "[Request interrupted")) and r.get("timestamp") and not ART.search(t):
+            if t and not t.startswith(("<", "This session is being continued", "[Request interrupted")) and r.get("timestamp") and not ART.search(t) and not (ART_GIT.search(t) and r["timestamp"][:10] < ART_GIT_UNTIL):
                 out.append((dt.datetime.fromisoformat(r["timestamp"].replace("Z", "+00:00")).timestamp(), "요청", mask(re.sub(r"\s+", " ", t))[:140]))
     return out
 

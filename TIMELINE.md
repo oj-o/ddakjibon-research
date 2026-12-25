@@ -362,14 +362,18 @@
 | 12-25 16:20 | 설계 | ⑪ 8B에서 메모리로 건너뛴 A3(r=64)를 Adam 상태를 CPU에 두어 다시 돌림; 임베딩 전체 학습은 8B에서 불가로 적고 2.1B에서 따로 잼; B단계(겹 2·3 × 시드 3) 대기열에 넣음 |
 | 12-25 16:30 | 판정 | ⑪ A4 시드 판정: Kanana-8B(R3, r=16)가 시드 3개 평균 BPC 3.402(표준편차 0.013)로 2.1B 바탕(3.562)보다 0.160 낮음 [0.154, 0.166] — 방법 선정의 잠정 승자. A3 r=64 재실행 결과로 확정 |
 | 12-25 16:40 | 설계 | ⑪ 연구 기록을 구글 드라이브에 날짜별로 남김: 연구노트 시트(계속 갱신), 날짜 폴더(연구노트·분석자료·문서) |
+| 12-25 17:01 | 요청 | slm 완료되면 github에 푸시/커밋, 웹 페이지에서 실행할 수 있도록 |
 | 12-25 17:10 | 설계 | ⑪ 제어 페이지에 'SLM 실행' 추가: 이야기 잇기·인물관계 판독·관계 종류. GPU 학습이 없을 때만 켜지고, 켜 있는 동안 GPU 대기열을 쉬게 함. 시험은 Qwen-0.6B로 함 |
 | 12-25 17:13 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py X-R3pua |
 | 12-25 17:13 | 시작 | start (try 1): scripts/slm_unskip.py A3-r64 |
 | 12-25 17:13 | 완료 | done: scripts/slm_unskip.py A3-r64 |
 | 12-25 17:13 | 시작 | start (try 1): SLM_OFFLOAD=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A3-r64 |
 | 12-25 17:25 | 요청 | oj-o |
+| 12-25 17:27 | 요청 | GitHub.com/oj-o 에 푸시 |
 | 12-25 17:28 | 요청 | 로그인, 공개 저장소 |
+| 12-25 18:56 | 요청 | 현재까지 상황 먼저 푸시, 과정은 로그로 |
 | 12-25 19:00 | 설계 | 현재까지의 연구를 GitHub 공개 저장소(oj-o/ddakjibon-research)에 푸시. PDF는 이력에서도 뺌. 비밀값은 저장소 밖 마스크 파일에서 읽게 바꿈. 이후 진행은 판정마다 로그 커밋으로 푸시 |
+| 12-25 19:39 | 요청 | 계속 진행, 판정 나오면 푸시, slm 성능평가 실시, 추가 문제점/의문점 등 연속적으로 연구 시행, 본 연구가 끝나더라도 이후 연구 계속 진행 |
 | 12-25 19:50 | 설계 | ⑪ E단계 성능평가를 설계해 대기열에 넣음(연구용 판 바로 뒤): release·small·zero, E1~E8. 선별 시험의 천장(repair 1.0)과 둔감(T3·T4) 문제를 풀 시험을 포함. 이후 연구 후보 F1~F5 기록 |
 | 12-25 20:20 | 완료 | done: SLM_OFFLOAD=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py A3-r64 |
 | 12-25 20:20 | 시작 | start (try 1): scripts/slm_decide.py |
