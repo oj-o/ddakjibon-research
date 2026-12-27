@@ -1,5 +1,5 @@
 {
- "made": "12-27 21:05",
+ "made": "12-27 22:05",
  "events": [
   {
    "t": "12-15 21:00",
@@ -2418,6 +2418,54 @@
    "ts": 1798373100.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONPATH=scripts scripts/slm_fix.py report"
+  },
+  {
+   "t": "12-27 21:06",
+   "ts": 1798373160.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_fix.py report"
+  },
+  {
+   "t": "12-27 21:06",
+   "ts": 1798373160.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_PREFILL=1 SLM_TAG=-prefill SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma"
+  },
+  {
+   "t": "12-27 21:07",
+   "ts": 1798373220.0,
+   "kind": "판정",
+   "text": "⑪ F2 교정 제안: 8B가 위치를 알 때 96.4% 바로 고침, 3-gram보다 +1.3%p [0.1, 2.7] — 기준은 겨우 넘음. 2.1B는 3-gram과 같음. 자동 교정 net 0.31이나 3-gram이 더 나음(덜 망침). 병목은 찾기(상위 3 적중 0.44)"
+  },
+  {
+   "t": "12-27 21:23",
+   "ts": 1798374180.0,
+   "kind": "완료",
+   "text": "done: SLM_PREFILL=1 SLM_TAG=-prefill SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma"
+  },
+  {
+   "t": "12-27 21:23",
+   "ts": 1798374180.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_PREFILL=1 SLM_TAG=-prefill SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen"
+  },
+  {
+   "t": "12-27 21:38",
+   "ts": 1798375080.0,
+   "kind": "완료",
+   "text": "done: SLM_PREFILL=1 SLM_TAG=-prefill SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen"
+  },
+  {
+   "t": "12-27 21:38",
+   "ts": 1798375080.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_EPOCHS=6 SLM_TAG=-ep6 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma"
+  },
+  {
+   "t": "12-27 22:03",
+   "ts": 1798376628.204,
+   "kind": "요청",
+   "text": "각 연구 선행연구 분석"
   }
  ],
  "stages": [
@@ -3099,8 +3147,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.382,
- "span_hours": 220.0,
+ "busy_share": 0.38,
+ "span_hours": 221.0,
  "busy_hours": 84.1,
  "failures": 30,
  "plan": [
@@ -3159,7 +3207,7 @@
   "12-23": 3,
   "12-24": 14,
   "12-25": 14,
-  "12-27": 2
+  "12-27": 3
  },
  "work": [
   [
@@ -3211,6 +3259,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798373156.9512768,
+ "now": 1798376758.324109,
  "running": []
 }

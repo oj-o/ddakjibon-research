@@ -73,3 +73,12 @@
   - ok PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_fix.py small 
   - ok PYTHONPATH=scripts scripts/slm_fix.py report 
 - 바뀐 파일: 9개
+
+## 2026-12-27 22:12
+
+- 실행 중: `scripts/slm_distill.py Ca-sft-slm-qwen `
+- 최근 완료:
+  - ok SLM_PREFILL=1 SLM_TAG=-prefill SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Ca-sft-slm-gemma 
+  - ok SLM_PREFILL=1 SLM_TAG=-prefill SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Ca-sft-slm-qwen 
+  - ok SLM_EPOCHS=6 SLM_TAG=-ep6 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Ca-sft-slm-gemma 
+- 바뀐 파일: 6개
