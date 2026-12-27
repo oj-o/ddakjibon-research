@@ -28,6 +28,10 @@ HEAD_A = ("다음은 1910~30년대 한국에서 나온 책 한 권의 앞부분�
 ARMS = {"Cb-zero-slm": ("b", "slm", None), "Cb-zero-base": ("b", "base", None), "Cb-sft-slm": ("b", "slm", "agreed"), "Cb-sft-base": ("b", "base", "agreed"),
         "Ca-zero-slm": ("a", "slm", None), "Ca-sft-slm-gemma": ("a", "slm", "gemma"), "Ca-sft-slm-qwen": ("a", "slm", "qwen"), "Ca-sft-base-gemma": ("a", "base", "gemma")}
 SFT = dict(lr=1e-4, epochs=2, accum=8, warmup=10)       # fixed before the runs; no validation split (the test books are never seen)
+# follow-up F5 (12-27, EXPERIMENT_SLM.md §15): SLM_EPOCHS changes the SFT epochs; SLM_PREFILL=1 loads the arm's saved SFT parts instead of training and
+# starts every C-a answer with PREFILL (the greedy path otherwise closes the people list at once); SLM_TAG is added to the run key
+SFT["epochs"] = int(os.environ.get("SLM_EPOCHS", SFT["epochs"])); PREFILL_ON = os.environ.get("SLM_PREFILL") == "1"; TAG = os.environ.get("SLM_TAG", "")
+PREFILL = '{"people":[{"name":"'
 LIMIT = 20e9
 
 
@@ -205,23 +209,28 @@ def clean(o):
 def run(arm):
     import torch
     done = {json.loads(l)["key"] for l in RUNS.open()} if RUNS.exists() else set()
-    if arm in done: print(arm, "already done"); return
+    if arm + TAG in done: print(arm + TAG, "already done"); return
     task, which, teacher = ARMS[arm]; began = time.time(); log = lambda s: print(time.strftime("%T"), s, flush=True)
     torch.cuda.set_per_process_memory_fraction(min(1., LIMIT / torch.cuda.get_device_properties(0).total_memory)); torch.manual_seed(1)
     books, items, flat = load(); train_b = [b for b in books if b["fold"] != 0]; test_b = [b for b in books if b["fold"] == 0]
     train_i = [it for it in items if it["fold"] != 0]; test_i = [it for it in items if it["fold"] == 0]
     if SMOKE: train_b, test_b, train_i, test_i = train_b[:SMOKE], test_b[:SMOKE], train_i[:SMOKE * 4], test_i[:SMOKE * 4]
-    m = model(which); m.arm = arm; torch.cuda.reset_peak_memory_stats(); row = dict(key=arm, task=task, model=which, teacher=teacher, setting=m.setting)
+    m = model(which); m.arm = arm; torch.cuda.reset_peak_memory_stats(); row = dict(key=arm + TAG, task=task, model=which, teacher=teacher, setting=m.setting)
     log(f"{arm} {m.setting}")
     try:
-        if teacher:
+        if teacher and PREFILL_ON:
+            src = Path("runs/slm/distill" + ("" if REL.name == "release" else "_" + REL.name)) / f"{arm}.pt"; state = torch.load(src, map_location="cpu"); names = dict(m.net.named_parameters())
+            with torch.no_grad():
+                for n, v in state.items(): names[n].copy_(v.to(names[n].device, names[n].dtype))
+            row["loaded"] = str(src); row["prefill"] = PREFILL
+        elif teacher:
             if task == "b": pairs = [(m.rep.encode(ASK_B.format(p=it["slm_passage"], a=it["a_slm"], b=it["b_slm"])), m.rep.encode(it["gold"])) for it in train_i]
             else: pairs = [(m.rep.encode(HEAD_A.format(b["slm_text"])), m.rep.encode(target(b[f"label_{teacher}"]))) for b in train_b]
             row["prompt_tokens_max"] = max(len(h) for h, _ in pairs); row["answer_tokens_mean"] = round(float(np.mean([len(a) for _, a in pairs])), 1)
             row["sft"] = sft(m, pairs, log)
             if not SMOKE:                 # the trained parts, for the web page (slm_serve.py) and later reuse; runs/ is not in git
                 keep = Path("runs/slm/distill" + ("" if REL.name == "release" else "_" + REL.name)); keep.mkdir(parents=True, exist_ok=True)
-                torch.save({n: q.detach().cpu() for n, q in m.net.named_parameters() if q.requires_grad}, keep / f"{arm}.pt"); row["saved"] = str(keep / f"{arm}.pt")
+                torch.save({n: q.detach().cpu() for n, q in m.net.named_parameters() if q.requires_grad}, keep / f"{arm}{TAG}.pt"); row["saved"] = str(keep / f"{arm}{TAG}.pt")
         if task == "b":
             ans = []
             for k, it in enumerate(test_i):
@@ -234,9 +243,9 @@ def run(arm):
         else:
             outs = []
             for k, b in enumerate(test_b):
-                x = torch.tensor([m.rep.encode(HEAD_A.format(b["slm_text"]))], device="cuda")
+                x = torch.tensor([m.rep.encode(HEAD_A.format(b["slm_text"]) + (PREFILL if PREFILL_ON else ""))], device="cuda")
                 with torch.inference_mode(): y = m.net.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=1500, do_sample=False, pad_token_id=m.tok.eos_token_id)
-                reply = m.rep.decode(y[0, x.shape[1]:].tolist()); o = parse(reply); outs.append(dict(doc=b["doc"], reply=reply, parsed=o is not None, output=o))
+                reply = (PREFILL if PREFILL_ON else "") + m.rep.decode(y[0, x.shape[1]:].tolist()); o = parse(reply); outs.append(dict(doc=b["doc"], reply=reply, parsed=o is not None, output=o))
                 progress(f"{arm} 판독", k + 1, len(test_b))
             chk = strict([o["output"] if o["parsed"] else {} for o in outs]); res = {}
             for t in ("gemma", "qwen"):

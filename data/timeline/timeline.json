@@ -1,5 +1,5 @@
 {
- "made": "12-27 20:55",
+ "made": "12-27 21:05",
  "events": [
   {
    "t": "12-15 21:00",
@@ -2376,6 +2376,48 @@
    "ts": 1798372260.0,
    "kind": "시작",
    "text": "start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-sft-base"
+  },
+  {
+   "t": "12-27 21:00",
+   "ts": 1798372800.0,
+   "kind": "판정",
+   "text": "⑪ C단계 판정: 열린 판독(C-a)은 2.1B에서도 기준에 크게 못 미침(이름 Jaccard 최고 0.17 대 0.48, 관계 거의 0). 관계 F1 기준이 빈 답에 점수를 주는 결함 발견, 관계 있는 책에서 재계산. 관계 분류(C-b)는 SFT로 0.69~0.78이나 딱지본 적응의 덤은 미확인"
+  },
+  {
+   "t": "12-27 21:01",
+   "ts": 1798372860.0,
+   "kind": "완료",
+   "text": "done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-sft-base"
+  },
+  {
+   "t": "12-27 21:01",
+   "ts": 1798372860.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_fix.py release"
+  },
+  {
+   "t": "12-27 21:03",
+   "ts": 1798372980.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_fix.py release"
+  },
+  {
+   "t": "12-27 21:03",
+   "ts": 1798372980.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_fix.py small"
+  },
+  {
+   "t": "12-27 21:05",
+   "ts": 1798373100.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_fix.py small"
+  },
+  {
+   "t": "12-27 21:05",
+   "ts": 1798373100.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_fix.py report"
   }
  ],
  "stages": [
@@ -3058,7 +3100,7 @@
   }
  ],
  "busy_share": 0.382,
- "span_hours": 219.9,
+ "span_hours": 220.0,
  "busy_hours": 84.1,
  "failures": 30,
  "plan": [
@@ -3169,6 +3211,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798372556.7235758,
+ "now": 1798373156.9512768,
  "running": []
 }

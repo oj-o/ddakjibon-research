@@ -64,3 +64,12 @@
   - ok SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Cb-sft-slm 
   - ok SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Cb-sft-base 
 - 바뀐 파일: 10개
+
+## 2026-12-27 21:08
+
+- 실행 중: `scripts/slm_distill.py Ca-sft-slm-gemma `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_fix.py release 
+  - ok PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_fix.py small 
+  - ok PYTHONPATH=scripts scripts/slm_fix.py report 
+- 바뀐 파일: 9개
