@@ -55,3 +55,12 @@
   - ok scripts/slm_select.py X-base-r64 
   - ok scripts/slm_select.py X-base-r64emb 
 - 바뀐 파일: 7개
+
+## 2026-12-27 21:03
+
+- 실행 중: `scripts/slm_fix.py release `
+- 최근 완료:
+  - ok SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Cb-zero-base 
+  - ok SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Cb-sft-slm 
+  - ok SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Cb-sft-base 
+- 바뀐 파일: 10개

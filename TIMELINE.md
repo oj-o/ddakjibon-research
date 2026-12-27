@@ -1,10 +1,10 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 12-27 19:15 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 12-27 20:55 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 218.2시간 가운데 계산이 돈 시간은 84.1시간(38%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 219.9시간 가운데 계산이 돈 시간은 84.1시간(38%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
 - 실패와 문제는 30건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
@@ -391,6 +391,7 @@
 | 12-26 02:35 | 시작 | start (try 1): scripts/slm_decide.py |
 | 12-26 02:35 | 완료 | done: scripts/slm_decide.py |
 | 12-26 02:35 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_loser.py |
+| 12-26 02:35 | 판정 | ⑪ A4 판정: r=64 대 r=16 시드 3개 평균 BPC 3.3845 대 3.4017, 차 0.0172 < 0.02 → 비김, 더 싼 r=16(8B) 채택. 공개판 A4-top2-s3 (BPC 3.3899) |
 | 12-26 02:40 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_loser.py |
 | 12-26 02:40 | 시작 | start (try 1): scripts/slm_release.py |
 | 12-26 02:40 | 완료 | done: scripts/slm_release.py |
@@ -403,6 +404,7 @@
 | 12-26 04:20 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_eval_report.py |
 | 12-26 04:20 | 완료 | done: PYTHONPATH=scripts scripts/slm_eval_report.py |
 | 12-26 04:20 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-slm |
+| 12-26 04:20 | 판정 | ⑪ E 성능평가: 적응 이득 BPC −1.77, 암기 흔적 없음, 오류 찾기 AUC 0.943(3-gram보다 +0.011), 생성은 실제 글과 구별됨(판별 AUC 0.875) |
 | 12-26 04:28 | 완료 | done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-slm |
 | 12-26 04:28 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-base |
 | 12-26 04:38 | 완료 | done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-base |
@@ -419,6 +421,7 @@
 | 12-26 05:55 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-base-gemma |
 | 12-26 05:55 | 완료 | done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-base-gemma |
 | 12-26 05:55 | 시작 | start (try 1): SLM_OFFLOAD=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py B-f1-s1 |
+| 12-26 05:55 | 판정 | ⑪ C단계(8B): 관계 분류 SFT 0.778 대 바탕 0.722(구간 겹침). SFT 없는 적응 모델은 0.076으로 지시 따르기 붕괴. 열린 판독 SFT 3개는 메모리 초과로 건너뜀 |
 | 12-26 09:01 | 완료 | done: SLM_OFFLOAD=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py B-f1-s1 |
 | 12-26 09:01 | 시작 | start (try 1): SLM_OFFLOAD=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py B-f1-s2 |
 | 12-26 12:07 | 완료 | done: SLM_OFFLOAD=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py B-f1-s2 |
@@ -434,3 +437,22 @@
 | 12-26 23:55 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py X-base-r64 |
 | 12-26 23:55 | 시작 | start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py X-base-r64emb |
 | 12-27 00:49 | 완료 | done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py X-base-r64emb |
+| 12-27 00:49 | 판정 | ⑪ B단계 세 겹 평균 BPC 3.402·3.485·3.272(시드 차 0.01, 겹 차 0.2). X: 2.1B r=64 3.517, r=64+임베딩 3.505 — 용량보다 크기가 효과 큼 |
+| 12-27 19:21 | 요청 | 현 상황 보고 |
+| 12-27 19:30 | 요청 | 계속 진행, 판정 나오면 푸시 |
+| 12-27 19:31 | 시작 | start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-zero-slm |
+| 12-27 19:31 | 결정 | ⑪ C단계를 2.1B로 다시 실행(§9 메모리 규칙), 8개 팔 대기열 투입 |
+| 12-27 19:54 | 완료 | done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-zero-slm |
+| 12-27 19:54 | 시작 | start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma |
+| 12-27 20:02 | 완료 | done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma |
+| 12-27 20:02 | 시작 | start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen |
+| 12-27 20:18 | 완료 | done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen |
+| 12-27 20:18 | 시작 | start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-base-gemma |
+| 12-27 20:36 | 완료 | done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-base-gemma |
+| 12-27 20:36 | 시작 | start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-slm |
+| 12-27 20:39 | 완료 | done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-slm |
+| 12-27 20:39 | 시작 | start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-base |
+| 12-27 20:42 | 완료 | done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-base |
+| 12-27 20:42 | 시작 | start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-sft-slm |
+| 12-27 20:51 | 완료 | done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-sft-slm |
+| 12-27 20:51 | 시작 | start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-sft-base |

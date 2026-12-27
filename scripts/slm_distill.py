@@ -220,7 +220,7 @@ def run(arm):
             row["prompt_tokens_max"] = max(len(h) for h, _ in pairs); row["answer_tokens_mean"] = round(float(np.mean([len(a) for _, a in pairs])), 1)
             row["sft"] = sft(m, pairs, log)
             if not SMOKE:                 # the trained parts, for the web page (slm_serve.py) and later reuse; runs/ is not in git
-                keep = Path("runs/slm/distill"); keep.mkdir(parents=True, exist_ok=True)
+                keep = Path("runs/slm/distill" + ("" if REL.name == "release" else "_" + REL.name)); keep.mkdir(parents=True, exist_ok=True)
                 torch.save({n: q.detach().cpu() for n, q in m.net.named_parameters() if q.requires_grad}, keep / f"{arm}.pt"); row["saved"] = str(keep / f"{arm}.pt")
         if task == "b":
             ans = []

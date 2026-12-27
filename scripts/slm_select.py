@@ -26,6 +26,9 @@ ARMS = {"A1-R1": ("A1", dict(rep="R1")), "A1-R2": ("A1", dict(rep="R2")), "A1-R3
 # stage B (§4): the A4 winner on ⑥'s folds 1 and 2 with three seeds; fold 0 is the A4 runs themselves (their training books are all books but the test books,
 # so the fold-0 run of the best seed is also the release model; slm_release.py copies it)
 ARMS.update({f"B-f{f}-s{s}": ("B", dict(fold=f, seed=s)) for f in (1, 2) for s in (1, 2, 3)})
+# follow-up F3 (12-27, EXPERIMENT_SLM.md §13): the data-size curve. A share of the fold-0 training books (drawn with a fixed seed; the validation
+# and test books are unchanged), on the release setting (8B instruct) and on the 2.1B base, seed 1; 100% is A2-kanana8b and A2-kanana-base
+ARMS.update({f"F3-{m}-d{int(d * 100)}": ("X", dict(rep="R3", model=mdl, data=d)) for m, mdl in (("8b", "kanana-8b-instruct"), ("21b", "kanana-2.1b-base")) for d in (.25, .5)})
 OFFLOAD = os.environ.get("SLM_OFFLOAD") == "1"     # AdamW states on the CPU (same fp32 AdamW math); used for A3-r64 on the 8B model (12-25)
 
 
@@ -204,6 +207,7 @@ def run(arm, out, decision, smoke):
         row.update(status="skipped: unavailable", note=f"{sc.MODELS[cfg['model']]} is not in the local Hugging Face cache"); return save(results, row)
     f = cfg.get("fold", 0); docs, texts, test, train = sc.load_data(f); valid, train = sc.hold_out(docs, train, f); t3, t4 = sc.items(texts, test, out if f == 0 else out / f"fold{f}")
     if smoke: test, t3, t4 = test[:3], t3[:20], t4[:20]
+    if cfg.get("data"): train = sorted(int(i) for i in np.random.default_rng(41).permutation(train)[:round(len(train) * cfg["data"])])
     body = [texts[i] for i in train]; seen = {h[i:i + 12] for h in (re.sub(r"[^가-힣]", "", t) for t in body) for i in range(len(h) - 11)}; exp = mc.gt.Experiment(Path("data/transfer"))
     torch.cuda.reset_peak_memory_stats(); stop = threading.Event()
     if not smoke:

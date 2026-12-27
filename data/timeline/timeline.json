@@ -1,5 +1,5 @@
 {
- "made": "12-27 19:15",
+ "made": "12-27 20:55",
  "events": [
   {
    "t": "12-15 21:00",
@@ -1988,6 +1988,12 @@
    "text": "start (try 1): PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_loser.py"
   },
   {
+   "t": "12-26 02:35",
+   "ts": 1798220100.0,
+   "kind": "판정",
+   "text": "⑪ A4 판정: r=64 대 r=16 시드 3개 평균 BPC 3.3845 대 3.4017, 차 0.0172 < 0.02 → 비김, 더 싼 r=16(8B) 채택. 공개판 A4-top2-s3 (BPC 3.3899)"
+  },
+  {
    "t": "12-26 02:40",
    "ts": 1798220400.0,
    "kind": "완료",
@@ -2058,6 +2064,12 @@
    "ts": 1798226400.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-slm"
+  },
+  {
+   "t": "12-26 04:20",
+   "ts": 1798226400.0,
+   "kind": "판정",
+   "text": "⑪ E 성능평가: 적응 이득 BPC −1.77, 암기 흔적 없음, 오류 찾기 AUC 0.943(3-gram보다 +0.011), 생성은 실제 글과 구별됨(판별 AUC 0.875)"
   },
   {
    "t": "12-26 04:28",
@@ -2156,6 +2168,12 @@
    "text": "start (try 1): SLM_OFFLOAD=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py B-f1-s1"
   },
   {
+   "t": "12-26 05:55",
+   "ts": 1798232100.0,
+   "kind": "판정",
+   "text": "⑪ C단계(8B): 관계 분류 SFT 0.778 대 바탕 0.722(구간 겹침). SFT 없는 적응 모델은 0.076으로 지시 따르기 붕괴. 열린 판독 SFT 3개는 메모리 초과로 건너뜀"
+  },
+  {
    "t": "12-26 09:01",
    "ts": 1798243260.0,
    "kind": "완료",
@@ -2244,6 +2262,120 @@
    "ts": 1798300140.0,
    "kind": "완료",
    "text": "done: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py X-base-r64emb"
+  },
+  {
+   "t": "12-27 00:49",
+   "ts": 1798300140.0,
+   "kind": "판정",
+   "text": "⑪ B단계 세 겹 평균 BPC 3.402·3.485·3.272(시드 차 0.01, 겹 차 0.2). X: 2.1B r=64 3.517, r=64+임베딩 3.505 — 용량보다 크기가 효과 큼"
+  },
+  {
+   "t": "12-27 19:21",
+   "ts": 1798366919.653,
+   "kind": "요청",
+   "text": "현 상황 보고"
+  },
+  {
+   "t": "12-27 19:30",
+   "ts": 1798367400.439,
+   "kind": "요청",
+   "text": "계속 진행, 판정 나오면 푸시"
+  },
+  {
+   "t": "12-27 19:31",
+   "ts": 1798367460.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-zero-slm"
+  },
+  {
+   "t": "12-27 19:31",
+   "ts": 1798367460.0,
+   "kind": "결정",
+   "text": "⑪ C단계를 2.1B로 다시 실행(§9 메모리 규칙), 8개 팔 대기열 투입"
+  },
+  {
+   "t": "12-27 19:54",
+   "ts": 1798368840.0,
+   "kind": "완료",
+   "text": "done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-zero-slm"
+  },
+  {
+   "t": "12-27 19:54",
+   "ts": 1798368840.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma"
+  },
+  {
+   "t": "12-27 20:02",
+   "ts": 1798369320.0,
+   "kind": "완료",
+   "text": "done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma"
+  },
+  {
+   "t": "12-27 20:02",
+   "ts": 1798369320.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen"
+  },
+  {
+   "t": "12-27 20:18",
+   "ts": 1798370280.0,
+   "kind": "완료",
+   "text": "done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen"
+  },
+  {
+   "t": "12-27 20:18",
+   "ts": 1798370280.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-base-gemma"
+  },
+  {
+   "t": "12-27 20:36",
+   "ts": 1798371360.0,
+   "kind": "완료",
+   "text": "done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-base-gemma"
+  },
+  {
+   "t": "12-27 20:36",
+   "ts": 1798371360.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-slm"
+  },
+  {
+   "t": "12-27 20:39",
+   "ts": 1798371540.0,
+   "kind": "완료",
+   "text": "done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-slm"
+  },
+  {
+   "t": "12-27 20:39",
+   "ts": 1798371540.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-base"
+  },
+  {
+   "t": "12-27 20:42",
+   "ts": 1798371720.0,
+   "kind": "완료",
+   "text": "done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-zero-base"
+  },
+  {
+   "t": "12-27 20:42",
+   "ts": 1798371720.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-sft-slm"
+  },
+  {
+   "t": "12-27 20:51",
+   "ts": 1798372260.0,
+   "kind": "완료",
+   "text": "done: SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-sft-slm"
+  },
+  {
+   "t": "12-27 20:51",
+   "ts": 1798372260.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Cb-sft-base"
   }
  ],
  "stages": [
@@ -2925,8 +3057,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.385,
- "span_hours": 218.2,
+ "busy_share": 0.382,
+ "span_hours": 219.9,
  "busy_hours": 84.1,
  "failures": 30,
  "plan": [
@@ -2984,7 +3116,8 @@
   "12-22": 4,
   "12-23": 3,
   "12-24": 14,
-  "12-25": 14
+  "12-25": 14,
+  "12-27": 2
  },
  "work": [
   [
@@ -3036,6 +3169,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798366554.461601,
+ "now": 1798372556.7235758,
  "running": []
 }
