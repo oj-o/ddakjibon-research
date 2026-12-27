@@ -1,5 +1,5 @@
 {
- "made": "12-27 22:05",
+ "made": "12-27 22:35",
  "events": [
   {
    "t": "12-15 21:00",
@@ -2466,6 +2466,36 @@
    "ts": 1798376628.204,
    "kind": "요청",
    "text": "각 연구 선행연구 분석"
+  },
+  {
+   "t": "12-27 22:06",
+   "ts": 1798376760.0,
+   "kind": "완료",
+   "text": "done: SLM_EPOCHS=6 SLM_TAG=-ep6 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma"
+  },
+  {
+   "t": "12-27 22:06",
+   "ts": 1798376760.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_EPOCHS=6 SLM_TAG=-ep6 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen"
+  },
+  {
+   "t": "12-27 22:12",
+   "ts": 1798377120.0,
+   "kind": "정리",
+   "text": "연구별 선행연구 분석(①~⑪) LITERATURE_REVIEW.md 작성: 연구마다 선행연구 지형·주요 문헌 표·본 연구의 자리·남은 공백, 서지는 페이지에서 확인한 것만. 초안 인용 오류 2곳 발견"
+  },
+  {
+   "t": "12-27 22:35",
+   "ts": 1798378500.0,
+   "kind": "완료",
+   "text": "done: SLM_EPOCHS=6 SLM_TAG=-ep6 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen"
+  },
+  {
+   "t": "12-27 22:35",
+   "ts": 1798378500.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-21b-d25"
   }
  ],
  "stages": [
@@ -3147,8 +3177,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.38,
- "span_hours": 221.0,
+ "busy_share": 0.379,
+ "span_hours": 221.5,
  "busy_hours": 84.1,
  "failures": 30,
  "plan": [
@@ -3259,6 +3289,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798376758.324109,
+ "now": 1798378559.0134585,
  "running": []
 }
