@@ -47,3 +47,11 @@
   - ok scripts/slm_decide.py 
   - skipped scripts/slm_release.py 
 - 바뀐 파일: 5개
+
+## 2026-12-27 19:23
+
+- 최근 완료:
+  - ok SLM_OFFLOAD=1 scripts/slm_select.py B-f2-s3 
+  - ok scripts/slm_select.py X-base-r64 
+  - ok scripts/slm_select.py X-base-r64emb 
+- 바뀐 파일: 7개

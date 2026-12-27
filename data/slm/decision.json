@@ -188,10 +188,69 @@
   "top2_rule": "A3의 승자 + 나머지 A1~A3 설정 가운데 평균 BPC가 가장 낮은 것"
  },
  "A4": {
-  "status": "waiting",
-  "missing": [
-   "A4-top1-s2",
-   "A4-top1-s3"
+  "status": "decided",
+  "winner": "A2-kanana8b (시드 3개)",
+  "config": {
+   "model": "kanana-8b-instruct",
+   "rep": "R3",
+   "r": 16,
+   "emb": false,
+   "seed": 1
+  },
+  "bpc": 3.4017,
+  "seed_bpc": {
+   "A3-r64 (시드 3개)": [
+    3.3766,
+    3.3986,
+    3.3783
+   ],
+   "A2-kanana8b (시드 3개)": [
+    3.3994,
+    3.4157,
+    3.3899
+   ]
+  },
+  "seed_sd": {
+   "A3-r64 (시드 3개)": 0.0122,
+   "A2-kanana8b (시드 3개)": 0.013
+  },
+  "duels": [
+   {
+    "champion": "A3-r64 (시드 3개)",
+    "candidate": "A2-kanana8b (시드 3개)",
+    "bpc": [
+     3.3845,
+     3.4017
+    ],
+    "gain": -0.0172,
+    "ci": [
+     -0.0214,
+     -0.0129
+    ],
+    "t34": [
+     0.9381,
+     0.9339
+    ],
+    "t34_gain": -0.0042,
+    "t34_ci": [
+     -0.0114,
+     0.0031
+    ],
+    "winner": "A2-kanana8b (시드 3개)",
+    "by": "BPC·T3·T4 비김 → 더 싼 쪽",
+    "cost": [
+     [
+      8037896192,
+      175382528,
+      10312
+     ],
+     [
+      8037896192,
+      49553408,
+      10798
+     ]
+    ]
+   }
   ]
  },
  "rows": {
@@ -531,6 +590,56 @@
    "size": 8037896192,
    "peak_gb": 18.65,
    "seconds": 11233,
+   "warning": null
+  },
+  "A4-top1-s2": {
+   "status": "done",
+   "config": {
+    "model": "kanana-8b-instruct",
+    "rep": "R3",
+    "r": 64,
+    "emb": false,
+    "seed": 2
+   },
+   "bpc_mean": 3.3986,
+   "follow": 0.62,
+   "t3": 0.9083,
+   "t4": 0.9717,
+   "repair": 1.0,
+   "copied": 0.0014,
+   "best_step": 1530,
+   "steps": 4083,
+   "tokens_per_char": 0.9036,
+   "new_tokens": 929,
+   "trainable": 175382528,
+   "size": 8037896192,
+   "peak_gb": 18.65,
+   "seconds": 11198,
+   "warning": null
+  },
+  "A4-top1-s3": {
+   "status": "done",
+   "config": {
+    "model": "kanana-8b-instruct",
+    "rep": "R3",
+    "r": 64,
+    "emb": false,
+    "seed": 3
+   },
+   "bpc_mean": 3.3783,
+   "follow": 0.63,
+   "t3": 0.905,
+   "t4": 0.9683,
+   "repair": 1.0,
+   "copied": 0.0013,
+   "best_step": 1530,
+   "steps": 4083,
+   "tokens_per_char": 0.9036,
+   "new_tokens": 929,
+   "trainable": 175382528,
+   "size": 8037896192,
+   "peak_gb": 18.65,
+   "seconds": 11160,
    "warning": null
   }
  }
