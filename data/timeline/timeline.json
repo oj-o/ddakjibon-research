@@ -1,5 +1,5 @@
 {
- "made": "12-27 22:45",
+ "made": "12-28 13:06",
  "events": [
   {
    "t": "12-15 21:00",
@@ -2502,6 +2502,84 @@
    "ts": 1798378800.0,
    "kind": "판정",
    "text": "⑪ F5 판정: 열린 판독 실패의 주된 병목은 학습 양(6회분에서 이름 Jaccard 0.03→0.28, 0.17→0.27). 해독(시작 채움)은 +0.04~0.09로 주병목 아님. 이름은 기준의 58%, 관계는 0.05로 여전히 멀다. 12회분(F5b) 대기열 투입"
+  },
+  {
+   "t": "12-27 22:48",
+   "ts": 1798379317.834,
+   "kind": "요청",
+   "text": "학습에 따른 성능 변화/분포/개선점 표시 및 분석"
+  },
+  {
+   "t": "12-27 22:56",
+   "ts": 1798379760.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-21b-d25"
+  },
+  {
+   "t": "12-27 22:56",
+   "ts": 1798379760.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-21b-d50"
+  },
+  {
+   "t": "12-27 23:26",
+   "ts": 1798381560.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-21b-d50"
+  },
+  {
+   "t": "12-27 23:26",
+   "ts": 1798381560.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-8b-d25"
+  },
+  {
+   "t": "12-27 23:35",
+   "ts": 1798382137.403,
+   "kind": "요청",
+   "text": "진행 보고"
+  },
+  {
+   "t": "12-28 00:29",
+   "ts": 1798385340.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-8b-d25"
+  },
+  {
+   "t": "12-28 00:29",
+   "ts": 1798385340.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-8b-d50"
+  },
+  {
+   "t": "12-28 02:00",
+   "ts": 1798390800.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-8b-d50"
+  },
+  {
+   "t": "12-28 02:00",
+   "ts": 1798390800.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_EPOCHS=12 SLM_TAG=-ep12 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma"
+  },
+  {
+   "t": "12-28 02:44",
+   "ts": 1798393440.0,
+   "kind": "완료",
+   "text": "done: SLM_EPOCHS=12 SLM_TAG=-ep12 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma"
+  },
+  {
+   "t": "12-28 02:44",
+   "ts": 1798393440.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_EPOCHS=12 SLM_TAG=-ep12 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen"
+  },
+  {
+   "t": "12-28 03:27",
+   "ts": 1798396020.0,
+   "kind": "완료",
+   "text": "done: SLM_EPOCHS=12 SLM_TAG=-ep12 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen"
   }
  ],
  "stages": [
@@ -3183,8 +3261,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.379,
- "span_hours": 221.7,
+ "busy_share": 0.356,
+ "span_hours": 236.1,
  "busy_hours": 84.1,
  "failures": 30,
  "plan": [
@@ -3243,7 +3321,7 @@
   "12-23": 3,
   "12-24": 14,
   "12-25": 14,
-  "12-27": 3
+  "12-27": 5
  },
  "work": [
   [
@@ -3295,6 +3373,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798379159.2437558,
+ "now": 1798430779.5769055,
  "running": []
 }
