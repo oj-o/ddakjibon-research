@@ -4,7 +4,7 @@ much TEXT as R3's (1,024 x 1.211 / 0.904 tokens, same share of guaranteed contex
 little as R1's — on the same test books (first 40,000 characters). If R1 with the long window closes most of the gap, the gain is context.
 Kanana's position limit is far above these windows. Writes data/slm/context.json. GPU ≤ 20 GB.
 Run: PYTHONHASHSEED=0 PYTHONPATH=scripts .venv-dh/bin/python scripts/slm_context.py"""
-import json, math
+import json, sys, math
 from pathlib import Path
 import numpy as np, torch
 import slm_common as sc, slm_select as ss
@@ -28,6 +28,20 @@ def bpc(m, t, size):
     return s / LN2 / (len(t) - 1)
 
 
+def f1():
+    """F1 (§19): the F1 runs at the standard window (1024) and at the window that holds the other representation's text, next to A1 (context.json)."""
+    torch.cuda.set_per_process_memory_fraction(min(1., 20e9 / torch.cuda.get_device_properties(0).total_memory))
+    rows = {r["key"]: r for r in map(json.loads, open("data/slm/select.jsonl"))}; docs, texts, test, train = sc.load_data(); T = [texts[i][:40000] for i in test]
+    base = json.load(open("data/slm/context.json")); ratio = base["ratio"]; out = dict(a1=base["summary"], ratio=ratio)
+    for arm, sizes in (("F1-R1-s686", (1024, round(1024 * ratio))), ("F1-R3-s382", (1024, round(1024 / ratio)))):
+        if arm not in rows or rows[arm].get("status", "done") != "done" or not (Path("runs/slm") / f"{arm}.pt").exists(): out[arm] = "missing"; continue
+        m = load(arm, rows[arm]); res = {}
+        for size in sizes:
+            b = [bpc(m, t, size) for t in T]; res[str(size)] = dict(bpc=round(float(np.mean(b)), 4), per_book=[round(x, 4) for x in b]); print(arm, size, res[str(size)]["bpc"], flush=True)
+        out[arm] = res; del m; torch.cuda.empty_cache()
+    Path("data/slm/context_f1.json").write_text(json.dumps(out, ensure_ascii=False, indent=1)); print({k: v for k, v in out.items() if k != "a1"} if False else "saved data/slm/context_f1.json")
+
+
 def main():
     torch.cuda.set_per_process_memory_fraction(min(1., 20e9 / torch.cuda.get_device_properties(0).total_memory))
     rows = {r["key"]: r for r in map(json.loads, open("data/slm/select.jsonl"))}; docs, texts, test, train = sc.load_data(); T = [texts[i][:40000] for i in test]
@@ -45,4 +59,4 @@ def main():
     Path("data/slm/context.json").write_text(json.dumps(out, ensure_ascii=False, indent=1)); print(json.dumps(out["summary"], ensure_ascii=False))
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__": f1() if sys.argv[1:] == ["f1"] else main()

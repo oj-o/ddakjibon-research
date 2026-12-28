@@ -29,6 +29,11 @@ ARMS.update({f"B-f{f}-s{s}": ("B", dict(fold=f, seed=s)) for f in (1, 2) for s i
 # follow-up F3 (12-27, EXPERIMENT_SLM.md §13): the data-size curve. A share of the fold-0 training books (drawn with a fixed seed; the validation
 # and test books are unchanged), on the release setting (8B instruct) and on the 2.1B base, seed 1; 100% is A2-kanana8b and A2-kanana-base
 ARMS.update({f"F3-{m}-d{int(d * 100)}": ("X", dict(rep="R3", model=mdl, data=d)) for m, mdl in (("8b", "kanana-8b-instruct"), ("21b", "kanana-2.1b-base")) for d in (.25, .5)})
+# follow-up F1 (12-28, EXPERIMENT_SLM.md §19): the training-side context. A1-R1 trained on 686-token sequences (the text of R3's 512; batch 12 keeps
+# ~8,200 tokens a step) and A1-R3 on 382-token ones (the text of R1's 512; batch 21); measured by slm_context.py f1 at the matching windows
+ARMS.update({"F1-R1-s686": ("X", dict(rep="R1", seq=686, batch=12)), "F1-R3-s382": ("X", dict(rep="R3", seq=382, batch=21))})
+# F3 seed 2 (12-28, §21): the curve again with seed 2, 100% included (the 100% points of seed 1 are A2-kanana8b and A2-kanana-base)
+ARMS.update({f"F3-{m}-d{int(d * 100)}-s2": ("X", dict(rep="R3", model=mdl, data=d, seed=2)) for m, mdl in (("8b", "kanana-8b-instruct"), ("21b", "kanana-2.1b-base")) for d in (.25, .5, 1.)})
 OFFLOAD = os.environ.get("SLM_OFFLOAD") == "1"     # AdamW states on the CPU (same fp32 AdamW math); used for A3-r64 on the 8B model (12-25)
 
 
@@ -161,7 +166,7 @@ class Slm(mc.Big):
         """Study ⑥'s loop (lr 2e-4, warm-up 50, linear decay, sequences of 512, batch 16 in micro-batches, clip 1, validation every
         steps / (2 passes), patience 3, the best state kept) with the seed of the arm; smoke > 0: that many steps, validation every 10."""
         groups = self.adapt(); ps = [p for g in groups for p in g["params"]]
-        flat = torch.cat([self.ids(t) for t in texts]); self.train_tokens = len(flat); opt = (CpuAdamW if OFFLOAD else torch.optim.AdamW)(groups, lr=self.lr, weight_decay=.01); size, batch = 512, 16
+        flat = torch.cat([self.ids(t) for t in texts]); self.train_tokens = len(flat); opt = (CpuAdamW if OFFLOAD else torch.optim.AdamW)(groups, lr=self.lr, weight_decay=.01); size, batch = self.cfg.get("seq", 512), self.cfg.get("batch", 16)   # F1 (§19) changes both, keeping tokens per step
         steps = int(len(flat) * passes / size / batch); rng = np.random.default_rng(self.cfg["seed"]); self.net.train(); self.net.gradient_checkpointing_disable()
         if self.cfg["model"] == "kanana-8b-instruct" and not self.fit(flat): raise torch.cuda.OutOfMemoryError(f"no micro-batch size fits: {self.fits}")
         if smoke: steps = smoke

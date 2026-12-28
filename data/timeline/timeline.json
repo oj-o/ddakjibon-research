@@ -1,5 +1,5 @@
 {
- "made": "12-28 13:06",
+ "made": "12-28 13:36",
  "events": [
   {
    "t": "12-15 21:00",
@@ -2564,6 +2564,12 @@
    "text": "start (try 1): SLM_EPOCHS=12 SLM_TAG=-ep12 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma"
   },
   {
+   "t": "12-28 02:00",
+   "ts": 1798390800.0,
+   "kind": "판정",
+   "text": "⑪ F3 자료량 곡선: 50%→100%에서 8B 0.131, 2.1B 0.138 감소(기준 0.02) — 말뭉치를 늘리면 더 나아짐. 자료 두 배 ≈ 2.1B→8B. 크기 간격은 자료가 적을수록 큼(0.21→0.17)"
+  },
+  {
    "t": "12-28 02:44",
    "ts": 1798393440.0,
    "kind": "완료",
@@ -2580,6 +2586,30 @@
    "ts": 1798396020.0,
    "kind": "완료",
    "text": "done: SLM_EPOCHS=12 SLM_TAG=-ep12 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen"
+  },
+  {
+   "t": "12-28 03:27",
+   "ts": 1798396020.0,
+   "kind": "판정",
+   "text": "⑪ F5b SFT 12회분: 이름 Jaccard 6회분보다 +0.02~0.03으로 평평(학습 손실 0.004, 과적합). 2.1B·240권에서 열린 판독은 이름 0.28~0.30이 한계, 관계는 못 배움"
+  },
+  {
+   "t": "12-28 13:12",
+   "ts": 1798431151.101,
+   "kind": "요청",
+   "text": "상황 보고"
+  },
+  {
+   "t": "12-28 13:25",
+   "ts": 1798431917.158,
+   "kind": "요청",
+   "text": "세션이 끊겨도 계속, 왜 끊겼는지 원인도 분석하여 연구과정 추가"
+  },
+  {
+   "t": "12-28 13:34",
+   "ts": 1798432440.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F1-R1-s686"
   }
  ],
  "stages": [
@@ -3261,8 +3291,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.356,
- "span_hours": 236.1,
+ "busy_share": 0.355,
+ "span_hours": 236.6,
  "busy_hours": 84.1,
  "failures": 30,
  "plan": [
@@ -3321,7 +3351,8 @@
   "12-23": 3,
   "12-24": 14,
   "12-25": 14,
-  "12-27": 5
+  "12-27": 5,
+  "12-28": 2
  },
  "work": [
   [
@@ -3373,6 +3404,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798430779.5769055,
+ "now": 1798432580.2838,
  "running": []
 }

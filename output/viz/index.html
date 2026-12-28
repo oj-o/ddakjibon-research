@@ -88,6 +88,16 @@
     </div>
   </section>
 
+  <section class="v-sec" id="data-size">
+    <h2>3-1. 자료를 늘리면 얼마나 나아지나 (F3)</h2>
+    <p>첫 겹 학습 책의 25%, 50%, 100%로 학습한 시험 BPC다. 두 크기 모두 자료가 두 배가 될 때마다 0.13~0.20비트씩 낮아지고, 50%에서 100%로 가는 마지막 단계에서도 그 폭이 크다. 8B가 절반의 자료로 배운 값이 2.1B가 전부로 배운 값보다 낮다. 자료 두 배의 효과가 모델을 2.1B에서 8B로 키운 효과와 거의 같다.</p>
+    <div class="v-card" id="card-data-size" data-embeddable>
+      <div class="v-legend" aria-hidden="true"><span><i class="v-sw s1"></i>Kanana 8B instruct</span><span><i class="v-sw s3"></i>Kanana 2.1B base</span></div>
+      <div class="v-chart" data-draw="datasize" data-source="runs" style="min-height:280px"></div>
+      <div class="v-cap">시드 1. 100%는 A단계의 같은 설정 실행(A2-kanana8b, A2-kanana-base). 가로축은 로그 눈금이다.</div>
+    </div>
+  </section>
+
   <section class="v-sec" id="books">
     <h2>4. 책마다의 분포: 모든 책에서 나아졌지만, 옛 표기가 많은 책은 여전히 어렵다</h2>
     <p>시험 책 63권 각각의 BPC다. 학습 전 8B, 2.1B 적응판, 공개판 8B를 견준다. 공개판은 모든 책에서 2.1B보다 낫고, 학습 전보다는 0.8~2.3비트 낮다. 그러나 가장 어려운 책들(현씨양웅쌍린기, 적벽가, 창선감의록 등 고전 가정·판소리계)은 옛 한글(PUA) 비중이 높다. 적응 이득도 이 책들에서 가장 크지만, 여전히 가장 높은 BPC를 낸다.</p>
@@ -125,12 +135,12 @@
   </section>
 
   <section class="v-sec" id="distill">
-    <h2>7. 판독 증류: 학습 양을 늘리면 이름은 나아지지만 기준에는 멀다</h2>
+    <h2>7. 판독 증류: 학습 양을 늘리면 이름은 나아지다가 0.3 근처에서 멈춘다</h2>
     <p>큰 공개 모델 두 개의 인물·관계 판독을 SFT로 옮겨 담은 결과다. 왼쪽은 열린 판독(본문에서 인물 목록 쓰기)의 이름 일치, 오른쪽은 정해진 두 인물의 관계 고르기(15가지)다. 세로 점선은 '쓸 만함' 기준(교사끼리 일치의 80%)이다. 관계 고르기는 SFT로 0.7~0.8에 이르지만, 딱지본 적응 없이 SFT만 해도 비슷하다.</p>
     <div class="v-grid2">
       <div class="v-card" id="card-open" data-embeddable>
         <div class="v-chart" data-draw="open" data-source="distill" style="min-height:300px"></div>
-        <div class="v-cap">2.1B. '시작 채움'은 답의 첫머리를 정해 주고 생성한 것, '6회분'은 SFT를 세 배 한 것.</div>
+        <div class="v-cap">2.1B. '시작 채움'은 답의 첫머리를 정해 주고 생성한 것, '6회분'·'12회분'은 SFT를 세 배·여섯 배 한 것. 12회분은 학습 답을 거의 외웠지만(손실 0.004) 6회분보다 0.02~0.03만 나아졌다.</div>
       </div>
       <div class="v-card" id="card-rel" data-embeddable>
         <div class="v-chart" data-draw="rel" data-source="distill" style="min-height:300px"></div>
@@ -151,11 +161,11 @@
   <section class="v-sec" id="next">
     <h2>9. 개선점</h2>
     <ol class="v-list">
-      <li><b>학습 본문을 늘린다.</b> 8B는 1.5~2회분이면 검증 손실이 바닥에 닿고, r=64는 그 뒤로 0.12~0.17비트 다시 나빠진다. 더 오래, 더 큰 용량으로 배우는 것보다 자료를 늘리는 편이 낫다. 자료량 곡선(F3: 25·50%)이 돌고 있다.</li>
+      <li><b>학습 본문을 늘린다.</b> 8B는 1.5~2회분이면 검증 손실이 바닥에 닿고, r=64는 그 뒤로 0.12~0.17비트 다시 나빠진다. 더 오래, 더 큰 용량으로 배우는 것보다 자료를 늘리는 편이 낫다. 자료량 곡선(3-1)에서 50%→100%로도 8B가 0.13비트 낮아져, 말뭉치를 늘리는 것이 가장 확실한 길이다.</li>
       <li><b>옛 한글이 많은 고전 작품을 보강한다.</b> 공개판 BPC는 PUA 비중과 함께 오르고(순위상관 <span class="v-num" data-draw="num" data-source="puaRho" data-digits="2">—</span>), 고전 가정·판소리계 책이 가장 어렵다. 이 유형의 학습 책을 늘리거나 같은 시기 옛 한글 문헌으로 이어 학습하는 것이 후보다.</li>
       <li><b>모음 혼동 짝(ㅗ/ㅛ, ㅜ/ㅠ)을 따로 다룬다.</b> 자음 짝은 0.98 이상인데, 이 두 짝만 0.9 아래다. 표기 정규화 규칙을 함께 쓰거나 이 짝들을 겨냥한 시험 문항을 늘려 원인을 가른다.</li>
       <li><b>교정 도구로는 찾기를 키운다.</b> 고르기는 3-gram도 95%를 하므로, SLM의 덤은 찾기에서 나와야 한다. 지금은 상위 3자리에 오류가 든 비율이 44%다. 실제 전사 오류 자료로 다시 재는 것이 먼저다(지금 오류는 인공이다).</li>
-      <li><b>판독 증류는 자료와 학습 양이 관건이다.</b> 6회분 SFT로 이름 일치가 0.03에서 0.28로 올랐다. 12회분(F5b)이 대기 중이다. 관계(누가 누구와 어떤 사이인지와 근거)는 거의 배우지 못했다. 두 교사의 판독을 함께 쓰거나, 책을 대목으로 나누어 학습 사례를 늘리는 것이 다음 후보다.</li>
+      <li><b>판독 증류는 자료와 학습 양이 관건이다.</b> 6회분 SFT로 이름 일치가 0.03에서 0.28로 올랐지만, 12회분은 0.30에서 멈췄다(과적합). 관계(누가 누구와 어떤 사이인지와 근거)는 거의 배우지 못했다. 두 교사의 판독을 함께 쓰거나, 책을 대목으로 나누어 학습 사례를 늘리는 것이 다음 후보다.</li>
       <li><b>생성의 되풀이를 줄인다.</b> 탐욕 생성은 4-gram 반복률이 0.20으로 실제 글(0.02)의 열 배다. 반복 벌점이나 표본 추출 설정을 시험 항목에 넣는다.</li>
     </ol>
   </section>
@@ -273,6 +283,22 @@ dash.draw('folds', (el) => {
     svg.selectAll(null).data(pts).join('circle').attr('cx', (p) => x(p.bpc)).attr('cy', yy).attr('r', 6).style('fill', c).style('stroke', 'var(--color-panel)').attr('stroke-width', 2)
       .on('pointermove', (ev, p) => V.show(tip, el, ev, [`겹 ${f} · 시드 ${p.seed}`, `BPC ${V.f(p.bpc, 4)}`])).on('pointerleave', () => V.hide(tip));
     svg.append('text').attr('class', 'v-lab').attr('x', x(d3.max(pts, (p) => +p.bpc)) + 10).attr('y', yy + 4).text('평균 ' + V.f(d3.mean(pts, (p) => +p.bpc), 3)); });
+});
+
+dash.draw('datasize', (el) => {
+  const all = V.rows('runs'); if (!all) return V.wait(el, 'runs');
+  const col = V.C(); const S = [['Kanana 8B instruct', 'A2-kanana8b', col[0], '8B'], ['Kanana 2.1B base', 'A2-kanana-base', col[2 % col.length], '2.1B']];
+  const ser = S.map(([model, full, c, n]) => ({ n, c, pts: all.filter((r) => r.model === model && +r.r === 16 && r.rep === 'R3' && (r.run.startsWith('F3-') || r.run === full)).map((r) => ({ d: +r.data * 100, bpc: +r.bpc, run: r.run })).sort((a, b) => a.d - b.d) }));
+  const m = { t: 14, r: 60, b: 34, l: 48 }, h = 260; const { svg, w, tip } = V.setup(el, h); svg.attr('aria-label', '학습 책 비율에 따른 시험 BPC: 두 크기 모두 자료가 늘수록 낮아진다');
+  const pts = ser.flatMap((s) => s.pts); const x = d3.scaleLog().base(2).domain([25, 100]).range([m.l, w - m.r]); const y = d3.scaleLinear().domain(d3.extent(pts, (p) => p.bpc)).nice().range([h - m.b, m.t]);
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues([25, 50, 100]).tickFormat((v) => v + '%')).call(V.axisStyle);
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r))).call((g) => g.select('.domain').remove()).call(V.axisStyle);
+  const line = d3.line().x((p) => x(p.d)).y((p) => y(p.bpc));
+  ser.forEach((s) => { svg.append('path').attr('d', line(s.pts)).attr('fill', 'none').style('stroke', s.c).attr('stroke-width', 2);
+    svg.selectAll(null).data(s.pts).join('circle').attr('cx', (p) => x(p.d)).attr('cy', (p) => y(p.bpc)).attr('r', 6).style('fill', s.c).style('stroke', 'var(--color-panel)').attr('stroke-width', 2)
+      .on('pointermove', (ev, p) => V.show(tip, el, ev, [`${s.n} · 학습 책 ${p.d}%`, `시험 BPC ${V.f(p.bpc, 3)}`, `실행 ${p.run}`])).on('pointerleave', () => V.hide(tip));
+    svg.selectAll(null).data(s.pts).join('text').attr('class', 'v-lab').attr('x', (p) => x(p.d) + 9).attr('y', (p) => y(p.bpc) - 8).text((p) => V.f(p.bpc, 3));
+    const L = s.pts[s.pts.length - 1]; if (L) svg.append('text').attr('class', 'v-lab').attr('x', x(L.d) + 9).attr('y', y(L.bpc) + 14).text(s.n); });
 });
 
 dash.draw('books', (el) => {

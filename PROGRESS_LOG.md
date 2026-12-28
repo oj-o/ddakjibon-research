@@ -108,3 +108,12 @@
   - ok SLM_EPOCHS=12 SLM_TAG=-ep12 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Ca-sft-slm-gemma 
   - ok SLM_EPOCHS=12 SLM_TAG=-ep12 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Ca-sft-slm-qwen 
 - 바뀐 파일: 7개
+
+## 2026-12-28 13:38
+
+- 실행 중: `scripts/slm_select.py F1-R1-s686 `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F3-8b-d50 
+  - ok SLM_EPOCHS=12 SLM_TAG=-ep12 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Ca-sft-slm-gemma 
+  - ok SLM_EPOCHS=12 SLM_TAG=-ep12 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_distill.py Ca-sft-slm-qwen 
+- 바뀐 파일: 18개

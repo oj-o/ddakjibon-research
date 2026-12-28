@@ -27,6 +27,8 @@ HEAD_A = ("다음은 1910~30년대 한국에서 나온 책 한 권의 앞부분�
           "tie는 다음 가운데 하나다: " + ", ".join(TYPES) + ". JSON 하나로만 답하라.\n")
 ARMS = {"Cb-zero-slm": ("b", "slm", None), "Cb-zero-base": ("b", "base", None), "Cb-sft-slm": ("b", "slm", "agreed"), "Cb-sft-base": ("b", "base", "agreed"),
         "Ca-zero-slm": ("a", "slm", None), "Ca-sft-slm-gemma": ("a", "slm", "gemma"), "Ca-sft-slm-qwen": ("a", "slm", "qwen"), "Ca-sft-base-gemma": ("a", "base", "gemma")}
+# follow-up D1 (12-28, EXPERIMENT_SLM.md §19): both teachers' readings of each training book as two SFT examples (twice the examples)
+ARMS["Ca-sft-slm-both"] = ("a", "slm", "both")
 SFT = dict(lr=1e-4, epochs=2, accum=8, warmup=10)       # fixed before the runs; no validation split (the test books are never seen)
 # follow-up F5 (12-27, EXPERIMENT_SLM.md §15): SLM_EPOCHS changes the SFT epochs; SLM_PREFILL=1 loads the arm's saved SFT parts instead of training and
 # starts every C-a answer with PREFILL (the greedy path otherwise closes the people list at once); SLM_TAG is added to the run key
@@ -225,7 +227,7 @@ def run(arm):
             row["loaded"] = str(src); row["prefill"] = PREFILL
         elif teacher:
             if task == "b": pairs = [(m.rep.encode(ASK_B.format(p=it["slm_passage"], a=it["a_slm"], b=it["b_slm"])), m.rep.encode(it["gold"])) for it in train_i]
-            else: pairs = [(m.rep.encode(HEAD_A.format(b["slm_text"])), m.rep.encode(target(b[f"label_{teacher}"]))) for b in train_b]
+            else: pairs = [(m.rep.encode(HEAD_A.format(b["slm_text"])), m.rep.encode(target(b[f"label_{t}"]))) for b in train_b for t in (("gemma", "qwen") if teacher == "both" else (teacher,))]
             row["prompt_tokens_max"] = max(len(h) for h, _ in pairs); row["answer_tokens_mean"] = round(float(np.mean([len(a) for _, a in pairs])), 1)
             row["sft"] = sft(m, pairs, log)
             if not SMOKE:                 # the trained parts, for the web page (slm_serve.py) and later reuse; runs/ is not in git
