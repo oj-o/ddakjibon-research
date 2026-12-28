@@ -29,6 +29,19 @@ ARMS = {"Cb-zero-slm": ("b", "slm", None), "Cb-zero-base": ("b", "base", None), 
         "Ca-zero-slm": ("a", "slm", None), "Ca-sft-slm-gemma": ("a", "slm", "gemma"), "Ca-sft-slm-qwen": ("a", "slm", "qwen"), "Ca-sft-base-gemma": ("a", "base", "gemma")}
 # follow-up D1 (12-28, EXPERIMENT_SLM.md §19): both teachers' readings of each training book as two SFT examples (twice the examples)
 ARMS["Ca-sft-slm-both"] = ("a", "slm", "both")
+# follow-up D2 (12-28, §22): each training book as its whole opening and its two halves (split at half the syllables; each half's reading is
+# the teacher's reading restricted to the names and quotes found in that half), three examples a book without running the teachers again
+ARMS.update({f"Ca-sft-slm-{t}-split": ("a", "slm", f"{t}+split") for t in ("gemma", "qwen")})
+
+
+def halves(b, teacher, flat):
+    """[(SLM text, reading)] for the whole opening and its two halves."""
+    from slm_distill_data import restrict
+    label = b[f"label_{teacher}"]; key = flat(b["prefix"], ready=True); h = len(key) // 2
+    cum = np.cumsum([len(flat(c)) for c in b["slm_text"]]); cut = int(np.searchsorted(cum, h)) + 1
+    out = [(b["slm_text"], label)]
+    for k, t in ((key[:h], b["slm_text"][:cut]), (key[h:], b["slm_text"][cut:])): out.append((t, restrict(label, k, None)))
+    return out
 SFT = dict(lr=1e-4, epochs=2, accum=8, warmup=10)       # fixed before the runs; no validation split (the test books are never seen)
 # follow-up F5 (12-27, EXPERIMENT_SLM.md §15): SLM_EPOCHS changes the SFT epochs; SLM_PREFILL=1 loads the arm's saved SFT parts instead of training and
 # starts every C-a answer with PREFILL (the greedy path otherwise closes the people list at once); SLM_TAG is added to the run key
@@ -227,6 +240,7 @@ def run(arm):
             row["loaded"] = str(src); row["prefill"] = PREFILL
         elif teacher:
             if task == "b": pairs = [(m.rep.encode(ASK_B.format(p=it["slm_passage"], a=it["a_slm"], b=it["b_slm"])), m.rep.encode(it["gold"])) for it in train_i]
+            elif teacher.endswith("+split"): pairs = [(m.rep.encode(HEAD_A.format(x)), m.rep.encode(target(y))) for b in train_b for x, y in halves(b, teacher.split("+")[0], flat)]
             else: pairs = [(m.rep.encode(HEAD_A.format(b["slm_text"])), m.rep.encode(target(b[f"label_{t}"]))) for b in train_b for t in (("gemma", "qwen") if teacher == "both" else (teacher,))]
             row["prompt_tokens_max"] = max(len(h) for h, _ in pairs); row["answer_tokens_mean"] = round(float(np.mean([len(a) for _, a in pairs])), 1)
             row["sft"] = sft(m, pairs, log)

@@ -32,7 +32,7 @@
 
 ## 논문 초안에서 고칠 인용 (조사 중 발견)
 
-- **③ 초안:** Eder "Rolling stylometry"를 DSH 31(3), 2016으로 적었다. 다른 출처는 2015년 30권, DOI 10.1093/llc/gqv010으로 적는다. 학술지 페이지에서 다시 확인해야 한다.
+- **③ 초안 (12-28 Crossref로 확인, 고침):** Eder "Rolling stylometry"는 DSH 31(3): 457–469, 2016(온라인 2015-04-06), DOI 10.1093/llc/fqv010이다. 초안의 권호는 맞았다. 다른 출처의 "2015년 30권, gqv010"은 틀렸다(gqv010이라는 DOI는 없다). Evert 외 2017의 저자 순서는 Evert, Jannidis, Proisl, …로 고쳤다. ③의 네 문헌에 DOI를 더했다.
 - **검색 결과의 DOI 혼동:** 검색 결과가 Burrows 2002에 DOI 10.1093/LLC/FQX023을 붙여 보여 준다. 이것은 Evert 외 2017의 DOI다. 초안에 이 DOI가 들어가지 않게 한다.
 - **Underwood의 탐정소설 장르 논문:** 연도가 기록마다 2016과 2017로 갈린다.
 - **⑨⑩ 초안:** RustBelt, Amdahl, Knuth 등 약 20편은 이번에 다시 확인하지 않았다.
@@ -157,7 +157,7 @@
 | Rybicki & Eder 2011 | Deeper Delta across genres and languages: do we really need the most frequent words? | *LLC* 26(3): 315–321, DOI 10.1093/llc/fqr031 | 언어와 장르에 따라 델타 성능이 다름. 굴절어에서 약함 | 뒷받침하면서 확장. 교착어·띄어쓰기 불안정 텍스트에서 글자 n-gram으로 F1 0.87 |
 | Evert 외 2017 | Understanding and explaining Delta measures for authorship attribution | *DSH* 32(suppl. 2): ii4–ii16; https://cris.fau.de/publications/109870904/ | 특징 선택, 척도화, 거리를 나누어 분석. 코사인 델타가 더 안정적 | 뒷받침. 우리도 코사인(0.872) ≥ 버로스(0.868) |
 | Eder, Rybicki & Kestemont 2016 | Stylometry with R: a package for computational text analysis | *R Journal* 8(1): 107–121, DOI 10.32614/RJ-2016-007 | stylo 패키지 | 도구 참조(우리는 자체 구현) |
-| Eder 2016 (또는 2015) | Rolling stylometry | *DSH*; https://computationalstylistics.github.io/projects/rolling-stylometry (권호가 출처마다 다름 → 끝 목록) | 창을 밀며 문체 전환점 탐지 | 방법을 빌림(구르는 코사인 델타) |
+| Eder 2016 | Rolling stylometry | *DSH* 31(3): 457–469, DOI 10.1093/llc/fqv010 (온라인 2015) | 창을 밀며 문체 전환점 탐지 | 방법을 빌림(구르는 코사인 델타) |
 | 김일환·이도길 2015 | 저자 판별을 위한 전산 문체론: 초기 현대소설을 대상으로 | 고려대 리포지터리 https://scholar.korea.ac.kr/handle/2021.sw.korea/133037 (ISSN 0451-0097) | 70편 14명. 기능 범주가 저자 판별에 유용 | 뒷받침. 우리도 '의식하지 않는 잦은 단위'가 경계를 가름. 다만 우리는 형태소 분석 없이 글자 n-gram |
 | 권은 2023 | 수량적 문체론과 기법의 문학사: 한국 근대소설 속 '의식의 흐름' 기법을 중심으로 | 『한국근대문학연구』 24(1): 73–106 (검색 결과의 서지) | 1,535편 문장 길이·TTR로 기법사 재구성 | 같은 관점(문학사 범주를 계량으로 다시 묻기), 다른 시기 |
 | 차충환·김진영 2010; 차충환 2012; 서혜은 2010 | 「보심록」 계열; 〈신랑의 보쌈〉; 〈소양정〉 | [목록] | 같은 이야기가 신/고 표지를 오가고, 신소설이 고소설 구조를 빌림 | 뒷받침. 우리 '어긋난 22권'이 이런 사례를 계산으로 모은 목록. 「신랑의보쌈」은 모델 판정이 차충환 판정과 맞음 |

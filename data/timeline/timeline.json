@@ -1,5 +1,5 @@
 {
- "made": "12-28 13:36",
+ "made": "12-28 16:26",
  "events": [
   {
    "t": "12-15 21:00",
@@ -2610,6 +2610,60 @@
    "ts": 1798432440.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F1-R1-s686"
+  },
+  {
+   "t": "12-28 13:40",
+   "ts": 1798432800.0,
+   "kind": "과정",
+   "text": "세션 끊김 원인 분석(§20): VS Code 원격 연결이 정상 종료되면 확장 프로그램과 함께 세션이 즉시 꺼짐(12-25 22:38, 12-27 23:45 기록). 대기열은 계속 돌았지만 다음 실험을 넣는 일이 멈춰 GPU가 약 70시간(40%) 놂. 대책: 대기열 길게 채우기, 판정 수치 자동 계산(slm_auto_verdict.py), tmux 세션 안내. 무인 자동 진행기는 안전 검사에서 막힘"
+  },
+  {
+   "t": "12-28 13:45",
+   "ts": 1798433100.0,
+   "kind": "설계",
+   "text": "⑪ F1(학습 쪽 문맥 길이)·D1(두 교사 함께 SFT)·F6(반복 줄이는 생성)·F3 시드 보강 설계와 판정 규칙(§19·§21), 대기열 약 14시간 분량 투입"
+  },
+  {
+   "t": "12-28 13:46",
+   "ts": 1798433216.155,
+   "kind": "요청",
+   "text": "계속 진행, 판정 나오면 푸시"
+  },
+  {
+   "t": "12-28 14:39",
+   "ts": 1798436340.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F1-R1-s686"
+  },
+  {
+   "t": "12-28 14:39",
+   "ts": 1798436340.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F1-R3-s382"
+  },
+  {
+   "t": "12-28 15:35",
+   "ts": 1798439700.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F1-R3-s382"
+  },
+  {
+   "t": "12-28 15:35",
+   "ts": 1798439700.0,
+   "kind": "시작",
+   "text": "start (try 1): SLM_EPOCHS=6 SLM_TAG=-ep6 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-both"
+  },
+  {
+   "t": "12-28 16:19",
+   "ts": 1798442340.0,
+   "kind": "완료",
+   "text": "done: SLM_EPOCHS=6 SLM_TAG=-ep6 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-both"
+  },
+  {
+   "t": "12-28 16:19",
+   "ts": 1798442340.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_context.py f1"
   }
  ],
  "stages": [
@@ -3291,8 +3345,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.355,
- "span_hours": 236.6,
+ "busy_share": 0.351,
+ "span_hours": 239.4,
  "busy_hours": 84.1,
  "failures": 30,
  "plan": [
@@ -3352,7 +3406,7 @@
   "12-24": 14,
   "12-25": 14,
   "12-27": 5,
-  "12-28": 2
+  "12-28": 3
  },
  "work": [
   [
@@ -3404,6 +3458,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798432580.2838,
+ "now": 1798442784.381223,
  "running": []
 }

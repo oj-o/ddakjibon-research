@@ -43,6 +43,17 @@ def d1():
     res["D1"] = r; return "\n".join(s)
 
 
+def d2():
+    rows = {r["key"]: r for r in jl(OUT / "distill_runs_21b.jsonl")}; s = ["D2 (대목 나누기, §22; 기준 +0.05, 같은 걸음 수의 한 교사 12회분과 비교)"]; r = {}
+    for t in ("gemma", "qwen"):
+        k = f"Ca-sft-slm-{t}-split-ep4"
+        if k not in rows: s.append(f"- {t}: 아직 없음 ({k})"); continue
+        a = rows[k]["agreement"][t]["name_jaccard"]; ref = rows.get(f"Ca-sft-slm-{t}-ep12", {}).get("agreement", {}).get(t, {}).get("name_jaccard")
+        d = None if ref is None else round(a - ref, 4); r[t] = dict(split=a, ep12=ref, diff=d, parsed=rows[k].get("parsed"))
+        s.append(f"- {t} 기준 이름 J: 나누기 {a} vs 12회분 {ref} (차 {d:+.4f}) -> " + ("사례를 늘리면 나아짐" if d is not None and d > .05 else "기준 안"))
+    res["D2"] = r; return "\n".join(s)
+
+
 def f6():
     p = OUT / "decode.json"
     if not p.exists(): return "F6: 아직 없음 (decode.json)"
@@ -70,6 +81,6 @@ def f3s():
 
 
 if __name__ == "__main__":
-    for f in (f1, d1, f6, f3s): L.append(f())
+    for f in (f1, d1, d2, f6, f3s): L.append(f())
     (OUT / "auto_verdict.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "auto_verdict.txt").write_text("\n\n".join(L) + "\n", encoding="utf-8"); print("\n\n".join(L))

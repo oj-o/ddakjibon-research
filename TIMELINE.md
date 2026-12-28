@@ -1,10 +1,10 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 12-28 13:36 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 12-28 16:26 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 236.6시간 가운데 계산이 돈 시간은 84.1시간(36%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 239.4시간 가운데 계산이 돈 시간은 84.1시간(35%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
 - 실패와 문제는 30건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
@@ -495,3 +495,12 @@
 | 12-28 13:12 | 요청 | 상황 보고 |
 | 12-28 13:25 | 요청 | 세션이 끊겨도 계속, 왜 끊겼는지 원인도 분석하여 연구과정 추가 |
 | 12-28 13:34 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F1-R1-s686 |
+| 12-28 13:40 | 과정 | 세션 끊김 원인 분석(§20): VS Code 원격 연결이 정상 종료되면 확장 프로그램과 함께 세션이 즉시 꺼짐(12-25 22:38, 12-27 23:45 기록). 대기열은 계속 돌았지만 다음 실험을 넣는 일이 멈춰 GPU가 약 70시간(40%) 놂. 대책: 대기열 길게 채우기, 판정 수치 자동 계산(slm_auto_verdict.py), tmux 세션 안내. 무인 자동 진행기는 안전 검사에서 막힘 |
+| 12-28 13:45 | 설계 | ⑪ F1(학습 쪽 문맥 길이)·D1(두 교사 함께 SFT)·F6(반복 줄이는 생성)·F3 시드 보강 설계와 판정 규칙(§19·§21), 대기열 약 14시간 분량 투입 |
+| 12-28 13:46 | 요청 | 계속 진행, 판정 나오면 푸시 |
+| 12-28 14:39 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F1-R1-s686 |
+| 12-28 14:39 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F1-R3-s382 |
+| 12-28 15:35 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F1-R3-s382 |
+| 12-28 15:35 | 시작 | start (try 1): SLM_EPOCHS=6 SLM_TAG=-ep6 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-both |
+| 12-28 16:19 | 완료 | done: SLM_EPOCHS=6 SLM_TAG=-ep6 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-both |
+| 12-28 16:19 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_context.py f1 |
