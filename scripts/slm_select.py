@@ -36,6 +36,8 @@ ARMS.update({"F1-R1-s686": ("X", dict(rep="R1", seq=686, batch=12)), "F1-R3-s382
 ARMS.update({f"F3-{m}-d{int(d * 100)}-s2": ("X", dict(rep="R3", model=mdl, data=d, seed=2)) for m, mdl in (("8b", "kanana-8b-instruct"), ("21b", "kanana-2.1b-base")) for d in (.25, .5, 1.)})
 # F7 (12-29, EXPERIMENT_SLM.md §25): learning rate, all data, seed 2 (the F3 seed-2 runs are the 2e-4 reference); 2.1B also seed 1 (A2-kanana-base)
 ARMS.update({f"F7-{m}-lr{n}-s2": ("X", dict(rep="R3", model=mdl, data=1., seed=2, lr=lr)) for m, mdl in (("8b", "kanana-8b-instruct"), ("21b", "kanana-2.1b-base")) for n, lr in (("1e4", 1e-4), ("4e4", 4e-4))})
+# F8 (12-29, §27): lr 1e-4 was still improving at the last step, so 6 passes instead of 4
+ARMS.update({f"F8-21b-lr1e4-p6-s{s}": ("X", dict(rep="R3", model="kanana-2.1b-base", data=1., seed=s, lr=1e-4, passes=6)) for s in (1, 2)})
 ARMS["F7-21b-lr1e4-s1"] = ("X", dict(rep="R3", model="kanana-2.1b-base", data=1., seed=1, lr=1e-4))
 OFFLOAD = os.environ.get("SLM_OFFLOAD") == "1"     # AdamW states on the CPU (same fp32 AdamW math); used for A3-r64 on the 8B model (12-25)
 
@@ -222,7 +224,7 @@ def run(arm, out, decision, smoke):
         progress(arm, f"{arm} 학습", 0, 1)
         threading.Thread(target=lambda: [progress(*LAST["args"]) for _ in iter(lambda: stop.wait(600), True)], daemon=True).start()     # the monitor calls a stage stalled after 40 min without news
     try:
-        model = Slm(cfg); model.arm = arm; model.train(body, 4, [texts[i] for i in valid][:3 if smoke else 12], smoke=30 if smoke else 0)
+        model = Slm(cfg); model.arm = arm; model.train(body, cfg.get("passes", 4), [texts[i] for i in valid][:3 if smoke else 12], smoke=30 if smoke else 0)
         if not smoke:                     # keep the trained parts (LoRA, new token rows) for the loser analysis (slm_loser.py); runs/ is not in git
             keep = Path("runs/slm"); keep.mkdir(parents=True, exist_ok=True)
             torch.save({n: p.detach().cpu() for n, p in model.net.named_parameters() if p.requires_grad} | {"_extra": {n: t.detach().cpu() for n, t in getattr(model, "extra_params", {}).items()}}, keep / f"{arm}.pt")

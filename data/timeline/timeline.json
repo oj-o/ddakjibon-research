@@ -1,5 +1,5 @@
 {
- "made": "12-29 17:47",
+ "made": "12-29 21:57",
  "events": [
   {
    "t": "12-15 21:00",
@@ -2750,6 +2750,12 @@
    "text": "FAILED (try 1, exit 1): PYTHONPATH=scripts scripts/slm_decode.py report"
   },
   {
+   "t": "12-28 16:47",
+   "ts": 1798444020.0,
+   "kind": "과정",
+   "text": "⑪ F6 첫 실행 실패(SMOKE 정의가 주석 안에 있음), 고쳐서 D2 뒤로 다시 넣음"
+  },
+  {
    "t": "12-28 16:48",
    "ts": 1798444080.0,
    "kind": "시작",
@@ -2924,6 +2930,18 @@
    "text": "done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F3 seed 2"
   },
   {
+   "t": "12-29 01:50",
+   "ts": 1798476600.0,
+   "kind": "판정",
+   "text": "⑪ D2 기준 안(이름 J 0.327/0.287), F6 탐욕+rp1.15 채택(반복 0.20→0.016), F3 시드 2 판정 유지"
+  },
+  {
+   "t": "12-29 15:45",
+   "ts": 1798526700.0,
+   "kind": "과정",
+   "text": "서버 재시동으로 상주 프로그램이 모두 꺼짐. 대기열은 01:50에 이미 바닥나 GPU 약 16시간 유휴"
+  },
+  {
    "t": "12-29 17:45",
    "ts": 1798533956.918,
    "kind": "요청",
@@ -2940,6 +2958,84 @@
    "ts": 1798534020.0,
    "kind": "재시작",
    "text": "queue started (pid 13777)"
+  },
+  {
+   "t": "12-29 17:52",
+   "ts": 1798534320.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s2"
+  },
+  {
+   "t": "12-29 17:52",
+   "ts": 1798534320.0,
+   "kind": "설계",
+   "text": "⑪ F7 학습률(1e-4·4e-4) 설계·투입, ensure_djb.sh(5분·재시동 때 자동 복구) 설치(§25·§26)"
+  },
+  {
+   "t": "12-29 18:15",
+   "ts": 1798535746.979,
+   "kind": "요청",
+   "text": "현재 기록들 공유폴더에 기록"
+  },
+  {
+   "t": "12-29 18:55",
+   "ts": 1798538100.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s2"
+  },
+  {
+   "t": "12-29 18:55",
+   "ts": 1798538100.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr4e4-s2"
+  },
+  {
+   "t": "12-29 19:50",
+   "ts": 1798541400.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr4e4-s2"
+  },
+  {
+   "t": "12-29 19:50",
+   "ts": 1798541400.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s1"
+  },
+  {
+   "t": "12-29 20:37",
+   "ts": 1798544220.0,
+   "kind": "실패",
+   "text": "FAILED (try 1, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s1"
+  },
+  {
+   "t": "12-29 20:40",
+   "ts": 1798544400.0,
+   "kind": "시작",
+   "text": "start (try 2): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s1"
+  },
+  {
+   "t": "12-29 21:36",
+   "ts": 1798547760.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s1"
+  },
+  {
+   "t": "12-29 21:36",
+   "ts": 1798547760.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F7 2.1B"
+  },
+  {
+   "t": "12-29 21:36",
+   "ts": 1798547760.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F7 2.1B"
+  },
+  {
+   "t": "12-29 21:36",
+   "ts": 1798547760.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr1e4-s2"
   }
  ],
  "stages": [
@@ -3621,10 +3717,10 @@
    "why": ""
   }
  ],
- "busy_share": 0.318,
- "span_hours": 264.7,
+ "busy_share": 0.313,
+ "span_hours": 268.9,
  "busy_hours": 84.1,
- "failures": 35,
+ "failures": 36,
  "plan": [
   {
    "stage": "4. 신경망 학습 (분류와 대조학습)",
@@ -3683,7 +3779,7 @@
   "12-25": 14,
   "12-27": 5,
   "12-28": 3,
-  "12-29": 1
+  "12-29": 2
  },
  "work": [
   [
@@ -3735,6 +3831,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798534068.5784366,
+ "now": 1798549074.7682548,
  "running": []
 }

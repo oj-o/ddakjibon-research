@@ -98,7 +98,19 @@ def f7():
 ARMS_F7 = {"F7-8b-lr1e4-s2", "F7-8b-lr4e4-s2", "F7-21b-lr1e4-s2", "F7-21b-lr4e4-s2", "F7-21b-lr1e4-s1"}
 
 
+def f8():
+    rows = {r["key"]: r for r in jl(OUT / "select.jsonl") if r.get("status", "done") == "done" and not r.get("smoke")}
+    s = ["F8 1e-4로 6회분 (§27; 같은 시드의 1e-4 4회분보다 0.02 넘게 낮으면 '나음'; 두 시드 모두일 때만)"]; r = {}
+    for seed in (1, 2):
+        k, base = f"F8-21b-lr1e4-p6-s{seed}", f"F7-21b-lr1e4-s{seed}"
+        b, v = rows.get(base, {}).get("bpc_mean"), rows.get(k, {}).get("bpc_mean")
+        if v is None or b is None: s.append(f"- {k}: 아직 없음"); continue
+        d = round(v - b, 4); r[k] = dict(bpc=v, ref=base, ref_bpc=b, diff=d, best_step=rows[k].get("best_step"), steps=rows[k].get("steps"))
+        s.append(f"- {k}: {v} vs {base} {b} (차 {d:+.4f}, 최적 걸음 {rows[k].get('best_step')}/{rows[k].get('steps')}) -> " + ("나음" if d < -BAR else "나쁨" if d > BAR else "기준 안"))
+    res["F8"] = r; return "\n".join(s)
+
+
 if __name__ == "__main__":
-    for f in (f1, d1, d2, f6, f3s, f7): L.append(f())
+    for f in (f1, d1, d2, f6, f3s, f7, f8): L.append(f())
     (OUT / "auto_verdict.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "auto_verdict.txt").write_text("\n\n".join(L) + "\n", encoding="utf-8"); print("\n\n".join(L))

@@ -134,3 +134,12 @@
   - ok PYTHONHASHSEED=0 scripts/slm_select.py F3-8b-d100-s2 
   - ok PYTHONPATH=scripts scripts/slm_auto_verdict.py 
 - 바뀐 파일: 14개
+
+## 2026-12-29 22:06
+
+- 실행 중: `scripts/slm_select.py F7-8b-lr1e4-s2 `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F7-21b-lr4e4-s2 
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F7-21b-lr1e4-s1 
+  - ok PYTHONPATH=scripts scripts/slm_auto_verdict.py 
+- 바뀐 파일: 8개

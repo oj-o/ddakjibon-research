@@ -1,12 +1,12 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 12-29 17:47 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 12-29 21:57 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 264.7시간 가운데 계산이 돈 시간은 84.1시간(32%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 268.9시간 가운데 계산이 돈 시간은 84.1시간(31%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
-- 실패와 문제는 35건 기록되었다.
+- 실패와 문제는 36건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
 
 ## 예상과 실제 (분)
@@ -518,6 +518,7 @@
 | 12-28 16:47 | 실패 | FAILED (try 4, exit 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
 | 12-28 16:47 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_decode.py report |
 | 12-28 16:47 | 실패 | FAILED (try 1, exit 1): PYTHONPATH=scripts scripts/slm_decode.py report |
+| 12-28 16:47 | 과정 | ⑪ F6 첫 실행 실패(SMOKE 정의가 주석 안에 있음), 고쳐서 D2 뒤로 다시 넣음 |
 | 12-28 16:48 | 시작 | passed over by control: PYTHONPATH=scripts scripts/slm_decode.py report |
 | 12-28 16:48 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F6 |
 | 12-28 16:48 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F6 |
@@ -547,6 +548,21 @@
 | 12-29 01:50 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-8b-d100-s2 |
 | 12-29 01:50 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F3 seed 2 |
 | 12-29 01:50 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F3 seed 2 |
+| 12-29 01:50 | 판정 | ⑪ D2 기준 안(이름 J 0.327/0.287), F6 탐욕+rp1.15 채택(반복 0.20→0.016), F3 시드 2 판정 유지 |
+| 12-29 15:45 | 과정 | 서버 재시동으로 상주 프로그램이 모두 꺼짐. 대기열은 01:50에 이미 바닥나 GPU 약 16시간 유휴 |
 | 12-29 17:45 | 요청 | 진행 보고 |
 | 12-29 17:47 | 재시작 | queue started (pid 13765) |
 | 12-29 17:47 | 재시작 | queue started (pid 13777) |
+| 12-29 17:52 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s2 |
+| 12-29 17:52 | 설계 | ⑪ F7 학습률(1e-4·4e-4) 설계·투입, ensure_djb.sh(5분·재시동 때 자동 복구) 설치(§25·§26) |
+| 12-29 18:15 | 요청 | 현재 기록들 공유폴더에 기록 |
+| 12-29 18:55 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s2 |
+| 12-29 18:55 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr4e4-s2 |
+| 12-29 19:50 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr4e4-s2 |
+| 12-29 19:50 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s1 |
+| 12-29 20:37 | 실패 | FAILED (try 1, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s1 |
+| 12-29 20:40 | 시작 | start (try 2): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s1 |
+| 12-29 21:36 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-21b-lr1e4-s1 |
+| 12-29 21:36 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F7 2.1B |
+| 12-29 21:36 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F7 2.1B |
+| 12-29 21:36 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr1e4-s2 |
