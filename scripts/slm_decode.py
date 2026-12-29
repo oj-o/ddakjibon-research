@@ -10,7 +10,8 @@ import json, sys, time
 import numpy as np, torch
 from pathlib import Path
 
-OUT = Path(os.environ.get("DECODE_OUT", "data/slm")); RAW = OUT / "decode_raw.json"   # DECODE_OUT: a test folder; SMOKE = os.environ.get("SLM_SMOKE") == "1"
+OUT = Path(os.environ.get("DECODE_OUT", "data/slm")); RAW = OUT / "decode_raw.json"   # DECODE_OUT: a test folder
+SMOKE = os.environ.get("SLM_SMOKE") == "1"   # 3 prompts only, results not kept
 SETTINGS = {  # name: (characters, generate() arguments)
     "greedy": (100, dict(do_sample=False)),
     "greedy-rp1.15": (100, dict(do_sample=False, repetition_penalty=1.15)),

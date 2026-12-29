@@ -80,7 +80,25 @@ def f3s():
     res["F3s2"] = r; return "\n".join(s)
 
 
+def f7():
+    rows = {r["key"]: r for r in jl(OUT / "select.jsonl") if r.get("status", "done") == "done" and not r.get("smoke")}
+    s = ["F7 학습률 (§25; 같은 시드의 2e-4보다 0.02 넘게 낮으면 '나음', 0.02 넘게 높으면 '나쁨')"]; r = {}
+    ref = {("8b", 2): "F3-8b-d100-s2", ("21b", 2): "F3-21b-d100-s2", ("21b", 1): "A2-kanana-base"}
+    for (m, seed), base in ref.items():
+        for n in ("1e4", "4e4"):
+            k = f"F7-{m}-lr{n}-s{seed}"
+            if k not in ARMS_F7: continue
+            b, v = rows.get(base, {}).get("bpc_mean"), rows.get(k, {}).get("bpc_mean")
+            if v is None: s.append(f"- {k}: 아직 없음"); continue
+            d = round(v - b, 4); r[k] = dict(bpc=v, ref=base, ref_bpc=b, diff=d, best_step=rows[k].get("best_step"))
+            s.append(f"- {k}: {v} vs {base} {b} (차 {d:+.4f}, 최적 걸음 {rows[k].get('best_step')}) -> " + ("나음" if d < -BAR else "나쁨" if d > BAR else "기준 안"))
+    res["F7"] = r; return "\n".join(s)
+
+
+ARMS_F7 = {"F7-8b-lr1e4-s2", "F7-8b-lr4e4-s2", "F7-21b-lr1e4-s2", "F7-21b-lr4e4-s2", "F7-21b-lr1e4-s1"}
+
+
 if __name__ == "__main__":
-    for f in (f1, d1, d2, f6, f3s): L.append(f())
+    for f in (f1, d1, d2, f6, f3s, f7): L.append(f())
     (OUT / "auto_verdict.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "auto_verdict.txt").write_text("\n\n".join(L) + "\n", encoding="utf-8"); print("\n\n".join(L))

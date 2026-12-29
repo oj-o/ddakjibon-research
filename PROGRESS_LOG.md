@@ -125,3 +125,12 @@
   - ok PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_context.py f1 
   - ok PYTHONPATH=scripts scripts/slm_auto_verdict.py 
 - 바뀐 파일: 13개
+
+## 2026-12-29 17:54
+
+- 실행 중: `scripts/slm_select.py F7-21b-lr1e4-s2 `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F3-8b-d50-s2 
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F3-8b-d100-s2 
+  - ok PYTHONPATH=scripts scripts/slm_auto_verdict.py 
+- 바뀐 파일: 14개

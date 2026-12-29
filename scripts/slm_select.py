@@ -34,6 +34,9 @@ ARMS.update({f"F3-{m}-d{int(d * 100)}": ("X", dict(rep="R3", model=mdl, data=d))
 ARMS.update({"F1-R1-s686": ("X", dict(rep="R1", seq=686, batch=12)), "F1-R3-s382": ("X", dict(rep="R3", seq=382, batch=21))})
 # F3 seed 2 (12-28, §21): the curve again with seed 2, 100% included (the 100% points of seed 1 are A2-kanana8b and A2-kanana-base)
 ARMS.update({f"F3-{m}-d{int(d * 100)}-s2": ("X", dict(rep="R3", model=mdl, data=d, seed=2)) for m, mdl in (("8b", "kanana-8b-instruct"), ("21b", "kanana-2.1b-base")) for d in (.25, .5, 1.)})
+# F7 (12-29, EXPERIMENT_SLM.md §25): learning rate, all data, seed 2 (the F3 seed-2 runs are the 2e-4 reference); 2.1B also seed 1 (A2-kanana-base)
+ARMS.update({f"F7-{m}-lr{n}-s2": ("X", dict(rep="R3", model=mdl, data=1., seed=2, lr=lr)) for m, mdl in (("8b", "kanana-8b-instruct"), ("21b", "kanana-2.1b-base")) for n, lr in (("1e4", 1e-4), ("4e4", 4e-4))})
+ARMS["F7-21b-lr1e4-s1"] = ("X", dict(rep="R3", model="kanana-2.1b-base", data=1., seed=1, lr=1e-4))
 OFFLOAD = os.environ.get("SLM_OFFLOAD") == "1"     # AdamW states on the CPU (same fp32 AdamW math); used for A3-r64 on the 8B model (12-25)
 
 
@@ -101,7 +104,7 @@ class NewRowsHead(nn.Module):
 class Slm(mc.Big):
     """Study ⑥'s Big with a representation (R1/R2/R3), a LoRA rank, optional embedding training and a seed."""
     def __init__(self, cfg):
-        self.cfg, self.mode, self.lr = cfg, "lora", 2e-4; snap = sc.snapshot(cfg["model"]); self.tok = AutoTokenizer.from_pretrained(snap)
+        self.cfg, self.mode, self.lr = cfg, "lora", cfg.get("lr", 2e-4); snap = sc.snapshot(cfg["model"]); self.tok = AutoTokenizer.from_pretrained(snap)
         self.net = AutoModelForCausalLM.from_pretrained(snap, dtype=torch.bfloat16).to(DEV); self.size = sum(p.numel() for p in self.net.parameters()); self.micro = 4
         rows = self.net.get_input_embeddings().weight.shape[0]; self.base = max(rows, len(self.tok)); self.tied = self.net.get_output_embeddings().weight is self.net.get_input_embeddings().weight
         chars = sc.vocab(cfg["model"]) if cfg["rep"] == "R3" else None

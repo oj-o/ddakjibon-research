@@ -1,12 +1,12 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 12-28 16:26 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 12-29 17:47 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 239.4시간 가운데 계산이 돈 시간은 84.1시간(35%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 264.7시간 가운데 계산이 돈 시간은 84.1시간(32%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
-- 실패와 문제는 30건 기록되었다.
+- 실패와 문제는 35건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
 
 ## 예상과 실제 (분)
@@ -504,3 +504,49 @@
 | 12-28 15:35 | 시작 | start (try 1): SLM_EPOCHS=6 SLM_TAG=-ep6 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-both |
 | 12-28 16:19 | 완료 | done: SLM_EPOCHS=6 SLM_TAG=-ep6 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-both |
 | 12-28 16:19 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_context.py f1 |
+| 12-28 16:28 | 완료 | done: PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_context.py f1 |
+| 12-28 16:28 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F1 D1 |
+| 12-28 16:28 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F1 D1 |
+| 12-28 16:28 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
+| 12-28 16:28 | 실패 | FAILED (try 1, exit 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
+| 12-28 16:29 | 판정 | ⑪ F1: 학습 구간을 맞춰도 R3가 약 0.05비트 낮음(문맥 몫 거의 없음). D1: 두 교사 함께 이름 J 0.332/0.324, +0.05 기준 안 |
+| 12-28 16:31 | 시작 | start (try 2): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
+| 12-28 16:31 | 실패 | FAILED (try 2, exit 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
+| 12-28 16:37 | 시작 | start (try 3): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
+| 12-28 16:37 | 실패 | FAILED (try 3, exit 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
+| 12-28 16:46 | 시작 | start (try 4): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
+| 12-28 16:47 | 실패 | FAILED (try 4, exit 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
+| 12-28 16:47 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_decode.py report |
+| 12-28 16:47 | 실패 | FAILED (try 1, exit 1): PYTHONPATH=scripts scripts/slm_decode.py report |
+| 12-28 16:48 | 시작 | passed over by control: PYTHONPATH=scripts scripts/slm_decode.py report |
+| 12-28 16:48 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F6 |
+| 12-28 16:48 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F6 |
+| 12-28 16:48 | 시작 | start (try 1): SLM_EPOCHS=4 SLM_TAG=-ep4 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen-split |
+| 12-28 17:20 | 완료 | done: SLM_EPOCHS=4 SLM_TAG=-ep4 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-qwen-split |
+| 12-28 17:20 | 시작 | start (try 1): SLM_EPOCHS=4 SLM_TAG=-ep4 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma-split |
+| 12-28 17:51 | 완료 | done: SLM_EPOCHS=4 SLM_TAG=-ep4 SLM_REL=runs/slm/small21 SLM_RUNS=data/slm/distill_runs_21b.jsonl PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_distill.py Ca-sft-slm-gemma-split |
+| 12-28 17:51 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after D2 |
+| 12-28 17:51 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after D2 |
+| 12-28 17:51 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run  # F6 retry (SMOKE fix) |
+| 12-28 18:41 | 완료 | done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run  # F6 retry (SMOKE fix) |
+| 12-28 18:41 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_decode.py report  # F6 retry |
+| 12-28 18:41 | 완료 | done: PYTHONPATH=scripts scripts/slm_decode.py report  # F6 retry |
+| 12-28 18:41 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F6 retry |
+| 12-28 18:41 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F6 retry |
+| 12-28 18:41 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-21b-d25-s2 |
+| 12-28 19:02 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-21b-d25-s2 |
+| 12-28 19:02 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-21b-d50-s2 |
+| 12-28 19:32 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-21b-d50-s2 |
+| 12-28 19:32 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-21b-d100-s2 |
+| 12-28 20:27 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-21b-d100-s2 |
+| 12-28 20:27 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-8b-d25-s2 |
+| 12-28 21:31 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-8b-d25-s2 |
+| 12-28 21:31 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-8b-d50-s2 |
+| 12-28 23:01 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-8b-d50-s2 |
+| 12-28 23:01 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-8b-d100-s2 |
+| 12-29 01:50 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F3-8b-d100-s2 |
+| 12-29 01:50 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F3 seed 2 |
+| 12-29 01:50 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F3 seed 2 |
+| 12-29 17:45 | 요청 | 진행 보고 |
+| 12-29 17:47 | 재시작 | queue started (pid 13765) |
+| 12-29 17:47 | 재시작 | queue started (pid 13777) |
