@@ -1,0 +1,41 @@
+{
+ "train_chars": 9254529,
+ "kept_docs": 18438,
+ "kept_chars": 70465654,
+ "dropped": {
+  "after 1945 or no year": 30929,
+  "short": 293676,
+  "hanja-heavy": 49977,
+  "overlap with scored books": 6
+ },
+ "sets": {
+  "1x": {
+   "docs": 2406,
+   "chars": 9260241,
+   "by_source": {
+    "magazine": 1066,
+    "gongu": 512,
+    "news_archive": 828
+   },
+   "years": [
+    1883,
+    1927,
+    1945
+   ]
+  },
+  "3x": {
+   "docs": 6848,
+   "chars": 27904370,
+   "by_source": {
+    "magazine": 3057,
+    "gongu": 1502,
+    "news_archive": 2289
+   },
+   "years": [
+    1883,
+    1927,
+    1945
+   ]
+  }
+ }
+}

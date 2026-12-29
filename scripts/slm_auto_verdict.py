@@ -110,7 +110,19 @@ def f8():
     res["F8"] = r; return "\n".join(s)
 
 
+def f9():
+    rows = {r["key"]: r for r in jl(OUT / "select.jsonl") if r.get("status", "done") == "done" and not r.get("smoke")}
+    s = ["F9 바깥 글 섞기 (§28; 같은 시드의 딱지본만 학습보다 0.02 넘게 낮으면 '나음', 0.02 넘게 높으면 '나쁨')"]; r = {}
+    for k, base, half in (("F9-21b-ext1-s2", "F3-21b-d100-s2", "F3-21b-d50-s2"), ("F9-21b-ext3-s2", "F3-21b-d100-s2", "F3-21b-d50-s2"), ("F9-8b-ext1-s2", "F3-8b-d100-s2", "F3-8b-d50-s2")):
+        b, v, h = (rows.get(x, {}).get("bpc_mean") for x in (base, k, half))
+        if v is None or b is None: s.append(f"- {k}: 아직 없음"); continue
+        d = round(v - b, 4); share = round((b - v) / (h - b), 2) if h and h > b else None
+        r[k] = dict(bpc=v, ref=base, ref_bpc=b, diff=d, share_of_ddakjibon_doubling=share, best_step=rows[k].get("best_step"), steps=rows[k].get("steps"))
+        s.append(f"- {k}: {v} vs {base} {b} (차 {d:+.4f}; 딱지본 두 배 효과 {round(h - b, 4) if h else '?'}의 {share}배, 최적 걸음 {rows[k].get('best_step')}/{rows[k].get('steps')}) -> " + ("나음" if d < -BAR else "나쁨" if d > BAR else "기준 안"))
+    res["F9"] = r; return "\n".join(s)
+
+
 if __name__ == "__main__":
-    for f in (f1, d1, d2, f6, f3s, f7, f8): L.append(f())
+    for f in (f1, d1, d2, f6, f3s, f7, f8, f9): L.append(f())
     (OUT / "auto_verdict.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "auto_verdict.txt").write_text("\n\n".join(L) + "\n", encoding="utf-8"); print("\n\n".join(L))
