@@ -37,3 +37,8 @@ output/chatlog/
 *.zip
 *.pt
 *.safetensors
+
+# packaging
+build/
+*.egg-info/
+dist/

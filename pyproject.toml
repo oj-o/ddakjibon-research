@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ddakjibon-slm"
+version = "0.1.0"
+description = "딱지본(1910~30년대 한국 대중소설) 적응 언어모델과 옛 한글 도구"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.3", "transformers>=4.51", "safetensors>=0.4", "huggingface_hub>=0.23"]
+
+[project.scripts]
+ddakjibon-web = "ddakjibon_slm.web:main"
+
+[tool.setuptools]
+packages = ["ddakjibon_slm"]
+
+[tool.setuptools.package-data]
+ddakjibon_slm = ["pua2jamo.json", "static/*.html", "MODEL_CARD.md"]

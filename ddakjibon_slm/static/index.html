@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>딱지본 SLM</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f1d1a;--muted:#6b665e;--line:#e2ddd3;--panel:#fff;--accent:#7a3e1d;--s1:#fbeee2;--s2:#f5d3b5;--s3:#eaa877;--s4:#d0703c;--s5:#9c4316}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--fg:#ece8e1;--muted:#a59f95;--line:#3a3732;--panel:#24221f;--accent:#e9a46f;--s1:#3a2a1f;--s2:#5a3820;--s3:#86501f;--s4:#b8692a;--s5:#e9944a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:26px;margin:0 0 4px;font-weight:600}.lede{color:var(--muted);margin:0 0 18px}
+.status{font-size:14px;color:var(--muted);margin-bottom:16px}.status b{color:var(--fg)}
+nav{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;font:inherit;color:var(--muted);cursor:pointer}
+nav button[aria-selected=true]{color:var(--fg);border-color:var(--accent);font-weight:600}
+textarea{width:100%;min-height:170px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:17px/1.8 "Noto Serif KR","Noto Serif CJK KR","HCR Batang","함초롬바탕",serif}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button.go{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;font:inherit;cursor:pointer}button.go:disabled{opacity:.5;cursor:wait}
+.out{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;min-height:60px;font:17px/1.9 "Noto Serif KR","Noto Serif CJK KR","HCR Batang","함초롬바탕",serif}
+.note{font-size:14px;color:var(--muted)}.err{color:#b3261e}
+.heat span{border-radius:3px;padding:1px 0}.l1{background:var(--s1)}.l2{background:var(--s2)}.l3{background:var(--s3)}.l4{background:var(--s4);color:#fff}.l5{background:var(--s5);color:#fff}
+.legend{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--muted);margin:8px 0}.legend i{display:inline-block;width:26px;height:14px;border-radius:3px}
+table{border-collapse:collapse;font-size:15px;margin-top:10px}td,th{border-bottom:1px solid var(--line);padding:4px 10px;text-align:left}
+section[hidden]{display:none}
+</style>
+</head>
+<body><div class="wrap">
+<h1>딱지본 SLM</h1>
+<p class="lede">1910~30년대 딱지본 소설 303권으로 적응시킨 한국어 언어모델입니다. 연구용이며, 결과는 기계 지표로만 검증했습니다.</p>
+<div class="status" id="status">모델 상태 확인 중…</div>
+<nav role="tablist">
+ <button role="tab" aria-selected="true" data-t="cont">이야기 잇기</button>
+ <button role="tab" aria-selected="false" data-t="surp">낯선 글자 찾기</button>
+ <button role="tab" aria-selected="false" data-t="conv">옛 한글 변환</button>
+</nav>
+
+<section id="cont">
+ <p class="note">딱지본 문체의 대목을 넣으면 뒤를 이어 씁니다. 옛 한글은 표준 옛한글 자모(예: ᄒᆞ)나 한양 PUA 글자 어느 쪽으로 넣어도 됩니다.</p>
+ <textarea id="cont-in" placeholder="예: 화셜 대명 셩화 년간에 한 재상이 잇스니 …"></textarea>
+ <div class="row"><label>길이 <input id="cont-n" type="number" min="20" max="600" value="200" style="width:5em"> 자</label>
+  <label><input id="cont-sample" type="checkbox"> 무작위 생성(매번 다름)</label>
+  <button class="go" id="cont-go">이어 쓰기</button><span class="note" id="cont-t"></span></div>
+ <div class="out" id="cont-out"></div>
+ <p class="note">기본은 탐욕 생성 + 반복 억제(repetition_penalty 1.15)입니다. 생성 글은 표면 통계로 실제 글과 구별됩니다(판별기 AUC 0.9 안팎). 원문 대용으로 쓰지 마세요.</p>
+</section>
+
+<section id="surp" hidden>
+ <p class="note">글자마다 모델이 얼마나 놀랐는지(비트)를 색으로 보여 줍니다. 진할수록 낯선 글자이고, 전사 오류이거나 드문 표기일 수 있습니다. 최대 4,000자.</p>
+ <textarea id="surp-in" placeholder="검토할 대목을 붙여 넣으세요"></textarea>
+ <div class="row"><button class="go" id="surp-go">점수 매기기</button><span class="note" id="surp-t"></span></div>
+ <div class="legend">낮음 <i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i> 높음 <span id="surp-scale"></span></div>
+ <div class="out heat" id="surp-out"></div>
+ <div id="surp-top"></div>
+ <p class="note">참고: 인공 오류 시험에서 이 모델의 오류 찾기(AUC 0.943)는 값싼 글자 3-gram보다 0.011 높은 데 그쳤습니다. 후보를 좁히는 보조 도구로 쓰고, 판단은 원본 대조로 하세요.</p>
+</section>
+
+<section id="conv" hidden>
+ <p class="note">한양 PUA 옛 한글(글꼴이 없으면 □로 보임) ↔ 표준 옛한글 자모. 모델 없이도 됩니다.</p>
+ <textarea id="conv-in" placeholder="변환할 글"></textarea>
+ <div class="row"><button class="go" id="conv-jamo">PUA → 표준 자모</button><button class="go" id="conv-pua">표준 자모 → PUA</button></div>
+ <div class="out" id="conv-out"></div>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==b.dataset.t)});
+async function api(body){const r=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+async function status(){try{const j=await (await fetch("/status")).json();
+ $("status").innerHTML=j.ready?`모델 <b>${esc(j.info.model)}</b> 준비됨 (${j.info.device}${j.info.bpc?", 시험 BPC "+j.info.bpc:""})`:(j.error?`<span class="err">${esc(j.error)}</span>`:"모델을 올리는 중입니다 (처음에는 몇 분 걸립니다)…");
+ if(!j.ready&&!j.error)setTimeout(status,5000)}catch(e){$("status").textContent="서버에 연결할 수 없습니다"}}
+status();
+function busy(btn,on){btn.disabled=on}
+$("cont-go").onclick=async()=>{const b=$("cont-go");busy(b,1);$("cont-out").textContent="생성 중…";
+ try{const j=await api({task:"continue",text:$("cont-in").value,chars:+$("cont-n").value,sample:$("cont-sample").checked});$("cont-out").textContent=j.text;$("cont-t").textContent=j.seconds+"초"}
+ catch(e){$("cont-out").innerHTML=`<span class="err">${esc(e.message)}</span>`}busy(b,0)};
+$("surp-go").onclick=async()=>{const b=$("surp-go");busy(b,1);$("surp-out").textContent="계산 중…";$("surp-top").innerHTML="";
+ try{const j=await api({task:"surprisal",text:$("surp-in").value});const cut=[2,4,7,10];
+  const lv=x=>x<cut[0]?1:x<cut[1]?2:x<cut[2]?3:x<cut[3]?4:5;const box=$("surp-out");box.innerHTML="";
+  j.chars.forEach((c,i)=>{const s=document.createElement("span");s.className="l"+lv(j.bits[i]);s.title=j.bits[i]+" 비트";s.textContent=c;box.appendChild(s)});
+  $("surp-scale").textContent="(경계: 2·4·7·10비트, 평균 "+j.bpc+" 비트/글자)";$("surp-t").textContent=j.seconds+"초";
+  const idx=j.bits.map((b,i)=>[b,i]).filter(x=>j.chars[x[1]].trim()).sort((a,b)=>b[0]-a[0]).slice(0,10);
+  $("surp-top").innerHTML="<table><tr><th>순위</th><th>글자</th><th>앞뒤</th><th>비트</th></tr>"+idx.map(([b,i],k)=>`<tr><td>${k+1}</td><td>${esc(j.chars[i])}</td><td>${esc(j.chars.slice(Math.max(0,i-6),i).join(""))}<b>${esc(j.chars[i])}</b>${esc(j.chars.slice(i+1,i+7).join(""))}</td><td>${b}</td></tr>`).join("")+"</table>"}
+ catch(e){$("surp-out").innerHTML=`<span class="err">${esc(e.message)}</span>`}busy(b,0)};
+async function conv(key){try{const j=await api({task:"convert",text:$("conv-in").value});$("conv-out").textContent=j[key]}catch(e){$("conv-out").innerHTML=`<span class="err">${esc(e.message)}</span>`}}
+$("conv-jamo").onclick=()=>conv("jamo");$("conv-pua").onclick=()=>conv("pua");
+</script>
+</body></html>

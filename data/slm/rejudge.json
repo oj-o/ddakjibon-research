@@ -1,0 +1,441 @@
+{
+ "seed_sd": 0.0092,
+ "seed_sd_df": 16,
+ "rule": "gap >= max(0.02, 2*SD*sqrt(2/n)) and book bootstrap 95% CI excludes 0 and seed pairs agree",
+ "items": [
+  {
+   "gap": -0.1031,
+   "ci": [
+    -0.1113,
+    -0.0951
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    -0.1031
+   ],
+   "same_sign": true,
+   "books_a_better": 62,
+   "books": 63,
+   "old_rule": "A 나음",
+   "verdict": "A 나음",
+   "screening": true,
+   "name": "A1 표현: R3 대 R1 (2.1B instruct)",
+   "a": [
+    "A1-R3"
+   ],
+   "b": [
+    "A1-R1"
+   ],
+   "earlier": "R3 나음"
+  },
+  {
+   "gap": -0.1753,
+   "ci": [
+    -0.181,
+    -0.1696
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    -0.1753
+   ],
+   "same_sign": true,
+   "books_a_better": 63,
+   "books": 63,
+   "old_rule": "A 나음",
+   "verdict": "A 나음",
+   "screening": true,
+   "name": "A2 바탕: 8B 대 2.1B instruct",
+   "a": [
+    "A2-kanana8b"
+   ],
+   "b": [
+    "A1-R3"
+   ],
+   "earlier": "8B 나음"
+  },
+  {
+   "gap": -0.0085,
+   "ci": [
+    -0.0105,
+    -0.0064
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    -0.0085
+   ],
+   "same_sign": true,
+   "books_a_better": 52,
+   "books": 63,
+   "old_rule": "비김",
+   "verdict": "비김",
+   "screening": true,
+   "name": "A2 바탕: 2.1B base 대 instruct",
+   "a": [
+    "A2-kanana-base"
+   ],
+   "b": [
+    "A1-R3"
+   ],
+   "earlier": "기준 안"
+  },
+  {
+   "gap": -0.0172,
+   "ci": [
+    -0.0215,
+    -0.0129
+   ],
+   "T": 0.02,
+   "n": 3,
+   "seed_pairs": [
+    -0.0228,
+    -0.0171,
+    -0.0116
+   ],
+   "same_sign": true,
+   "books_a_better": 53,
+   "books": 63,
+   "old_rule": "비김",
+   "verdict": "비김",
+   "screening": false,
+   "name": "A3/A4 용량: r=64 대 r=16 (8B, 시드 3)",
+   "a": [
+    "A3-r64",
+    "A4-top1-s2",
+    "A4-top1-s3"
+   ],
+   "b": [
+    "A2-kanana8b",
+    "A4-top2-s2",
+    "A4-top2-s3"
+   ],
+   "earlier": "비김(0.017) → r=16"
+  },
+  {
+   "gap": -0.049,
+   "ci": [
+    -0.0559,
+    -0.042
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    -0.049
+   ],
+   "same_sign": true,
+   "books_a_better": 59,
+   "books": 63,
+   "old_rule": "A 나음",
+   "verdict": "A 나음",
+   "screening": true,
+   "name": "X 용량: r=64 대 r=16 (2.1B base)",
+   "a": [
+    "X-base-r64"
+   ],
+   "b": [
+    "A2-kanana-base"
+   ],
+   "earlier": "r=64 나음(0.05), 8B 간격엔 못 미침"
+  },
+  {
+   "gap": -0.0876,
+   "ci": [
+    -0.0959,
+    -0.0793
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    -0.0876
+   ],
+   "same_sign": true,
+   "books_a_better": 62,
+   "books": 63,
+   "old_rule": "A 나음",
+   "verdict": "A 나음",
+   "screening": true,
+   "name": "F1 같은 본문 양: R3 대 R1",
+   "a": [
+    "F1-R3-s382"
+   ],
+   "b": [
+    "F1-R1-s686"
+   ],
+   "earlier": "R3 나음(약 0.09)"
+  },
+  {
+   "gap": -0.1284,
+   "ci": [
+    -0.1384,
+    -0.1188
+   ],
+   "T": 0.02,
+   "n": 2,
+   "seed_pairs": [
+    -0.1302,
+    -0.1266
+   ],
+   "same_sign": true,
+   "books_a_better": 63,
+   "books": 63,
+   "old_rule": "A 나음",
+   "verdict": "A 나음",
+   "screening": true,
+   "name": "F3 자료 100% 대 50% (8B, 시드 2)",
+   "a": [
+    "A2-kanana8b",
+    "F3-8b-d100-s2"
+   ],
+   "b": [
+    "F3-8b-d50",
+    "F3-8b-d50-s2"
+   ],
+   "earlier": "100% 나음"
+  },
+  {
+   "gap": -0.1403,
+   "ci": [
+    -0.15,
+    -0.1306
+   ],
+   "T": 0.02,
+   "n": 2,
+   "seed_pairs": [
+    -0.1382,
+    -0.1423
+   ],
+   "same_sign": true,
+   "books_a_better": 63,
+   "books": 63,
+   "old_rule": "A 나음",
+   "verdict": "A 나음",
+   "screening": true,
+   "name": "F3 자료 100% 대 50% (2.1B, 시드 2)",
+   "a": [
+    "A2-kanana-base",
+    "F3-21b-d100-s2"
+   ],
+   "b": [
+    "F3-21b-d50",
+    "F3-21b-d50-s2"
+   ],
+   "earlier": "100% 나음"
+  },
+  {
+   "gap": -0.0248,
+   "ci": [
+    -0.0277,
+    -0.0221
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    -0.0248
+   ],
+   "same_sign": true,
+   "books_a_better": 63,
+   "books": 63,
+   "old_rule": "A 나음",
+   "verdict": "비김",
+   "screening": true,
+   "name": "F7 학습률 1e-4 대 2e-4 (8B, 시드 2)",
+   "a": [
+    "F7-8b-lr1e4-s2"
+   ],
+   "b": [
+    "F3-8b-d100-s2"
+   ],
+   "earlier": "나음(-0.025)"
+  },
+  {
+   "gap": -0.011,
+   "ci": [
+    -0.0144,
+    -0.0077
+   ],
+   "T": 0.02,
+   "n": 2,
+   "seed_pairs": [
+    -0.0135,
+    -0.0085
+   ],
+   "same_sign": true,
+   "books_a_better": 48,
+   "books": 63,
+   "old_rule": "비김",
+   "verdict": "비김",
+   "screening": true,
+   "name": "F7 학습률 1e-4 대 2e-4 (2.1B, 시드 1·2)",
+   "a": [
+    "F7-21b-lr1e4-s1",
+    "F7-21b-lr1e4-s2"
+   ],
+   "b": [
+    "A2-kanana-base",
+    "F3-21b-d100-s2"
+   ],
+   "earlier": "기준 안"
+  },
+  {
+   "gap": 0.0756,
+   "ci": [
+    0.0655,
+    0.0875
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    0.0756
+   ],
+   "same_sign": true,
+   "books_a_better": 0,
+   "books": 63,
+   "old_rule": "A 나쁨",
+   "verdict": "A 나쁨",
+   "screening": true,
+   "name": "F7 학습률 4e-4 대 2e-4 (8B)",
+   "a": [
+    "F7-8b-lr4e4-s2"
+   ],
+   "b": [
+    "F3-8b-d100-s2"
+   ],
+   "earlier": "나쁨"
+  },
+  {
+   "gap": 0.0351,
+   "ci": [
+    0.0304,
+    0.04
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    0.0351
+   ],
+   "same_sign": true,
+   "books_a_better": 2,
+   "books": 63,
+   "old_rule": "A 나쁨",
+   "verdict": "A 나쁨",
+   "screening": true,
+   "name": "F7 학습률 4e-4 대 2e-4 (2.1B)",
+   "a": [
+    "F7-21b-lr4e4-s2"
+   ],
+   "b": [
+    "F3-21b-d100-s2"
+   ],
+   "earlier": "나쁨"
+  },
+  {
+   "gap": 0.0098,
+   "ci": [
+    0.008,
+    0.0116
+   ],
+   "T": 0.02,
+   "n": 2,
+   "seed_pairs": [
+    0.0114,
+    0.0082
+   ],
+   "same_sign": true,
+   "books_a_better": 4,
+   "books": 63,
+   "old_rule": "비김",
+   "verdict": "비김",
+   "screening": true,
+   "name": "F8 6회분 대 4회분 (2.1B, 1e-4, 시드 1·2)",
+   "a": [
+    "F8-21b-lr1e4-p6-s1",
+    "F8-21b-lr1e4-p6-s2"
+   ],
+   "b": [
+    "F7-21b-lr1e4-s1",
+    "F7-21b-lr1e4-s2"
+   ],
+   "earlier": "기준 안"
+  },
+  {
+   "gap": -0.0084,
+   "ci": [
+    -0.017,
+    -0.0005
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    -0.0084
+   ],
+   "same_sign": true,
+   "books_a_better": 31,
+   "books": 63,
+   "old_rule": "비김",
+   "verdict": "비김",
+   "screening": true,
+   "name": "F9 바깥 글 1배 (2.1B)",
+   "a": [
+    "F9-21b-ext1-s2"
+   ],
+   "b": [
+    "F3-21b-d100-s2"
+   ],
+   "earlier": "기준 안"
+  },
+  {
+   "gap": -0.0111,
+   "ci": [
+    -0.0242,
+    0.0012
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    -0.0111
+   ],
+   "same_sign": true,
+   "books_a_better": 30,
+   "books": 63,
+   "old_rule": "비김",
+   "verdict": "비김",
+   "screening": true,
+   "name": "F9 바깥 글 3배 (2.1B)",
+   "a": [
+    "F9-21b-ext3-s2"
+   ],
+   "b": [
+    "F3-21b-d100-s2"
+   ],
+   "earlier": "기준 안"
+  },
+  {
+   "gap": -0.0061,
+   "ci": [
+    -0.0156,
+    0.0025
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    -0.0061
+   ],
+   "same_sign": true,
+   "books_a_better": 30,
+   "books": 63,
+   "old_rule": "비김",
+   "verdict": "비김",
+   "screening": true,
+   "name": "F9 바깥 글 1배 (8B)",
+   "a": [
+    "F9-8b-ext1-s2"
+   ],
+   "b": [
+    "F3-8b-d100-s2"
+   ],
+   "earlier": "기준 안"
+  }
+ ]
+}
