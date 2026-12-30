@@ -1,5 +1,5 @@
 {
- "made": "12-29 23:27",
+ "made": "12-30 16:08",
  "events": [
   {
    "t": "12-15 21:00",
@@ -3060,6 +3060,168 @@
    "ts": 1798553493.994,
    "kind": "요청",
    "text": "진행 보고"
+  },
+  {
+   "t": "12-29 23:34",
+   "ts": 1798554887.571,
+   "kind": "요청",
+   "text": "다음 연구도 계속 진행"
+  },
+  {
+   "t": "12-29 23:40",
+   "ts": 1798555200.0,
+   "kind": "설계",
+   "text": "⑪ F9: 한국 역사 말뭉치(1946년 전, 공공 영역, 한글 위주 7,047만 자) 1배·3배를 학습에 섞기 설계·투입, 시험 책과 겹치는 글 6건 제외(§28)"
+  },
+  {
+   "t": "12-29 23:48",
+   "ts": 1798555707.25,
+   "kind": "요청",
+   "text": "계속 진행, 판정 나오면 푸시"
+  },
+  {
+   "t": "12-29 23:48",
+   "ts": 1798555734.42,
+   "kind": "요청",
+   "text": "모니터링 사이트 - 구글드라이브에 별도 표기, 바뀔 때마다 업데이트"
+  },
+  {
+   "t": "12-30 01:17",
+   "ts": 1798561020.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr1e4-s2"
+  },
+  {
+   "t": "12-30 01:17",
+   "ts": 1798561020.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr4e4-s2"
+  },
+  {
+   "t": "12-30 04:57",
+   "ts": 1798574220.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr4e4-s2"
+  },
+  {
+   "t": "12-30 04:57",
+   "ts": 1798574220.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F7"
+  },
+  {
+   "t": "12-30 04:57",
+   "ts": 1798574220.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F7"
+  },
+  {
+   "t": "12-30 04:57",
+   "ts": 1798574220.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s1"
+  },
+  {
+   "t": "12-30 05:58",
+   "ts": 1798577880.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s1"
+  },
+  {
+   "t": "12-30 05:58",
+   "ts": 1798577880.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s2"
+  },
+  {
+   "t": "12-30 06:53",
+   "ts": 1798581180.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s2"
+  },
+  {
+   "t": "12-30 06:53",
+   "ts": 1798581180.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F8"
+  },
+  {
+   "t": "12-30 06:53",
+   "ts": 1798581180.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F8"
+  },
+  {
+   "t": "12-30 06:53",
+   "ts": 1798581180.0,
+   "kind": "시작",
+   "text": "start (try 1): mkdir -p runs/slm/smoke_f9 && PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext3-s2 --smoke runs/slm/smoke_f9"
+  },
+  {
+   "t": "12-30 06:56",
+   "ts": 1798581360.0,
+   "kind": "완료",
+   "text": "done: mkdir -p runs/slm/smoke_f9 && PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext3-s2 --smoke runs/slm/smoke_f9"
+  },
+  {
+   "t": "12-30 06:56",
+   "ts": 1798581360.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext1-s2"
+  },
+  {
+   "t": "12-30 08:26",
+   "ts": 1798586760.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext1-s2"
+  },
+  {
+   "t": "12-30 08:26",
+   "ts": 1798586760.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext3-s2"
+  },
+  {
+   "t": "12-30 11:05",
+   "ts": 1798596300.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext3-s2"
+  },
+  {
+   "t": "12-30 11:05",
+   "ts": 1798596300.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F9 2.1B"
+  },
+  {
+   "t": "12-30 11:05",
+   "ts": 1798596300.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F9 2.1B"
+  },
+  {
+   "t": "12-30 11:05",
+   "ts": 1798596300.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-8b-ext1-s2"
+  },
+  {
+   "t": "12-30 16:07",
+   "ts": 1798614420.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-8b-ext1-s2"
+  },
+  {
+   "t": "12-30 16:07",
+   "ts": 1798614420.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F9"
+  },
+  {
+   "t": "12-30 16:07",
+   "ts": 1798614420.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F9"
   }
  ],
  "stages": [
@@ -3741,8 +3903,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.311,
- "span_hours": 270.4,
+ "busy_share": 0.293,
+ "span_hours": 287.1,
  "busy_hours": 84.1,
  "failures": 36,
  "plan": [
@@ -3803,7 +3965,7 @@
   "12-25": 14,
   "12-27": 5,
   "12-28": 3,
-  "12-29": 4
+  "12-29": 7
  },
  "work": [
   [
@@ -3855,6 +4017,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798554476.9849265,
+ "now": 1798614501.887233,
  "running": []
 }

@@ -1,10 +1,10 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 12-29 23:27 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 12-30 16:08 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 270.4시간 가운데 계산이 돈 시간은 84.1시간(31%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 287.1시간 가운데 계산이 돈 시간은 84.1시간(29%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
 - 실패와 문제는 36건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
@@ -570,3 +570,30 @@
 | 12-29 22:05 | 요청 | 계속 진행, 판정 나오면 푸시 |
 | 12-29 22:10 | 설계 | ⑪ F8: 2.1B 1e-4로 6회분 학습(시드 1·2), 같은 시드 1e-4 4회분과 비교(§27) |
 | 12-29 23:11 | 요청 | 진행 보고 |
+| 12-29 23:34 | 요청 | 다음 연구도 계속 진행 |
+| 12-29 23:40 | 설계 | ⑪ F9: 한국 역사 말뭉치(1946년 전, 공공 영역, 한글 위주 7,047만 자) 1배·3배를 학습에 섞기 설계·투입, 시험 책과 겹치는 글 6건 제외(§28) |
+| 12-29 23:48 | 요청 | 계속 진행, 판정 나오면 푸시 |
+| 12-29 23:48 | 요청 | 모니터링 사이트 - 구글드라이브에 별도 표기, 바뀔 때마다 업데이트 |
+| 12-30 01:17 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr1e4-s2 |
+| 12-30 01:17 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr4e4-s2 |
+| 12-30 04:57 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr4e4-s2 |
+| 12-30 04:57 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F7 |
+| 12-30 04:57 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F7 |
+| 12-30 04:57 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s1 |
+| 12-30 05:58 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s1 |
+| 12-30 05:58 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s2 |
+| 12-30 06:53 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s2 |
+| 12-30 06:53 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F8 |
+| 12-30 06:53 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F8 |
+| 12-30 06:53 | 시작 | start (try 1): mkdir -p runs/slm/smoke_f9 && PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext3-s2 --smoke runs/slm/smoke_f9 |
+| 12-30 06:56 | 완료 | done: mkdir -p runs/slm/smoke_f9 && PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext3-s2 --smoke runs/slm/smoke_f9 |
+| 12-30 06:56 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext1-s2 |
+| 12-30 08:26 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext1-s2 |
+| 12-30 08:26 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext3-s2 |
+| 12-30 11:05 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-21b-ext3-s2 |
+| 12-30 11:05 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F9 2.1B |
+| 12-30 11:05 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F9 2.1B |
+| 12-30 11:05 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-8b-ext1-s2 |
+| 12-30 16:07 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-8b-ext1-s2 |
+| 12-30 16:07 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F9 |
+| 12-30 16:07 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F9 |

@@ -122,7 +122,22 @@ def f9():
     res["F9"] = r; return "\n".join(s)
 
 
+def f10():
+    rows = {r["key"]: r for r in jl(OUT / "select.jsonl") if r.get("status", "done") == "done" and not r.get("smoke")}
+    s = ["F10 8B 1e-4 시드 보강 (§30; 세 시드 모두 같은 시드 2e-4보다 0.02 넘게 낮으면 공개 모델을 1e-4로 바꿈)"]; r = {}; wins = []
+    for k, base in (("F7-8b-lr1e4-s2", "F3-8b-d100-s2"), ("F10-8b-lr1e4-s1", "A2-kanana8b"), ("F10-8b-lr1e4-s3", "A4-top2-s3"), ("F10-8b-lr5e5-s2", "F3-8b-d100-s2")):
+        b, v = rows.get(base, {}).get("bpc_mean"), rows.get(k, {}).get("bpc_mean")
+        if v is None or b is None: s.append(f"- {k}: 아직 없음"); continue
+        d = round(v - b, 4); r[k] = dict(bpc=v, ref=base, ref_bpc=b, diff=d, best_step=rows[k].get("best_step"))
+        if "lr1e4" in k: wins.append(d < -BAR)
+        s.append(f"- {k}: {v} vs {base} {b} (차 {d:+.4f}, 최적 걸음 {rows[k].get('best_step')}) -> " + ("나음" if d < -BAR else "나쁨" if d > BAR else "기준 안"))
+    if len(wins) == 3: s.append("- 1e-4 종합: " + ("세 시드 모두 나음 -> 공개 모델을 1e-4 시드 3 판으로 바꿀 것" if all(wins) else f"세 시드 가운데 {sum(wins)}개만 나음 -> 공개 모델 유지"))
+    a, b = rows.get("F10-8b-lr5e5-s2", {}).get("bpc_mean"), rows.get("F7-8b-lr1e4-s2", {}).get("bpc_mean")
+    if a and b: s.append(f"- 5e-5 vs 1e-4 (시드 2): {a} vs {b} (차 {a - b:+.4f}) -> " + ("더 낮은 학습률이 더 나음" if a - b < -BAR else "1e-4와 같거나 나쁨"))
+    res["F10"] = r; return "\n".join(s)
+
+
 if __name__ == "__main__":
-    for f in (f1, d1, d2, f6, f3s, f7, f8, f9): L.append(f())
+    for f in (f1, d1, d2, f6, f3s, f7, f8, f9, f10): L.append(f())
     (OUT / "auto_verdict.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "auto_verdict.txt").write_text("\n\n".join(L) + "\n", encoding="utf-8"); print("\n\n".join(L))

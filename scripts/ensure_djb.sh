@@ -17,4 +17,7 @@ up "run_queue_named.sh data/queue_cpu.txt" || start cpu "bash scripts/run_queue_
 up "scripts/timeline.py watch"             || start timeline ".venv-dh/bin/python scripts/timeline.py watch >> data/timeline/watch.log 2>&1"
 up "scripts/monitor_web.py --port 8765"    || start monitor "PYTHONPATH=scripts python3 scripts/monitor_web.py --port 8765 --host 127.0.0.1 >> runs/transfer/monitor_web.out 2>&1"
 up "tunnel --no-autoupdate --url http://127.0.0.1:8765" || start tunnel "/home/doit/.local/bin/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8765 > runs/transfer/tunnel.out 2>&1"
+# the quick tunnel gets a new address each time it starts: note each new one (time and host only, not the page key) in runs/transfer/url_history
+for _ in $(seq 15); do h=$(grep -ohE 'https://[a-z0-9-]+\.trycloudflare\.com' runs/transfer/tunnel.out 2>/dev/null | head -1); [ -n "$h" ] && break; sleep 2; done
+[ -n "$h" ] && [ "$h" != "$(tail -1 runs/transfer/url_history 2>/dev/null | cut -f2)" ] && printf '%s\t%s\n' "$(now)" "$h" >> runs/transfer/url_history
 exit 0

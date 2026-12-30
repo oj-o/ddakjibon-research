@@ -36,6 +36,9 @@ ARMS.update({"F1-R1-s686": ("X", dict(rep="R1", seq=686, batch=12)), "F1-R3-s382
 ARMS.update({f"F3-{m}-d{int(d * 100)}-s2": ("X", dict(rep="R3", model=mdl, data=d, seed=2)) for m, mdl in (("8b", "kanana-8b-instruct"), ("21b", "kanana-2.1b-base")) for d in (.25, .5, 1.)})
 # F7 (12-29, EXPERIMENT_SLM.md §25): learning rate, all data, seed 2 (the F3 seed-2 runs are the 2e-4 reference); 2.1B also seed 1 (A2-kanana-base)
 ARMS.update({f"F7-{m}-lr{n}-s2": ("X", dict(rep="R3", model=mdl, data=1., seed=2, lr=lr)) for m, mdl in (("8b", "kanana-8b-instruct"), ("21b", "kanana-2.1b-base")) for n, lr in (("1e4", 1e-4), ("4e4", 4e-4))})
+# F10 (12-30, §30): lr 1e-4 on 8B with the other two seeds (references A2-kanana8b, A4-top2-s3 = the release), and 5e-5 on seed 2
+ARMS.update({f"F10-8b-lr1e4-s{s}": ("X", dict(rep="R3", model="kanana-8b-instruct", data=1., seed=s, lr=1e-4)) for s in (1, 3)})
+ARMS["F10-8b-lr5e5-s2"] = ("X", dict(rep="R3", model="kanana-8b-instruct", data=1., seed=2, lr=5e-5))
 # F9 (12-29, §28): the Open Korean Historical Corpus (public domain, before 1946) mixed into training, 1x and 3x the ddakjibon characters
 ARMS.update({f"F9-21b-ext{x}-s2": ("X", dict(rep="R3", model="kanana-2.1b-base", data=1., seed=2, ext=x)) for x in (1, 3)})
 ARMS["F9-8b-ext1-s2"] = ("X", dict(rep="R3", model="kanana-8b-instruct", data=1., seed=2, ext=1))
