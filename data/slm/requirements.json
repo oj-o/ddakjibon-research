@@ -1,0 +1,74 @@
+{
+ "compute": {
+  "kanana-8b-instruct": {
+   "runs": 23,
+   "train_h_median": 2.85,
+   "run_h_median": 3.1,
+   "peak_gb_max": 18.65,
+   "trainable_M": 49.6,
+   "best_step_share": 0.5
+  },
+  "kanana-2.1b-base": {
+   "runs": 17,
+   "train_h_median": 0.74,
+   "run_h_median": 0.92,
+   "peak_gb_max": 17.84,
+   "trainable_M": 24.7,
+   "best_step_share": 0.6
+  },
+  "all_runs_gpu_h": 90.8
+ },
+ "curve": {
+  "8B": {
+   "bpc": [
+    3.7168,
+    3.5305,
+    3.4021
+   ],
+   "steps": [
+    0.1863,
+    0.1284
+   ],
+   "step_ratio": 0.689,
+   "slope_per_doubling": -0.157,
+   "x2_line": 3.237,
+   "x4_line": 3.08,
+   "x2_shrink": 3.314,
+   "x4_shrink": 3.253
+  },
+  "2.1B": {
+   "bpc": [
+    3.9072,
+    3.703,
+    3.5627
+   ],
+   "steps": [
+    0.2042,
+    0.1403
+   ],
+   "step_ratio": 0.687,
+   "slope_per_doubling": -0.1719,
+   "x2_line": 3.382,
+   "x4_line": 3.21,
+   "x2_shrink": 3.466,
+   "x4_shrink": 3.4
+  }
+ },
+ "size_gap": {
+  "25": 0.1904,
+  "50": 0.1725,
+  "100": 0.1606
+ },
+ "chars": {
+  "25": 2302136,
+  "50": 4703392,
+  "100": 9254529
+ },
+ "cpu_serving": {
+  "surprisal300_s": 4.4,
+  "surprisal600_s": 9.0,
+  "continue100_s": 89.1,
+  "continue150_s": 129.8,
+  "rss_gb": 32.6
+ }
+}

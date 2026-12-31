@@ -6,7 +6,7 @@
 
 - **웹에서 바로 쓰기:** <!--demo-->https://blogs-peers-cruz-zen.trycloudflare.com<!--/demo--> (연구 서버에서 돕니다. 서버를 다시 켜면 주소가 바뀌며, 바뀌면 여기와 소개 사이트에 새 주소를 적습니다)
 - **소개 사이트:** https://oj-o.github.io/ddakjibon-research/ (옛 한글 변환기는 설치 없이 바로 쓸 수 있습니다)
-- **결과 요약:** [RESULTS_SLM.md](RESULTS_SLM.md) · 설계와 판정 전체: [EXPERIMENT_SLM.md](EXPERIMENT_SLM.md) · 평가 기준의 근거: [docs/EVAL_CRITERIA.md](docs/EVAL_CRITERIA.md) · 해외 선행연구(서브컬처+ML)와 연구 목적·시사점: [docs/LITERATURE_SUBCULTURE_ML.md](docs/LITERATURE_SUBCULTURE_ML.md)
+- **결과 요약:** [RESULTS_SLM.md](RESULTS_SLM.md) · 설계와 판정 전체: [EXPERIMENT_SLM.md](EXPERIMENT_SLM.md) · 평가 기준의 근거: [docs/EVAL_CRITERIA.md](docs/EVAL_CRITERIA.md) · 해외 선행연구(서브컬처+ML)와 연구 목적·시사점: [docs/LITERATURE_SUBCULTURE_ML.md](docs/LITERATURE_SUBCULTURE_ML.md) · 국내 서브컬처 ML 연구방법론과 모델 측면 요건: [docs/LITERATURE_KR_SUBCULTURE_ML.md](docs/LITERATURE_KR_SUBCULTURE_ML.md)
 
 ## 무엇을 할 수 있나
 
