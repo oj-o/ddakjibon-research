@@ -1,10 +1,10 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 12-31 13:18 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 12-31 20:29 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 308.3시간 가운데 계산이 돈 시간은 84.1시간(27%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 315.4시간 가운데 계산이 돈 시간은 84.1시간(27%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
 - 실패와 문제는 36건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
@@ -614,3 +614,46 @@
 | 12-31 02:24 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F10 |
 | 12-31 02:24 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F10 |
 | 12-31 13:15 | 요청 | 끊기면 다시 시도, 지속 진행, 상황 보고 |
+| 12-31 13:20 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f1-s1 |
+| 12-31 13:23 | 요청 | 관련 해외 선행연구로 분석/검토, 연구목적/시사점 관련해서도 선행연구방법론으로 검토 |
+| 12-31 14:03 | 요청 | 한국 서브컬처 ml 연구방법론 측면 |
+| 12-31 14:04 | 요청 | 없는 것 굳이 참조하지 말 것, 기존 연구가 없어 독자적 연구로 진행, 연구방법은 선행연구 참조 |
+| 12-31 14:04 | 요청 | ml 연구를 위해 필요한 것들 가능성 연구도도 추가 |
+| 12-31 15:01 | 요청 | 연산 측면으로 중점, 모델 관련 |
+| 12-31 15:24 | 요청 | gpu, ml을 최대한 활용, 연산 방법론 등 |
+| 12-31 16:21 | 요청 | 실험은 계속 진행, 비어있으면 다음 연구 계속 자동으로 진행 |
+| 12-31 16:30 | 요청 | 세션이 살아 있지 않을 때에도 진행하는 방법 |
+| 12-31 17:09 | 요청 | 진행 |
+| 12-31 17:19 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f1-s1 |
+| 12-31 17:19 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compute.py gpu; true  # §35 compute bench, after the first F11 run |
+| 12-31 17:19 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compute.py gpu; true  # §35 compute bench, after the first F11 run |
+| 12-31 17:19 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f3-s1 |
+| 12-31 17:37 | 요청 | 효율적 방법도 비교, 추론 방식/기법 관련도 비교분석 |
+| 12-31 17:41 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= scripts/slm_efficiency.py cpu; true  # §39 cpu |
+| 12-31 17:44 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= scripts/slm_efficiency.py cpu; true  # §39 cpu |
+| 12-31 17:47 | 요청 | 컴파일러 형태로 구현/구동/연구가 가능한지 검토 |
+| 12-31 17:52 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= scripts/slm_compile.py aoti --model 2.1B --device cpu; true  # §40 aoti cpu |
+| 12-31 17:52 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= scripts/slm_compile.py aoti --model 2.1B --device cpu; true  # §40 aoti cpu |
+| 12-31 18:16 | 요청 | 진행 |
+| 12-31 18:21 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8,ov-fp,ov-int8,ov-int4; true  # §41 2.1B |
+| 12-31 18:24 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8,ov-fp,ov-int8,ov-int4; true  # §41 2.1B |
+| 12-31 18:24 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py gguf --model 2.1B; true  # §41 gguf 2.1B |
+| 12-31 18:28 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py gguf --model 2.1B; true  # §41 gguf 2.1B |
+| 12-31 18:28 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16,ov-int8,ov-int4; true  # §41 8B |
+| 12-31 18:29 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16,ov-int8,ov-int4; true  # §41 8B |
+| 12-31 18:29 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py gguf --model 8B; true  # §41 gguf 8B |
+| 12-31 18:36 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py gguf --model 8B; true  # §41 gguf 8B |
+| 12-31 18:36 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-int8; true  # §41 2.1B ort-int8 retry |
+| 12-31 18:36 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-int8; true  # §41 2.1B ort-int8 retry |
+| 12-31 18:36 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 2.1B --only ov-fp,ov-int8,ov-int4; true  # §41 2.1B OpenVINO (torch 2.15 venv) |
+| 12-31 18:36 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 2.1B --only ov-fp,ov-int8,ov-int4; true  # §41 2.1B OpenVINO (torch 2.15 venv) |
+| 12-31 18:36 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 8B --only ov-int8,ov-int4; true  # §41 8B OpenVINO (torch 2.15 venv) |
+| 12-31 18:38 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 8B --only ov-int8,ov-int4; true  # §41 8B OpenVINO (torch 2.15 venv) |
+| 12-31 18:42 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8; true  # §41 2.1B ORT after rope fix |
+| 12-31 18:45 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8; true  # §41 2.1B ORT after rope fix |
+| 12-31 18:45 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 2.1B --only ov-fp,ov-int8,ov-int4; true  # §41 2.1B OpenVINO after patch |
+| 12-31 18:47 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 2.1B --only ov-fp,ov-int8,ov-int4; true  # §41 2.1B OpenVINO after patch |
+| 12-31 18:47 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # §41 8B reference after rope fix |
+| 12-31 18:48 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # §41 8B reference after rope fix |
+| 12-31 20:28 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f3-s1 |
+| 12-31 20:28 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compute.py quant; true  # §35 bench 2 (accelerate installed) |

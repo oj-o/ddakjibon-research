@@ -94,5 +94,190 @@
   "status": "ok",
   "at": "2026-12-31 17:44:39",
   "smoke": false
+ },
+ {
+  "mode": "train",
+  "model": "2.1B",
+  "variant": "sdpa (기준)",
+  "ckpt": false,
+  "micro_batches": 4,
+  "step_s": 0.619,
+  "tokens_s": 13228,
+  "status": "ok",
+  "peak_gb": 15.2,
+  "at": "2026-12-31 20:30:19",
+  "smoke": false
+ },
+ {
+  "mode": "train",
+  "model": "2.1B",
+  "variant": "eager",
+  "ckpt": false,
+  "micro_batches": 4,
+  "status": "oom",
+  "at": "2026-12-31 20:30:21",
+  "smoke": false
+ },
+ {
+  "mode": "train",
+  "model": "2.1B",
+  "variant": "torch.compile",
+  "ckpt": false,
+  "micro_batches": 4,
+  "step_s": 0.643,
+  "tokens_s": 12732,
+  "status": "ok",
+  "peak_gb": 13.45,
+  "at": "2026-12-31 20:31:07",
+  "smoke": false
+ },
+ {
+  "mode": "train",
+  "model": "2.1B",
+  "variant": "8-bit AdamW",
+  "ckpt": false,
+  "micro_batches": 4,
+  "step_s": 0.625,
+  "tokens_s": 13112,
+  "status": "ok",
+  "peak_gb": 15.05,
+  "at": "2026-12-31 20:31:12",
+  "smoke": false
+ },
+ {
+  "mode": "train",
+  "model": "2.1B",
+  "variant": "Liger",
+  "ckpt": false,
+  "micro_batches": 4,
+  "step_s": 0.599,
+  "tokens_s": 13671,
+  "status": "ok",
+  "peak_gb": 14.14,
+  "at": "2026-12-31 20:31:17",
+  "smoke": false
+ },
+ {
+  "mode": "train",
+  "model": "8B",
+  "variant": "sdpa (기준)",
+  "ckpt": true,
+  "micro_batches": 16,
+  "step_s": 2.624,
+  "tokens_s": 3122,
+  "status": "ok",
+  "peak_gb": 17.91,
+  "at": "2026-12-31 20:31:29",
+  "smoke": false
+ },
+ {
+  "mode": "train",
+  "model": "8B",
+  "variant": "eager",
+  "ckpt": true,
+  "micro_batches": 16,
+  "step_s": 2.892,
+  "tokens_s": 2832,
+  "status": "ok",
+  "peak_gb": 17.91,
+  "at": "2026-12-31 20:31:41",
+  "smoke": false
+ },
+ {
+  "mode": "train",
+  "model": "8B",
+  "variant": "torch.compile",
+  "ckpt": true,
+  "micro_batches": 16,
+  "status": "error",
+  "error": "AssertionError: \n\nfrom user code:\n   File \"/home/doit/1215-worktree/.venv-dh/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py\", line 394, in torch_dynamo_resume_in_forward_at_372\n    hidden_states = decoder_layer(\n  ",
+  "at": "2026-12-31 20:31:45",
+  "smoke": false
+ },
+ {
+  "mode": "train",
+  "model": "8B",
+  "variant": "8-bit AdamW",
+  "ckpt": true,
+  "micro_batches": 16,
+  "step_s": 2.65,
+  "tokens_s": 3091,
+  "status": "ok",
+  "peak_gb": 17.62,
+  "at": "2026-12-31 20:31:57",
+  "smoke": false
+ },
+ {
+  "mode": "train",
+  "model": "8B",
+  "variant": "Liger",
+  "ckpt": true,
+  "micro_batches": 16,
+  "step_s": 2.656,
+  "tokens_s": 3084,
+  "status": "ok",
+  "peak_gb": 17.91,
+  "at": "2026-12-31 20:32:09",
+  "smoke": false
+ },
+ {
+  "mode": "infer",
+  "variant": "greedy, KV 캐시 (기준)",
+  "batch": 1,
+  "tok_s": 56.2,
+  "peak_gb": 17.13,
+  "at": "2026-12-31 20:32:21",
+  "smoke": false
+ },
+ {
+  "mode": "infer",
+  "variant": "KV 캐시 끔",
+  "batch": 1,
+  "tok_s": 19.1,
+  "same_output": false,
+  "at": "2026-12-31 20:32:27",
+  "smoke": false
+ },
+ {
+  "mode": "infer",
+  "variant": "배치 4",
+  "batch": 4,
+  "tok_s": 108.3,
+  "per_seq_tok_s": 27.1,
+  "peak_gb": 16.65,
+  "at": "2026-12-31 20:32:32",
+  "smoke": false
+ },
+ {
+  "mode": "infer",
+  "variant": "배치 16",
+  "batch": 16,
+  "tok_s": 368.7,
+  "per_seq_tok_s": 23.0,
+  "peak_gb": 17.76,
+  "at": "2026-12-31 20:32:38",
+  "smoke": false
+ },
+ {
+  "mode": "infer",
+  "variant": "attention eager: 읽기 2048",
+  "tok_s": 6728,
+  "at": "2026-12-31 20:32:38",
+  "smoke": false
+ },
+ {
+  "mode": "infer",
+  "variant": "attention sdpa: 읽기 2048",
+  "tok_s": 10341,
+  "at": "2026-12-31 20:32:39",
+  "smoke": false
+ },
+ {
+  "mode": "infer",
+  "variant": "추측 디코딩 (2.1B 4bit 초안)",
+  "status": "error",
+  "error": "ValueError: Calling `crop` with a positive value (`301`) is not supported. Please use a negative integer to remove that number of tokens from the cache instead.",
+  "at": "2026-12-31 20:32:40",
+  "smoke": false
  }
 ]

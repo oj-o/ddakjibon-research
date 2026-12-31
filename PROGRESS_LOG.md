@@ -170,3 +170,12 @@
   - ok PYTHONHASHSEED=0 scripts/slm_select.py F10-8b-lr5e5-s2 
   - ok PYTHONPATH=scripts scripts/slm_auto_verdict.py 
 - 바뀐 파일: 4개
+
+## 2026-12-31 20:33
+
+- 실행 중: `scripts/slm_efficiency.py decode `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_compute.py quant 
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_efficiency.py train 
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_efficiency.py infer 
+- 바뀐 파일: 5개

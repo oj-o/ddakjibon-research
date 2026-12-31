@@ -1,5 +1,5 @@
 {
- "made": "12-31 13:18",
+ "made": "12-31 20:29",
  "events": [
   {
    "t": "12-15 21:00",
@@ -3324,6 +3324,264 @@
    "ts": 1798690511.709,
    "kind": "요청",
    "text": "끊기면 다시 시도, 지속 진행, 상황 보고"
+  },
+  {
+   "t": "12-31 13:20",
+   "ts": 1798690800.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f1-s1"
+  },
+  {
+   "t": "12-31 13:23",
+   "ts": 1798691029.715,
+   "kind": "요청",
+   "text": "관련 해외 선행연구로 분석/검토, 연구목적/시사점 관련해서도 선행연구방법론으로 검토"
+  },
+  {
+   "t": "12-31 14:03",
+   "ts": 1798693387.975,
+   "kind": "요청",
+   "text": "한국 서브컬처 ml 연구방법론 측면"
+  },
+  {
+   "t": "12-31 14:04",
+   "ts": 1798693449.423,
+   "kind": "요청",
+   "text": "없는 것 굳이 참조하지 말 것, 기존 연구가 없어 독자적 연구로 진행, 연구방법은 선행연구 참조"
+  },
+  {
+   "t": "12-31 14:04",
+   "ts": 1798693480.91,
+   "kind": "요청",
+   "text": "ml 연구를 위해 필요한 것들 가능성 연구도도 추가"
+  },
+  {
+   "t": "12-31 15:01",
+   "ts": 1798696913.016,
+   "kind": "요청",
+   "text": "연산 측면으로 중점, 모델 관련"
+  },
+  {
+   "t": "12-31 15:24",
+   "ts": 1798698242.747,
+   "kind": "요청",
+   "text": "gpu, ml을 최대한 활용, 연산 방법론 등"
+  },
+  {
+   "t": "12-31 16:21",
+   "ts": 1798701672.223,
+   "kind": "요청",
+   "text": "실험은 계속 진행, 비어있으면 다음 연구 계속 자동으로 진행"
+  },
+  {
+   "t": "12-31 16:30",
+   "ts": 1798702205.27,
+   "kind": "요청",
+   "text": "세션이 살아 있지 않을 때에도 진행하는 방법"
+  },
+  {
+   "t": "12-31 17:09",
+   "ts": 1798704567.022,
+   "kind": "요청",
+   "text": "진행"
+  },
+  {
+   "t": "12-31 17:19",
+   "ts": 1798705140.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f1-s1"
+  },
+  {
+   "t": "12-31 17:19",
+   "ts": 1798705140.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compute.py gpu; true  # §35 compute bench, after the first F11 run"
+  },
+  {
+   "t": "12-31 17:19",
+   "ts": 1798705140.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compute.py gpu; true  # §35 compute bench, after the first F11 run"
+  },
+  {
+   "t": "12-31 17:19",
+   "ts": 1798705140.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f3-s1"
+  },
+  {
+   "t": "12-31 17:37",
+   "ts": 1798706250.642,
+   "kind": "요청",
+   "text": "효율적 방법도 비교, 추론 방식/기법 관련도 비교분석"
+  },
+  {
+   "t": "12-31 17:41",
+   "ts": 1798706460.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= scripts/slm_efficiency.py cpu; true  # §39 cpu"
+  },
+  {
+   "t": "12-31 17:44",
+   "ts": 1798706640.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= scripts/slm_efficiency.py cpu; true  # §39 cpu"
+  },
+  {
+   "t": "12-31 17:47",
+   "ts": 1798706829.326,
+   "kind": "요청",
+   "text": "컴파일러 형태로 구현/구동/연구가 가능한지 검토"
+  },
+  {
+   "t": "12-31 17:52",
+   "ts": 1798707120.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= scripts/slm_compile.py aoti --model 2.1B --device cpu; true  # §40 aoti cpu"
+  },
+  {
+   "t": "12-31 17:52",
+   "ts": 1798707120.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= scripts/slm_compile.py aoti --model 2.1B --device cpu; true  # §40 aoti cpu"
+  },
+  {
+   "t": "12-31 18:16",
+   "ts": 1798708611.915,
+   "kind": "요청",
+   "text": "진행"
+  },
+  {
+   "t": "12-31 18:21",
+   "ts": 1798708860.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8,ov-fp,ov-int8,ov-int4; true  # §41 2.1B"
+  },
+  {
+   "t": "12-31 18:24",
+   "ts": 1798709040.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8,ov-fp,ov-int8,ov-int4; true  # §41 2.1B"
+  },
+  {
+   "t": "12-31 18:24",
+   "ts": 1798709040.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py gguf --model 2.1B; true  # §41 gguf 2.1B"
+  },
+  {
+   "t": "12-31 18:28",
+   "ts": 1798709280.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py gguf --model 2.1B; true  # §41 gguf 2.1B"
+  },
+  {
+   "t": "12-31 18:28",
+   "ts": 1798709280.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16,ov-int8,ov-int4; true  # §41 8B"
+  },
+  {
+   "t": "12-31 18:29",
+   "ts": 1798709340.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16,ov-int8,ov-int4; true  # §41 8B"
+  },
+  {
+   "t": "12-31 18:29",
+   "ts": 1798709340.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py gguf --model 8B; true  # §41 gguf 8B"
+  },
+  {
+   "t": "12-31 18:36",
+   "ts": 1798709760.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py gguf --model 8B; true  # §41 gguf 8B"
+  },
+  {
+   "t": "12-31 18:36",
+   "ts": 1798709760.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-int8; true  # §41 2.1B ort-int8 retry"
+  },
+  {
+   "t": "12-31 18:36",
+   "ts": 1798709760.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-int8; true  # §41 2.1B ort-int8 retry"
+  },
+  {
+   "t": "12-31 18:36",
+   "ts": 1798709760.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 2.1B --only ov-fp,ov-int8,ov-int4; true  # §41 2.1B OpenVINO (torch 2.15 venv)"
+  },
+  {
+   "t": "12-31 18:36",
+   "ts": 1798709760.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 2.1B --only ov-fp,ov-int8,ov-int4; true  # §41 2.1B OpenVINO (torch 2.15 venv)"
+  },
+  {
+   "t": "12-31 18:36",
+   "ts": 1798709760.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 8B --only ov-int8,ov-int4; true  # §41 8B OpenVINO (torch 2.15 venv)"
+  },
+  {
+   "t": "12-31 18:38",
+   "ts": 1798709880.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 8B --only ov-int8,ov-int4; true  # §41 8B OpenVINO (torch 2.15 venv)"
+  },
+  {
+   "t": "12-31 18:42",
+   "ts": 1798710120.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8; true  # §41 2.1B ORT after rope fix"
+  },
+  {
+   "t": "12-31 18:45",
+   "ts": 1798710300.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8; true  # §41 2.1B ORT after rope fix"
+  },
+  {
+   "t": "12-31 18:45",
+   "ts": 1798710300.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 2.1B --only ov-fp,ov-int8,ov-int4; true  # §41 2.1B OpenVINO after patch"
+  },
+  {
+   "t": "12-31 18:47",
+   "ts": 1798710420.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 2.1B --only ov-fp,ov-int8,ov-int4; true  # §41 2.1B OpenVINO after patch"
+  },
+  {
+   "t": "12-31 18:47",
+   "ts": 1798710420.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # §41 8B reference after rope fix"
+  },
+  {
+   "t": "12-31 18:48",
+   "ts": 1798710480.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # §41 8B reference after rope fix"
+  },
+  {
+   "t": "12-31 20:28",
+   "ts": 1798716480.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f3-s1"
+  },
+  {
+   "t": "12-31 20:28",
+   "ts": 1798716480.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compute.py quant; true  # §35 bench 2 (accelerate installed)"
   }
  ],
  "stages": [
@@ -4005,8 +4263,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.273,
- "span_hours": 308.3,
+ "busy_share": 0.267,
+ "span_hours": 315.4,
  "busy_hours": 84.1,
  "failures": 36,
  "plan": [
@@ -4069,7 +4327,7 @@
   "12-28": 3,
   "12-29": 7,
   "12-30": 4,
-  "12-31": 1
+  "12-31": 13
  },
  "work": [
   [
@@ -4121,6 +4379,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798690734.358237,
+ "now": 1798716546.392069,
  "running": []
 }
