@@ -22,6 +22,8 @@ TEXT = lambda n: open("data/processed/test.txt", encoding="utf-8").read()[30000:
 def put(row):
     row["at"] = time.strftime("%F %T"); OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "a", encoding="utf-8") as f: f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    rows = [json.loads(l) for l in open(OUT, encoding="utf-8")]                  # data/slm/compute.json: the same rows, kept in git
+    OUT.with_suffix(".json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(row, ensure_ascii=False), flush=True)
 
 

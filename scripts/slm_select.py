@@ -193,7 +193,7 @@ class Slm(mc.Big):
                 if v < best[0]: best, bad = (v, k, keep()), 0
                 else:
                     bad += 1
-                    if bad >= 3: break
+                    if bad >= self.cfg.get("patience", 3): break     # §36: 2 for arms designed after 12-31 (same best in all 48 earlier runs, ~14% fewer steps)
             for q in opt.param_groups: q["lr"] = self.lr * min(1, (k + 1) / 50) * (.05 + .95 * (1 - k / steps))
             x = torch.stack([flat[a:a + size] for a in rng.integers(0, len(flat) - size, batch)]).to(DEV)
             opt.zero_grad(set_to_none=True); loss = self.step(x); nn.utils.clip_grad_norm_(ps, 1.); opt.step()
