@@ -25,4 +25,5 @@ up "ddakjibon_slm.web --model runs/slm/public" || start demo "OMP_NUM_THREADS=8 
 up "tunnel --no-autoupdate --url http://127.0.0.1:7860" || start demo-tunnel "/home/doit/.local/bin/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:7860 > runs/transfer/demo_tunnel.out 2>&1"
 for _ in $(seq 15); do d=$(grep -ohE 'https://[a-z0-9-]+\.trycloudflare\.com' runs/transfer/demo_tunnel.out 2>/dev/null | head -1); [ -n "$d" ] && break; sleep 2; done
 [ -n "$d" ] && [ "$d" != "$(tail -1 runs/transfer/demo_url_history 2>/dev/null | cut -f2)" ] && printf '%s\t%s\n' "$(now)" "$d" >> runs/transfer/demo_url_history
+python3 scripts/backlog_feed.py 2>> data/ensure.log   # §37: the next pre-designed block when the GPU queue is empty
 exit 0

@@ -42,6 +42,10 @@ ARMS["F10-8b-lr5e5-s2"] = ("X", dict(rep="R3", model="kanana-8b-instruct", data=
 # F11 (12-31, §32): the release setting on folds 3 and 4 (never run), and lr 1e-4 on folds 1-4 with seed 1 (pairs: B-f1-s1, B-f2-s1, F11-8b-f3-s1, F11-8b-f4-s1)
 ARMS.update({f"F11-8b-f{f}-s1": ("X", dict(rep="R3", model="kanana-8b-instruct", r=16, emb=False, data=1., seed=1, fold=f)) for f in (3, 4)})
 ARMS.update({f"F11-8b-lr1e4-f{f}-s1": ("X", dict(rep="R3", model="kanana-8b-instruct", r=16, emb=False, data=1., seed=1, fold=f, lr=1e-4)) for f in (1, 2, 3, 4)})
+# F12 (12-31, §37 backlog): the release setting on folds 3 and 4 with seeds 2 and 3 (seed spread on every fold); patience 2 (§36 M1)
+ARMS.update({f"F12-8b-f{f}-s{s}": ("X", dict(rep="R3", model="kanana-8b-instruct", r=16, emb=False, data=1., seed=s, fold=f, patience=2)) for f in (3, 4) for s in (2, 3)})
+# F13 (12-31, §37 backlog): the 2.1B in the release setting on folds 1-4 (fold 0 is A2-kanana-base): the size gap book by book over all 303 books
+ARMS.update({f"F13-21b-f{f}-s1": ("X", dict(rep="R3", model="kanana-2.1b-base", r=16, emb=False, data=1., seed=1, fold=f, patience=2)) for f in (1, 2, 3, 4)})
 # F9 (12-29, §28): the Open Korean Historical Corpus (public domain, before 1946) mixed into training, 1x and 3x the ddakjibon characters
 ARMS.update({f"F9-21b-ext{x}-s2": ("X", dict(rep="R3", model="kanana-2.1b-base", data=1., seed=2, ext=x)) for x in (1, 3)})
 ARMS["F9-8b-ext1-s2"] = ("X", dict(rep="R3", model="kanana-8b-instruct", data=1., seed=2, ext=1))
