@@ -53,6 +53,7 @@ summary::after{content:"자세히";flex:none;font-size:.85rem;font-weight:400;co
 .bad,.line .bad:last-child{color:var(--bad);font-weight:600}
 </style></head><body><main>
 <h1 id="head" style="font-size:1.35rem">작업 진행 현황</h1><div class="sub" id="about"></div>
+<section id="plan" style="margin-top:14px" hidden><h2 id="plan-h">오늘 예상 스케줄</h2><div class="sub" id="plan-note"></div><div class="scroll"><table id="plan-t"></table></div></section>
 <section style="margin-top:14px"><h2>연구 내용과 분석</h2><div id="research"></div></section>
 <h2 style="margin-top:18px">진행 상황</h2><div id="tabs" role="tablist" aria-label="세션 선택"></div>
 <div id="panel" role="tabpanel"><section><h1 id="name"></h1><div class="sub" id="scope"></div><div id="pct">–</div>
@@ -80,6 +81,7 @@ function draw(){if(!data)return;
   b.dataset.id=x.id;b.setAttribute("aria-selected",x===s);b.children[0].textContent=x.name;b.children[1].textContent=x.short});
  const study=data.page!=="all";document.title=$("head").textContent=data.page==="types"?"딱지본 소설의 유형과 관계":study?"추리소설 딱지본 연구":"전체 작업 진행 현황";
  $("about").textContent=study?"이 연구의 내용과 분석, 진행 상황만 보여 줍니다.":"이 서버에서 하는 모든 작업의 진행 상황입니다.";
+ plan(data.plan);
  if(study){$("share").textContent=data.procs.length?"이 연구가 GPU를 쓰고 있습니다 (메모리 "+data.memory+"). 아래는 다른 작업까지 합한 값입니다.":"지금 이 연구가 쓰는 GPU 작업은 없습니다. 아래는 다른 작업까지 합한 값입니다.";$("uses").textContent="이 연구가 쓰는 프로그램과 최근 1시간";research(data.research)}
  else if(data.study&&!$("research").firstChild){$("research").append(el("div","sub","연구 내용과 분석은 연구마다 별도 페이지에 있습니다."));[["추리소설 딱지본 연구",data.study],["딱지본 소설의 유형과 관계",data.types]].forEach(([n,k])=>{const a=el("a","go",n);a.href="../"+k+"/";a.style.cssText="display:inline-flex;align-items:center;text-decoration:none;margin-right:8px";$("research").append(a)})}
  procs(data.procs);hist(data.history);agents(data.agents);$("link").textContent=data.claude?"Claude가 지시를 기다리고 있습니다":"지금은 Claude가 다른 일을 하거나 꺼져 있습니다. 지시는 저장되고, 다시 연결되면 처리합니다.";
@@ -102,6 +104,9 @@ function entry(g,x){const id=g+"/"+x.title,label=el("div","");label.append(el("b
  const d=el("details","entry"),s=el("summary","");s.append(label);d.append(s);d.open=opened.has(id);d.ontoggle=()=>{d.open?opened.add(id):opened.delete(id)};
  if(x.text)d.append(el("p","sub",x.text));if(x.items){const u=el("ul","");x.items.forEach(i=>u.append(el("li","",i)));d.append(u)}
  if(x.rows){const w=el("div","scroll");w.append(table(x.head,x.rows));d.append(w)}return d}
+function plan(p){const sec=$("plan");if(!p||!p.rows.length){sec.hidden=true;return}sec.hidden=false;$("plan-h").textContent="오늘 예상 스케줄 ("+p.day.slice(5)+", 1시간 간격)";$("plan-note").textContent=p.note;
+ const h=new Date().getHours(),t=$("plan-t"),hr=el("tr");p.head.forEach(c=>hr.append(el("th","",c)));t.replaceChildren(hr);
+ p.rows.forEach(r=>{const tr=el("tr");const a=parseInt(r[0]),b=parseInt((r[0].split("–")[1]||"").trim())||a+1;if(h>=a&&h<b){tr.style.cssText="background:var(--track);font-weight:600";tr.setAttribute("aria-current","time")}r.forEach(c=>tr.append(el("td","",c)));t.append(tr)})}
 function research(r){const key=JSON.stringify(r)+group;if(key===shown)return;shown=key;const b=$("research");if(!r||!r.groups){b.replaceChildren(el("p","sub","준비 중"));return}
  const g=r.groups.find(x=>x.title===group)||r.groups[0],chips=el("div","chips"),list=el("div","");
  r.groups.forEach(x=>{const c=el("button","",x.title);c.type="button";c.setAttribute("aria-pressed",x===g);c.onclick=()=>{group=x.title;research(r);[...$("research").querySelectorAll(".chips button")].find(k=>k.textContent===group).focus()};chips.append(c)});
@@ -213,6 +218,16 @@ def sample():
         if now:
             HISTORY.append([round(now[0]["percent"]), round(now[1]["percent"])])
         time.sleep(15)
+
+
+def schedule():
+    """Today's expected schedule (data/schedule/DATE.md, the user 01-01): its note and the hourly table rows."""
+    day = f"{datetime.now():%Y-%m-%d}"
+    try: lines = Path(f"data/schedule/{day}.md").read_text(encoding="utf-8").splitlines()
+    except OSError: return None
+    rows = [[c.strip().replace("**", "") for c in l.strip().strip("|").split("|")] for l in lines if l.startswith("|") and not set(l) <= set("|-: ")]
+    note = " ".join(l for l in lines if l and not l.startswith("|"))
+    return {"day": day, "note": note, "head": rows[0] if rows else [], "rows": rows[1:]}
 
 
 def research(name="research"):
@@ -340,9 +355,9 @@ def status(page):
             procs, sessions = processes(), all_sessions()
             base = {"time": f"{datetime.now():%m-%d %H:%M:%S}", "gpu": gpu(), "history": list(HISTORY), "claude": inbox.connected()}
             own = [p for p in procs if p["kind"].startswith("이 연구")]
-            pages = {"all": {**base, "page": "all", "procs": procs, "sessions": sessions, "agents": claude_sessions(), "study": Handler.keys["study"], "types": Handler.keys["types"]},
+            pages = {"all": {**base, "page": "all", "procs": procs, "sessions": sessions, "agents": claude_sessions(), "study": Handler.keys["study"], "types": Handler.keys["types"], "plan": schedule()},
                      "study": {**base, "page": "study", "procs": own, "memory": f"{sum(float(p['memory'].split()[0]) for p in own):.1f} GiB",
-                               "sessions": [s for s in sessions if s["name"] in STUDY], "research": research()}}
+                               "sessions": [s for s in sessions if s["name"] in STUDY], "research": research(), "plan": schedule()}}
             pages["types"] = {**pages["study"], "page": "types", "sessions": [s for s in sessions if s["name"] in TYPES_STUDY], "research": research("research_types")}
             _cache["body"] = {k: json.dumps(v, ensure_ascii=False).encode() for k, v in pages.items()}
             _cache["at"] = time.monotonic()
