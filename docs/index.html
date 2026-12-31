@@ -89,6 +89,7 @@ svg text{fill:var(--fg);font-size:13px}svg .ax{stroke:var(--line)}svg .grid{stro
  <li><b>표기 처리가 성능을 가릅니다.</b> 옛 한글을 새 토큰으로 넣으면 기본 토크나이저보다 0.10비트 낫고, 학습량을 맞춰도 0.05비트가 남습니다. 이득은 옛 한글이 많은 책일수록 큽니다.</li>
  <li><b>소형 모델은 판독을 대신하지 못하고, 전사·검수를 돕습니다.</b> 옛 표기 고르기는 잘하지만, 오류 찾기는 값싼 3-gram과 비슷하고, 인물·관계 추출은 쓸 만한 수준에 이르지 못했습니다.</li>
  <li><b>평가 단위는 책입니다.</b> 시험 책 묶음이 바뀌면 0.2비트가 움직이지만, 시드가 바뀌면 0.01비트입니다.</li>
+ <li><b>이 결론들은 언어모델링 지표와 기계 기준에 따른 것입니다.</b> 사람 정답으로 검증하는 일은 후속 과제입니다. 대중·정형 장르라서 배우기 쉽다는 가설은 아직 검증하지 않았습니다.</li>
 </ol>
 
 <h2 id="limits">한계와 이용 조건</h2>
@@ -102,6 +103,7 @@ svg text{fill:var(--fg);font-size:13px}svg .ax{stroke:var(--line)}svg .grid{stro
 <ul>
  <li><a href="https://github.com/oj-o/ddakjibon-research/blob/research/RESULTS_SLM.md">딱지본 SLM 결과</a> · <a href="https://github.com/oj-o/ddakjibon-research/blob/research/EXPERIMENT_SLM.md">설계와 판정 전체</a></li>
  <li><a href="https://github.com/oj-o/ddakjibon-research/blob/research/RESULTS_DH.md">유형과 관계</a> · <a href="https://github.com/oj-o/ddakjibon-research/blob/research/RESULTS_CHARACTERS.md">인물로 본 서사와 사회</a> · <a href="https://github.com/oj-o/ddakjibon-research/blob/research/RESULTS_BOUNDARY_REUSE.md">고대소설과 신소설의 경계, 본문 재사용</a> · <a href="https://github.com/oj-o/ddakjibon-research/blob/research/RESULTS_NARRATIVE.md">서사 분석</a> · <a href="https://github.com/oj-o/ddakjibon-research/blob/research/RESULTS_EVAL_MONITOR.md">평가와 모니터링 방법</a></li>
+ <li><a href="https://github.com/oj-o/ddakjibon-research/blob/research/docs/LITERATURE_SUBCULTURE_ML.md">해외 선행연구(서브컬처+ML)와 연구 목적·시사점</a> · <a href="https://github.com/oj-o/ddakjibon-research/blob/research/docs/EVAL_CRITERIA.md">평가 기준의 근거</a></li>
  <li><a href="https://github.com/oj-o/ddakjibon-research/blob/research/TIMELINE.md">연구 진행 기록</a></li>
 </ul>
 </div>
