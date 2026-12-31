@@ -82,6 +82,7 @@ def boot(v, rng, n=5000):
 
 
 def report():
+    import warnings; warnings.filterwarnings("ignore")
     from collections import Counter
     from scipy.stats import rankdata
     import slm_common as sc
