@@ -42,7 +42,7 @@ section[hidden]{display:none}
   <label><input id="cont-greedy" type="checkbox"> 고정 생성(탐욕 + 반복 억제, 매번 같음)</label>
   <button class="go" id="cont-go">이어 쓰기</button><span class="note" id="cont-t"></span></div>
  <div class="out" id="cont-out"></div>
- <p class="note">기본은 nucleus 표본 생성(top-p 0.95)이라 매번 다르게 나옵니다. 100개 대목 비교에서 글자당 비트와 반복 비율이 실제 다음 글과 구별되지 않은 두 방식(nucleus, typical) 중 하나입니다(§39). 그래도 모델이 지은 글이니 원문 대용으로 쓰지 마세요.</p>
+ <p class="note">기본은 nucleus 표본 생성(top-p 0.95)이라 매번 다르게 나옵니다. 아홉 가지 방식 가운데 글자당 비트와 반복 비율이 실제 다음 글에 가장 가까웠습니다(§39). 다만 글자 n-gram 판별기로는 여전히 가려질 수 있어 확인 중입니다. 모델이 지은 글이니 원문 대용으로 쓰지 마세요.</p>
 </section>
 
 <section id="surp" hidden>

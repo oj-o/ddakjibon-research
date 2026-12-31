@@ -18,6 +18,9 @@ SETTINGS = {  # name: (characters, generate() arguments)
     "greedy-nr4": (100, dict(do_sample=False, no_repeat_ngram_size=4)),
     "sample": (300, dict(do_sample=True, temperature=.9, top_p=.95)),
     "sample-rp1.1": (300, dict(do_sample=True, temperature=.9, top_p=.95, repetition_penalty=1.1)),
+    # §43 S1 (01-01): the two settings §39 D found closest to the human text on bits and rep8, now against the n-gram discriminator
+    "nucleus.95": (300, dict(do_sample=True, temperature=1., top_p=.95, top_k=0)),
+    "typical.95": (300, dict(do_sample=True, temperature=1., typical_p=.95, top_k=0)),
 }
 
 
