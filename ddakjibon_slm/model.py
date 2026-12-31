@@ -74,21 +74,26 @@ class Rep:
 
 
 class DdakjiSLM:
-    def __init__(self, folder, device=None, base=None):
+    def __init__(self, folder, device=None, base=None, dtype=None, quant=None):
         from transformers import AutoModelForCausalLM, AutoTokenizer
         _patch_llama(); folder = Path(folder); self.card = card = json.loads((folder / "card.json").read_text(encoding="utf-8")); cfg = card["config"]
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         src = base or BASES[cfg["model"]]; rev = None if base else card.get("snapshot")
         self.tok = AutoTokenizer.from_pretrained(src, revision=rev)
-        dtype = torch.bfloat16 if self.device != "cpu" else torch.float32
-        self.net = AutoModelForCausalLM.from_pretrained(src, revision=rev, dtype=dtype).to(self.device); self.net.eval()
+        dtype = dtype or (torch.bfloat16 if self.device != "cpu" else torch.float32)
+        if quant:                                   # "4bit" / "8bit" (bitsandbytes, GPU only): for measuring, not the released setting
+            from transformers import BitsAndBytesConfig
+            q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16) if quant == "4bit" else BitsAndBytesConfig(load_in_8bit=True)
+            self.net = AutoModelForCausalLM.from_pretrained(src, revision=rev, dtype=dtype, quantization_config=q, device_map={"": 0})
+        else: self.net = AutoModelForCausalLM.from_pretrained(src, revision=rev, dtype=dtype).to(self.device)
+        self.net.eval()
         E, H = self.net.get_input_embeddings(), self.net.get_output_embeddings(); tied = H.weight is E.weight
         self.base = max(E.weight.shape[0], len(self.tok)); chars = card["new_chars"]; self.rep = Rep(self.tok, chars, self.base)
         self.net.resize_token_embeddings(self.base + len(chars), mean_resizing=False); E, H = self.net.get_input_embeddings(), self.net.get_output_embeddings()
         for p in self.net.parameters(): p.requires_grad_(False)
         for m in list(self.net.modules()):
             for k, c in list(m.named_children()):
-                if isinstance(c, nn.Linear) and k.endswith("_proj"): setattr(m, k, Lora(c, cfg["r"]))
+                if k.endswith("_proj") and hasattr(c, "in_features") and hasattr(c, "weight"): setattr(m, k, Lora(c, cfg["r"]))
         new_in = nn.Parameter(E.weight.detach()[self.base:].float().clone()); new_out = new_in if tied else nn.Parameter(H.weight.detach()[self.base:].float().clone())
         self.net.set_input_embeddings(NewRowsEmb(E.weight.detach()[:self.base], new_in)); self.net.set_output_embeddings(NewRowsHead(H.weight.detach()[:self.base], new_out))
         st = folder / "adapter.safetensors"
@@ -132,4 +137,4 @@ class DdakjiSLM:
         s = self.surprisal(text); return sum(b for _, b in s) / max(1, len(s))
 
 
-def load(folder="release", device=None, base=None): return DdakjiSLM(folder, device, base)
+def load(folder="release", device=None, base=None, **kw): return DdakjiSLM(folder, device, base, **kw)

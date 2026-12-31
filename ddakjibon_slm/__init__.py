@@ -3,6 +3,6 @@ from .hangul import to_jamo, to_pua
 __all__ = ["load", "to_jamo", "to_pua"]
 
 
-def load(folder="release", device=None, base=None):
+def load(folder="release", device=None, base=None, **kw):
     from .model import load as _load
-    return _load(folder, device, base)
+    return _load(folder, device, base, **kw)

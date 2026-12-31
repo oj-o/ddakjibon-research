@@ -24,10 +24,11 @@ def allowed(client):
     return True
 
 
-def boot(folder, device):
+def boot(folder, device, dtype=None):
     try:
+        import torch
         from .model import load
-        t = time.time(); slm = load(folder, device); c = slm.card
+        t = time.time(); slm = load(folder, device, dtype={"bf16": torch.bfloat16, "fp32": torch.float32}.get(dtype)); c = slm.card
         STATE.update(slm=slm, ready=True, info=dict(model=c["config"]["model"], device=slm.device, bpc=c.get("tests", {}).get("bpc_mean"), seconds=round(time.time() - t), max_chars=OPT["max_chars"]))
     except Exception as e: STATE["error"] = f"{type(e).__name__}: {e}"[:400]
 
@@ -82,6 +83,7 @@ def main():
     ap.add_argument("--model", default="release", help="card.json과 adapter.safetensors가 든 폴더")
     ap.add_argument("--host", default="127.0.0.1"); ap.add_argument("--port", type=int, default=7860)
     ap.add_argument("--device", default=None, help="cuda / cpu (기본: GPU가 있으면 cuda)")
+    ap.add_argument("--dtype", default=None, choices=["bf16", "fp32"], help="가중치 정밀도 (CPU 기본 fp32; bf16이 1.6배 빠르고 BPC 차이 0.002)")
     ap.add_argument("--no-model", action="store_true", help="모델 없이 옛 한글 변환만")
     ap.add_argument("--max-chars", type=int, default=600, help="이야기 잇기의 최대 글자 수 (CPU라면 줄이세요)")
     ap.add_argument("--rate", type=int, default=0, help="한 사용자가 10분에 보낼 수 있는 모델 요청 수 (0 = 제한 없음; 공개할 때 쓰세요)")
@@ -89,7 +91,7 @@ def main():
     if a.device == "cpu":
         import torch; torch.set_num_threads(min(8, torch.get_num_threads()))
     if a.no_model: STATE["error"] = "모델 없이 실행 중입니다 (--no-model). 옛 한글 변환만 됩니다."
-    else: threading.Thread(target=boot, args=(a.model, a.device), daemon=True).start()
+    else: threading.Thread(target=boot, args=(a.model, a.device, a.dtype), daemon=True).start()
     print(f"http://{a.host}:{a.port}  (모델: {'없음' if a.no_model else a.model})", flush=True)
     ThreadingHTTPServer((a.host, a.port), H).serve_forever()
 

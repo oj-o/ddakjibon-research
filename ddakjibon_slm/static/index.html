@@ -69,7 +69,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.query
 async function api(body){const r=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
 async function status(){try{const j=await (await fetch("/status")).json();
  if(j.ready&&j.info.max_chars){$("cont-n").max=j.info.max_chars;if(+$("cont-n").value>j.info.max_chars)$("cont-n").value=Math.min(100,j.info.max_chars)}
- $("status").innerHTML=j.ready?`모델 <b>${esc(j.info.model)}</b> 준비됨 (${esc(j.info.device)}${j.info.device==="cpu"?", CPU라서 이야기 잇기는 1~3분 걸립니다":""}${j.info.max_chars?", 최대 "+j.info.max_chars+"자":""})`:(j.error?`<span class="err">${esc(j.error)}</span>`:"모델을 올리는 중입니다 (처음에는 몇 분 걸립니다)…");
+ $("status").innerHTML=j.ready?`모델 <b>${esc(j.info.model)}</b> 준비됨 (${esc(j.info.device)}${j.info.device==="cpu"?", CPU라서 이야기 잇기는 1분 남짓 걸립니다":""}${j.info.max_chars?", 최대 "+j.info.max_chars+"자":""})`:(j.error?`<span class="err">${esc(j.error)}</span>`:"모델을 올리는 중입니다 (처음에는 몇 분 걸립니다)…");
  if(!j.ready&&!j.error)setTimeout(status,5000)}catch(e){$("status").textContent="서버에 연결할 수 없습니다"}}
 status();
 function busy(btn,on){btn.disabled=on}
