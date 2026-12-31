@@ -46,6 +46,23 @@ ARMS.update({f"F11-8b-lr1e4-f{f}-s1": ("X", dict(rep="R3", model="kanana-8b-inst
 ARMS.update({f"F12-8b-f{f}-s{s}": ("X", dict(rep="R3", model="kanana-8b-instruct", r=16, emb=False, data=1., seed=s, fold=f, patience=2)) for f in (3, 4) for s in (2, 3)})
 # F13 (12-31, §37 backlog): the 2.1B in the release setting on folds 1-4 (fold 0 is A2-kanana-base): the size gap book by book over all 303 books
 ARMS.update({f"F13-21b-f{f}-s1": ("X", dict(rep="R3", model="kanana-2.1b-base", r=16, emb=False, data=1., seed=1, fold=f, patience=2)) for f in (1, 2, 3, 4)})
+# §38 (12-31): new questions on the release setting (8B, R3, r16, 2e-4), seeds 1-3, patience 2; references A2-kanana8b, F3-8b-d100-s2, A4-top2-s3
+REL8 = dict(rep="R3", model="kanana-8b-instruct", r=16, emb=False, data=1., patience=2)
+ARMS.update({f"F14-8b-p2-s{s}": ("X", dict(REL8, seed=s, passes=2)) for s in (1, 2, 3)})          # F14: 2 passes instead of 4 (Muennighoff et al. 2023)
+ARMS.update({f"F15-8b-attn-s{s}": ("X", dict(REL8, seed=s, target="attn")) for s in (1, 2, 3)})   # F15: LoRA on attention only (Hu et al. 2021 vs Dettmers et al. 2023)
+ARMS.update({f"F17-8b-seq1024-s{s}": ("X", dict(REL8, seed=s, seq=1024, batch=8)) for s in (1, 2, 3)})   # F17: training on the scoring window (same tokens a step)
+ARMS.update({f"F13-21b-f{f}-s2": ("X", dict(rep="R3", model="kanana-2.1b-base", r=16, emb=False, data=1., seed=2, fold=f, patience=2)) for f in (1, 2, 3, 4)})
+# §38 R block: earlier verdicts that had fewer than 3 seeds ("선별용") run again with the missing seeds, the same config as the first run, patience 2
+def _cfg(key):
+    try: return next(dict(r["config"]) for r in map(json.loads, open("data/slm/select.jsonl", encoding="utf-8")) if r["key"] == key and r.get("status") == "done" and not r.get("smoke"))
+    except (StopIteration, FileNotFoundError): return None
+for _src, _name, _seeds in [("A1-R3", "R-21i-R3", (2, 3)), ("A1-R1", "R-21i-R1", (2, 3)), ("X-base-r64", "R-21b-r64", (2, 3)), ("F1-R3-s382", "R-F1-R3", (2, 3)),
+                            ("F1-R1-s686", "R-F1-R1", (2, 3)), ("F7-21b-lr4e4-s2", "R-21b-lr4e4", (1, 3)), ("F7-8b-lr4e4-s2", "R-8b-lr4e4", (1, 3)),
+                            ("F7-21b-lr1e4-s1", "R-21b-lr1e4", (3,)), ("F8-21b-lr1e4-p6-s1", "R-21b-lr1e4-p6", (3,)), ("F10-8b-lr5e5-s2", "R-8b-lr5e5", (1, 3)),
+                            ("F3-8b-d50", "R-8b-d50", (3,)), ("F3-21b-d50", "R-21b-d50", (3,)), ("F9-21b-ext1-s2", "R-21b-ext1", (1, 3)),
+                            ("F9-21b-ext3-s2", "R-21b-ext3", (1, 3)), ("F9-8b-ext1-s2", "R-8b-ext1", (1, 3))]:
+    _c = _cfg(_src)
+    if _c: ARMS.update({f"{_name}-s{s}": ("X", dict(_c, seed=s, patience=2)) for s in _seeds})
 # F9 (12-29, §28): the Open Korean Historical Corpus (public domain, before 1946) mixed into training, 1x and 3x the ddakjibon characters
 ARMS.update({f"F9-21b-ext{x}-s2": ("X", dict(rep="R3", model="kanana-2.1b-base", data=1., seed=2, ext=x)) for x in (1, 3)})
 ARMS["F9-8b-ext1-s2"] = ("X", dict(rep="R3", model="kanana-8b-instruct", data=1., seed=2, ext=1))
@@ -145,7 +162,8 @@ class Slm(mc.Big):
         torch.manual_seed(self.cfg["seed"])
         for m in list(self.net.modules()):
             for k, c in list(m.named_children()):
-                if isinstance(c, nn.Linear) and k.endswith("_proj"): setattr(m, k, Lora(c, self.cfg["r"]))
+                if isinstance(c, nn.Linear) and k.endswith("_proj") and (self.cfg.get("target") != "attn" or k in ("q_proj", "k_proj", "v_proj", "o_proj")):   # F15: attention only
+                    setattr(m, k, Lora(c, self.cfg["r"]))
         lora = [p for p in self.net.parameters() if p.requires_grad]; emb = []; E, H = self.net.get_input_embeddings(), self.net.get_output_embeddings()
         if self.cfg["emb"]:                        # the whole embedding (and output layer), kept in bf16: an fp32 copy with Adam does not fit in 20 GB
             for w in {id(x.weight): x.weight for x in (E, H)}.values(): w.requires_grad_(True); emb.append(w)

@@ -40,6 +40,27 @@ C = [("A1 표현: R3 대 R1 (2.1B instruct)", ["A1-R3"], ["A1-R1"], "R3 나음")
      ("F9 바깥 글 3배 (2.1B)", ["F9-21b-ext3-s2"], ["F3-21b-d100-s2"], "기준 안"),
      ("F9 바깥 글 1배 (8B)", ["F9-8b-ext1-s2"], ["F3-8b-d100-s2"], "기준 안")]
 
+# §38 (12-31): new questions and the earlier screening verdicts again with three seeds (seeds paired by position: 1, 2, 3)
+R8 = ["A2-kanana8b", "F3-8b-d100-s2", "A4-top2-s3"]; R21 = ["A2-kanana-base", "F3-21b-d100-s2", "A4old-top2-s3"]; I21 = ["A1-R3", "R-21i-R3-s2", "R-21i-R3-s3"]
+C += [("F14 2회분 대 4회분 (8B)", ["F14-8b-p2-s1", "F14-8b-p2-s2", "F14-8b-p2-s3"], R8, "§38 새 질문"),
+      ("F15 LoRA 주의층만 대 모든 층 (8B)", ["F15-8b-attn-s1", "F15-8b-attn-s2", "F15-8b-attn-s3"], R8, "§38 새 질문"),
+      ("F17 학습 길이 1024 대 512 (8B)", ["F17-8b-seq1024-s1", "F17-8b-seq1024-s2", "F17-8b-seq1024-s3"], R8, "§38 새 질문"),
+      ("R 표현: R3 대 R1 (2.1B instruct, 시드 3)", I21, ["A1-R1", "R-21i-R1-s2", "R-21i-R1-s3"], "R3 나음(선별용)"),
+      ("R 바탕: 8B 대 2.1B instruct (시드 3)", R8, I21, "8B 나음(선별용)"),
+      ("R 바탕: 2.1B base 대 instruct (시드 3)", R21, I21, "기준 안(선별용)"),
+      ("R 용량: r=64 대 r=16 (2.1B base, 시드 3)", ["X-base-r64", "R-21b-r64-s2", "R-21b-r64-s3"], R21, "선별용"),
+      ("R F1 같은 본문 양: R3 대 R1 (시드 3)", ["F1-R3-s382", "R-F1-R3-s2", "R-F1-R3-s3"], ["F1-R1-s686", "R-F1-R1-s2", "R-F1-R1-s3"], "R3 나음(선별용)"),
+      ("R 학습률 4e-4 대 2e-4 (8B, 시드 3)", ["R-8b-lr4e4-s1", "F7-8b-lr4e4-s2", "R-8b-lr4e4-s3"], R8, "나쁨(선별용)"),
+      ("R 학습률 4e-4 대 2e-4 (2.1B, 시드 3)", ["R-21b-lr4e4-s1", "F7-21b-lr4e4-s2", "R-21b-lr4e4-s3"], R21, "나쁨(선별용)"),
+      ("R 학습률 1e-4 대 2e-4 (2.1B, 시드 3)", ["F7-21b-lr1e4-s1", "F7-21b-lr1e4-s2", "R-21b-lr1e4-s3"], R21, "기준 안(선별용)"),
+      ("R 6회분 대 4회분 (2.1B, 1e-4, 시드 3)", ["F8-21b-lr1e4-p6-s1", "F8-21b-lr1e4-p6-s2", "R-21b-lr1e4-p6-s3"], ["F7-21b-lr1e4-s1", "F7-21b-lr1e4-s2", "R-21b-lr1e4-s3"], "기준 안(선별용)"),
+      ("R 학습률 5e-5 대 1e-4 (8B, 시드 3)", ["R-8b-lr5e5-s1", "F10-8b-lr5e5-s2", "R-8b-lr5e5-s3"], ["F10-8b-lr1e4-s1", "F7-8b-lr1e4-s2", "F10-8b-lr1e4-s3"], "선별용"),
+      ("R 자료 100% 대 50% (8B, 시드 3)", R8, ["F3-8b-d50", "F3-8b-d50-s2", "R-8b-d50-s3"], "100% 나음"),
+      ("R 자료 100% 대 50% (2.1B, 시드 3)", R21, ["F3-21b-d50", "F3-21b-d50-s2", "R-21b-d50-s3"], "100% 나음"),
+      ("R 바깥 글 1배 (2.1B, 시드 3)", ["R-21b-ext1-s1", "F9-21b-ext1-s2", "R-21b-ext1-s3"], R21, "기준 안(선별용)"),
+      ("R 바깥 글 3배 (2.1B, 시드 3)", ["R-21b-ext3-s1", "F9-21b-ext3-s2", "R-21b-ext3-s3"], R21, "기준 안(선별용)"),
+      ("R 바깥 글 1배 (8B, 시드 3)", ["R-8b-ext1-s1", "F9-8b-ext1-s2", "R-8b-ext1-s3"], R8, "기준 안(선별용)")]
+
 
 def per_book(keys):
     books = rows[keys[0]]["books"]; assert all(rows[k]["books"] == books for k in keys), keys
@@ -83,5 +104,16 @@ rel = [k for k in ("A2-kanana8b", "B-f1-s1", "B-f2-s1", "F11-8b-f3-s1", "F11-8b-
 if len(rel) > 3:
     v = [rows[k]["bpc_mean"] for k in rel]; res["folds"] = dict(runs=rel, bpc=v, mean=round(float(np.mean(v)), 4), sd=round(float(np.std(v, ddof=1)), 4))
     lines += ["", f"공개 설정(8B, 2e-4, 시드 1)의 겹별 시험 BPC: " + ", ".join(f"{k} {x}" for k, x in zip(rel, v)) + f" -> 평균 {res['folds']['mean']}, SD {res['folds']['sd']}"]
+# F12/F13 (§37): the release setting's seed SD on folds 3 and 4, and the 8B - 2.1B gap on every fold (seed 1)
+sd = {f: [rows[k]["bpc_mean"] for k in (f"F11-8b-f{f}-s1", f"F12-8b-f{f}-s2", f"F12-8b-f{f}-s3") if k in rows] for f in (3, 4)}
+sd = {f: v for f, v in sd.items() if len(v) == 3}
+if sd:
+    res["F12"] = {f"fold{f}": dict(bpc=v, sd=round(float(np.std(v, ddof=1)), 4)) for f, v in sd.items()}
+    lines += ["", "F12 배포 설정의 시드 SD: " + ", ".join(f"{f}겹 {res['F12'][f]['sd']}" for f in res["F12"]) + f" (§31 합동 SD {SD:.4f})"]
+pairs13 = [(f, a, b) for f, a, b in [(0, "A2-kanana8b", "A2-kanana-base"), (1, "B-f1-s1", "F13-21b-f1-s1"), (2, "B-f2-s1", "F13-21b-f2-s1"), (3, "F11-8b-f3-s1", "F13-21b-f3-s1"), (4, "F11-8b-f4-s1", "F13-21b-f4-s1")] if a in rows and b in rows]
+if len(pairs13) == 5:
+    g = [rows[a]["bpc_mean"] - rows[b]["bpc_mean"] for _, a, b in pairs13]; d = np.concatenate([np.array(rows[a]["bpc"]) - np.array(rows[b]["bpc"]) for _, a, b in pairs13])
+    res["F13"] = dict(fold_gaps=[round(x, 4) for x in g], mean=round(float(np.mean(g)), 4), books=len(d), books_8b_better=int((d < 0).sum()), book_gap_q=[round(float(x), 3) for x in np.percentile(d, [5, 25, 50, 75, 95])])
+    lines += ["", f"F13 8B - 2.1B 겹별 차: {res['F13']['fold_gaps']} -> 평균 {res['F13']['mean']}; 8B가 나은 책 {res['F13']['books_8b_better']}/{len(d)}, 책별 차 분위 {res['F13']['book_gap_q']}"]
 (OUT / "rejudge.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8"); (OUT / "rejudge.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines))
