@@ -104,7 +104,10 @@ def spec_greedy(t, d, ids, n, k, tmap):
         acc += m; drafted += k; new = [tmap(p) for p in prop[:m]] + [g[m]]
         base = len(out); out += new
         # roll both caches back to the kept text (target saw base + k tokens; keep base + m; draft saw base + k - 1)
-        tp.crop(base + m); tlen = base + m; dp.crop(min(base + m, base + k - 1)); dlen = min(base + m, base + k - 1)
+        # crop() takes only a negative count in transformers 5.x (tokens to drop from the end)
+        if k - m: tp.crop(-(k - m))
+        tlen = base + m; dlen = min(base + m, base + k - 1)
+        if base + k - 1 - dlen: dp.crop(-(base + k - 1 - dlen))
     return out[len(ids):len(ids) + n], acc / max(1, drafted)
 
 
@@ -128,6 +131,11 @@ def infer():
         with torch.inference_mode():
             t8.net(input_ids=xx); torch.cuda.synchronize(); t0 = time.time(); t8.net(input_ids=xx); torch.cuda.synchronize()
         put(dict(mode="infer", variant=f"attention {impl}: 읽기 2048", tok_s=round(2048 / (time.time() - t0))))
+    spec_rows(t8, prompts, ref, N)
+
+
+def spec_rows(t8, prompts, ref, N):
+    import torch; from ddakjibon_slm import load
     # speculative decoding: the 2.1B in 4 bit as draft (both fit in 20 GB only so)
     free(); row = dict(mode="infer", variant="추측 디코딩 (2.1B 4bit 초안)")
     try:
@@ -211,4 +219,16 @@ def cpu():
                 if SMOKE: return
 
 
-if __name__ == "__main__": {"train": train, "infer": infer, "decode": decode, "cpu": cpu}[sys.argv[1]]()
+def spec():
+    """Only the speculative-decoding rows of infer (rerun after the crop fix, 12-31)."""
+    torch = cuda(); from ddakjibon_slm import load
+    text = TEXT(); free(); t8 = load(SLM8, device="cuda"); ids = t8.rep.encode(text); N = 32 if SMOKE else 128; prompts = [ids[:300]]
+    x = torch.tensor([prompts[0]], device="cuda")
+    with torch.inference_mode(): y = t8.net.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=N, min_new_tokens=N, do_sample=False, pad_token_id=t8.tok.eos_token_id)
+    torch.cuda.synchronize(); t0 = time.time()
+    with torch.inference_mode(): y = t8.net.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=N, min_new_tokens=N, do_sample=False, pad_token_id=t8.tok.eos_token_id)
+    torch.cuda.synchronize(); put(dict(mode="infer", variant="greedy, KV 캐시 (추측 디코딩 비교 기준)", batch=1, tok_s=round(N / (time.time() - t0), 1)))
+    spec_rows(t8, prompts, y[0, x.shape[1]:].tolist(), N)
+
+
+if __name__ == "__main__": {"train": train, "infer": infer, "decode": decode, "cpu": cpu, "spec": spec}[sys.argv[1]]()

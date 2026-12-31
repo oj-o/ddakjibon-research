@@ -46,7 +46,7 @@ def run(req):
     if not text.strip(): raise ValueError("본문이 비었습니다")
     slm, t0 = STATE["slm"], time.time()
     if task == "continue":
-        n = max(20, min(OPT["max_chars"], int(req.get("chars", 200)))); out = slm.continue_text(text, n, sample=bool(req.get("sample")))
+        n = max(20, min(OPT["max_chars"], int(req.get("chars", 200)))); out = slm.continue_text(text, n, method="greedy" if req.get("greedy") else "sample" if req.get("sample") else "nucleus")
         res = dict(text=to_jamo(out), raw=out)
     elif task == "surprisal":
         s = slm.surprisal(text); bits = [round(b, 2) for _, b in s]

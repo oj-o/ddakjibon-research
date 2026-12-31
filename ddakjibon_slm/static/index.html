@@ -39,10 +39,10 @@ section[hidden]{display:none}
  <p class="note">딱지본 문체의 대목을 넣으면 뒤를 이어 씁니다. 옛 한글은 표준 옛한글 자모(예: ᄒᆞ)나 한양 PUA 글자 어느 쪽으로 넣어도 됩니다.</p>
  <textarea id="cont-in" placeholder="예: 화셜 대명 셩화 년간에 한 재상이 잇스니 …"></textarea>
  <div class="row"><label>길이 <input id="cont-n" type="number" min="20" max="600" value="200" style="width:5em"> 자</label>
-  <label><input id="cont-sample" type="checkbox"> 무작위 생성(매번 다름)</label>
+  <label><input id="cont-greedy" type="checkbox"> 고정 생성(탐욕 + 반복 억제, 매번 같음)</label>
   <button class="go" id="cont-go">이어 쓰기</button><span class="note" id="cont-t"></span></div>
  <div class="out" id="cont-out"></div>
- <p class="note">기본은 탐욕 생성 + 반복 억제(repetition_penalty 1.15)입니다. 생성 글은 표면 통계로 실제 글과 구별됩니다(판별기 AUC 0.9 안팎). 원문 대용으로 쓰지 마세요.</p>
+ <p class="note">기본은 nucleus 표본 생성(top-p 0.95)이라 매번 다르게 나옵니다. 100개 대목 비교에서 글자당 비트와 반복 비율이 실제 다음 글과 구별되지 않은 두 방식(nucleus, typical) 중 하나입니다(§39). 그래도 모델이 지은 글이니 원문 대용으로 쓰지 마세요.</p>
 </section>
 
 <section id="surp" hidden>
@@ -74,7 +74,7 @@ async function status(){try{const j=await (await fetch("/status")).json();
 status();
 function busy(btn,on){btn.disabled=on}
 $("cont-go").onclick=async()=>{const b=$("cont-go");busy(b,1);$("cont-out").textContent="생성 중…";
- try{const j=await api({task:"continue",text:$("cont-in").value,chars:+$("cont-n").value,sample:$("cont-sample").checked});$("cont-out").textContent=j.text;$("cont-t").textContent=j.seconds+"초"}
+ try{const j=await api({task:"continue",text:$("cont-in").value,chars:+$("cont-n").value,greedy:$("cont-greedy").checked});$("cont-out").textContent=j.text;$("cont-t").textContent=j.seconds+"초"}
  catch(e){$("cont-out").innerHTML=`<span class="err">${esc(e.message)}</span>`}busy(b,0)};
 $("surp-go").onclick=async()=>{const b=$("surp-go");busy(b,1);$("surp-out").textContent="계산 중…";$("surp-top").innerHTML="";
  try{const j=await api({task:"surprisal",text:$("surp-in").value});const cut=[2,4,7,10];

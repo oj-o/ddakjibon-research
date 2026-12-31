@@ -13,6 +13,11 @@ from .hangul import to_pua
 LN2 = math.log(2)
 
 
+
+KW = {"nucleus": dict(do_sample=True, top_p=.95, top_k=0, temperature=1.),                       # page default since §39 D (12-31)
+      "greedy": dict(do_sample=False, repetition_penalty=1.15),                                       # earlier default (§24, F6), the same every time
+      "sample": dict(do_sample=True, temperature=.9, top_p=.95, top_k=0, repetition_penalty=1.1)}
+
 class OVSLM:
     def __init__(self, folder, threads=8):
         from optimum.intel import OVModelForCausalLM
@@ -21,10 +26,10 @@ class OVSLM:
         self.tok = AutoTokenizer.from_pretrained(folder)
         self.net = OVModelForCausalLM.from_pretrained(folder, ov_config={"INFERENCE_NUM_THREADS": str(threads), "PERFORMANCE_HINT": "LATENCY"})
 
-    def continue_text(self, text, n=200, sample=False, seed=None):
+    def continue_text(self, text, n=200, sample=None, seed=None, method=None):
         import torch
         text = to_pua(text); x = torch.tensor([self.tok(text[-3000:], add_special_tokens=False).input_ids])
-        kw = dict(do_sample=True, temperature=.9, top_p=.95, top_k=0, repetition_penalty=1.1) if sample else dict(do_sample=False, repetition_penalty=1.15)
+        method = method or ("sample" if sample else "greedy" if sample is False else "nucleus"); kw = KW[method]
         if seed is not None: torch.manual_seed(seed)
         y = self.net.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=int(n * 1.6), pad_token_id=self.tok.eos_token_id, **kw)
         return self.tok.decode(y[0, x.shape[1]:], skip_special_tokens=True)[:n]

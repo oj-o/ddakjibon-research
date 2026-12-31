@@ -27,6 +27,11 @@ def _patch_llama():
     except Exception: pass
 
 
+
+KW = {"nucleus": dict(do_sample=True, top_p=.95, top_k=0, temperature=1.),                       # page default since §39 D (12-31)
+      "greedy": dict(do_sample=False, repetition_penalty=1.15),                                       # earlier default (§24, F6), the same every time
+      "sample": dict(do_sample=True, temperature=.9, top_p=.95, top_k=0, repetition_penalty=1.1)}
+
 class Lora(nn.Module):
     def __init__(self, inner, r):
         super().__init__(); self.inner = inner; inner.weight.requires_grad_(False)
@@ -107,10 +112,11 @@ class DdakjiSLM:
         self.net.requires_grad_(False)
 
     # ------------------------------------------------------------------ tasks
-    def continue_text(self, text, n=200, sample=False, seed=None):
-        """Continue a passage by about n characters. Default: greedy with repetition_penalty 1.15 (EXPERIMENT_SLM.md §24, F6)."""
+    def continue_text(self, text, n=200, sample=None, seed=None, method=None):
+        """Continue a passage by about n characters. Default: nucleus .95 (Holtzman et al. 2020; §39 D, the only setting not told apart from the
+        human text on bits and rep8). method="greedy" (sample=False): greedy + repetition_penalty 1.15 (§24, F6); "sample" (sample=True): t .9, p .95, penalty 1.1."""
         text = to_pua(text); x = torch.tensor([self.rep.encode(text[-3000:])], device=self.device)
-        kw = dict(do_sample=True, temperature=.9, top_p=.95, top_k=0, repetition_penalty=1.1) if sample else dict(do_sample=False, repetition_penalty=1.15)
+        method = method or ("sample" if sample else "greedy" if sample is False else "nucleus"); kw = KW[method]
         if seed is not None: torch.manual_seed(seed)
         with torch.inference_mode():
             y = self.net.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=int(n * 1.6), pad_token_id=self.tok.eos_token_id, **kw)
