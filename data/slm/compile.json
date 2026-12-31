@@ -1,0 +1,48 @@
+[
+ {
+  "mode": "check",
+  "model": "2.1B",
+  "device": "cpu",
+  "dtype": "bf16",
+  "merged_bpc_diff": {
+   "600": 0.00367,
+   "2000": 0.00023
+  },
+  "merged_same_greedy": false,
+  "eager_score600_s": 2.35,
+  "eager_score2000_s": 8.58,
+  "compile_first_call_s": 37.2,
+  "compiled_score600_s": 2.33,
+  "compiled_bpc600_diff": 0.00505,
+  "compiled_score2000_s": 9.53,
+  "compiled_bpc2000_diff": -0.00163,
+  "at": "2026-12-31 17:50:06"
+ },
+ {
+  "mode": "check",
+  "model": "2.1B",
+  "device": "cpu",
+  "dtype": "fp32",
+  "merged_bpc_diff": {
+   "600": -0.0,
+   "2000": -0.0
+  },
+  "merged_same_greedy": true,
+  "eager_score600_s": 2.58,
+  "eager_score2000_s": 9.96,
+  "compile_first_call_s": 32.5,
+  "compiled_score600_s": 2.41,
+  "compiled_bpc600_diff": -0.0,
+  "compiled_score2000_s": 9.91,
+  "compiled_bpc2000_diff": 0.0,
+  "at": "2026-12-31 17:52:20"
+ },
+ {
+  "mode": "aoti",
+  "model": "2.1B",
+  "device": "cpu",
+  "status": "error",
+  "error": "UserError: Constraints violated (seq)! For more information, run with TORCH_LOGS=\"+dynamic\".\n  - Not all values of seq = L['ids'].size()[1] in the specified range seq <= 4096 satisfy the generated guard min(128*L['ids'].size()[1], 384*L['ids'].size()[1]) == (128*L['ids'].size()[1]).\n\nThe error above",
+  "at": "2026-12-31 17:52:55"
+ }
+]
