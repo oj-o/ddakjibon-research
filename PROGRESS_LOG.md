@@ -179,3 +179,12 @@
   - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_efficiency.py train 
   - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_efficiency.py infer 
 - 바뀐 파일: 5개
+
+## 2026-12-31 21:24
+
+- 실행 중: `scripts/slm_select.py F11-8b-lr1e4-f3-s1 `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_compile.py check --model 8B --device cuda 
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_compile.py aoti --model 2.1B --device cuda 
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_compile.py aoti --model 8B --device cuda 
+- 바뀐 파일: 5개

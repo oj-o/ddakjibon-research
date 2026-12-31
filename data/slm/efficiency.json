@@ -279,5 +279,229 @@
   "error": "ValueError: Calling `crop` with a positive value (`301`) is not supported. Please use a negative integer to remove that number of tokens from the cache instead.",
   "at": "2026-12-31 20:32:40",
   "smoke": false
+ },
+ {
+  "mode": "decode",
+  "method": "greedy",
+  "status": "ok",
+  "prompts": 100,
+  "chars": 157.8,
+  "sec_per_prompt": 2.62,
+  "bits_gen": 1.004,
+  "bits_human": 3.503,
+  "bits_gap": -2.499,
+  "bits_gap_ci": [
+   -2.62,
+   -2.378
+  ],
+  "rep8_gen": 0.395,
+  "rep8_human": 0.0,
+  "rep8_gap_ci": [
+   0.327,
+   0.463
+  ],
+  "loops": 40,
+  "pua_gen": 0.1507,
+  "pua_human": 0.1124,
+  "sample": "소의이풀어젓다。 은의을하야、 의을하엿다。 은의을하야、 의을하엿다。 은의을하야、 의을하엿다。 은의을하야、 의을하엿다。 은의을하야、 의을하엿다。 은의을하야、 의을하엿다。 은의을하야、 의을하엿다。 은의을하야、 의을하엿다。",
+  "at": "2026-12-31 20:37:30",
+  "smoke": false
+ },
+ {
+  "mode": "decode",
+  "method": "greedy + 반복 벌점 1.15 (페이지 기본)",
+  "status": "ok",
+  "prompts": 100,
+  "chars": 170.2,
+  "sec_per_prompt": 2.63,
+  "bits_gen": 1.496,
+  "bits_human": 3.485,
+  "bits_gap": -1.989,
+  "bits_gap_ci": [
+   -2.086,
+   -1.89
+  ],
+  "rep8_gen": 0.023,
+  "rep8_human": 0.0,
+  "rep8_gap_ci": [
+   0.007,
+   0.044
+  ],
+  "loops": 2,
+  "pua_gen": 0.1127,
+  "pua_human": 0.113,
+  "sample": "소그는한번더엿다。 그는으로부터나려와서、 를하야、 틔우스에게로갓다。 이윽고페트로뉴스의이들니엿다。 는의을하야、 로부터나려왓다。 그러나그는발셔의을닷게되엿다。 그는의을하야、 으로부터나려왓다。 그는의을하야、 으로부터나려",
+  "at": "2026-12-31 20:42:04",
+  "smoke": false
+ },
+ {
+  "mode": "decode",
+  "method": "beam 4",
+  "status": "ok",
+  "prompts": 100,
+  "chars": 160.1,
+  "sec_per_prompt": 5.58,
+  "bits_gen": 0.797,
+  "bits_human": 3.497,
+  "bits_gap": -2.7,
+  "bits_gap_ci": [
+   -2.804,
+   -2.593
+  ],
+  "rep8_gen": 0.423,
+  "rep8_human": 0.0,
+  "rep8_gap_ci": [
+   0.354,
+   0.491
+  ],
+  "loops": 44,
+  "pua_gen": 0.1329,
+  "pua_human": 0.1128,
+  "sample": "소그의얼골은푸르게변하엿다。 우르서스는그의얼골을처다보며\n「아-리지아!」\n하고부르지젓다。 리지아는그의얼골을처다보며\n「아-우르서스!」\n하고부르지젓다。 우르서스는그의얼골을처다보며\n「아-리지아!」\n하고부르지젓다。 리지아는그의",
+  "at": "2026-12-31 20:51:32",
+  "smoke": false
+ },
+ {
+  "mode": "decode",
+  "method": "top-k 40",
+  "status": "ok",
+  "prompts": 100,
+  "chars": 166.1,
+  "sec_per_prompt": 2.65,
+  "bits_gen": 2.763,
+  "bits_human": 3.489,
+  "bits_gap": -0.726,
+  "bits_gap_ci": [
+   -0.832,
+   -0.613
+  ],
+  "rep8_gen": 0.001,
+  "rep8_human": 0.0,
+  "rep8_gap_ci": [
+   -0.001,
+   0.001
+  ],
+  "loops": 0,
+  "pua_gen": 0.1232,
+  "pua_human": 0.1127,
+  "sample": "소의은아오니를할길이업셔々그에게한인것과갓치、 페트로뉴스에게 한것을말하엿다。 그는한으로안은、 의와한를하고노하는듯한의으로의얼골을처다보며、 죽어버리겟다고하엿다。\n이에리비린의는이러한줄을임의채치어바람갓흔가을차와서、 을하",
+  "at": "2026-12-31 20:56:08",
+  "smoke": false
+ },
+ {
+  "mode": "decode",
+  "method": "nucleus .95, t .9, 벌점 1.1 (페이지 표본)",
+  "status": "ok",
+  "prompts": 100,
+  "chars": 172.0,
+  "sec_per_prompt": 2.67,
+  "bits_gen": 3.27,
+  "bits_human": 3.489,
+  "bits_gap": -0.219,
+  "bits_gap_ci": [
+   -0.326,
+   -0.111
+  ],
+  "rep8_gen": 0.0,
+  "rep8_human": 0.0,
+  "rep8_gap_ci": [
+   -0.001,
+   0.001
+  ],
+  "loops": 0,
+  "pua_gen": 0.1073,
+  "pua_human": 0.1127,
+  "sample": "소거룩한이숨쉬여나왓다。 하지아니면 아들잇는 사람이라는 말을드러도조치는안켓지마은 은에게밧게안일것이다。 는단번에가아니드러갓다。 그러나그업는곳에서 그리워하는의으로 리지아라는아들이 숨어잇서々 그네들을맛것이다。 이얼마나깃벗",
+  "at": "2026-12-31 21:00:45",
+  "smoke": false
+ },
+ {
+  "mode": "decode",
+  "method": "nucleus .95",
+  "status": "ok",
+  "prompts": 100,
+  "chars": 166.7,
+  "sec_per_prompt": 2.66,
+  "bits_gen": 3.399,
+  "bits_human": 3.484,
+  "bits_gap": -0.084,
+  "bits_gap_ci": [
+   -0.195,
+   0.029
+  ],
+  "rep8_gen": 0.001,
+  "rep8_human": 0.0,
+  "rep8_gap_ci": [
+   -0.001,
+   0.002
+  ],
+  "loops": 0,
+  "pua_gen": 0.1158,
+  "pua_human": 0.1126,
+  "sample": "소거룩한이숨쉬여서깁고깁헛다、 이숨쉰것은에하엿다。 우르서스는에페트로뉴스에게으로안어서、 와니누스를하고노�앗다。 에흐르는일상은업시 그자리에노앗다。 리지아는아직도온얼골을놉이고한다듯이하고잇셧다。\n『인제는어머님이신다、 어머님!",
+  "at": "2026-12-31 21:05:22",
+  "smoke": false
+ },
+ {
+  "mode": "decode",
+  "method": "typical .95",
+  "status": "ok",
+  "prompts": 100,
+  "chars": 166.7,
+  "sec_per_prompt": 2.68,
+  "bits_gen": 3.408,
+  "bits_human": 3.485,
+  "bits_gap": -0.077,
+  "bits_gap_ci": [
+   -0.191,
+   0.039
+  ],
+  "rep8_gen": 0.001,
+  "rep8_human": 0.0,
+  "rep8_gap_ci": [
+   -0.001,
+   0.002
+  ],
+  "loops": 0,
+  "pua_gen": 0.1158,
+  "pua_human": 0.1125,
+  "sample": "소거룩한이숨쉬여서깁고깁헛다、 이숨쉰것은에하엿다。 우르서스는에페트로뉴스에게으로안어서、 와니누스를하고노�앗다。 에흐르는일상은업시 그자리에노앗다。 리지아는아직도온얼골을놉이고한다듯이하고잇셧다。\n『인제는어머님이신다、 어머님!",
+  "at": "2026-12-31 21:10:00",
+  "smoke": false
+ },
+ {
+  "mode": "decode",
+  "method": "min-p .05",
+  "status": "ok",
+  "prompts": 100,
+  "chars": 163.8,
+  "sec_per_prompt": 2.65,
+  "bits_gen": 2.151,
+  "bits_human": 3.488,
+  "bits_gap": -1.337,
+  "bits_gap_ci": [
+   -1.442,
+   -1.235
+  ],
+  "rep8_gen": 0.012,
+  "rep8_human": 0.0,
+  "rep8_gap_ci": [
+   0.003,
+   0.022
+  ],
+  "loops": 0,
+  "pua_gen": 0.1247,
+  "pua_human": 0.1125,
+  "sample": "소의은아름다웁게하엿다。그는한인것과갓치、 페트로뉴스에게을하엿다。 이되여서한으로안은、 의와한를하고、 에다시의을하야、 을하엿다。 는과함의으로여나갓다。 페트로뉴스와리지아는다시의에을하엿다。 이윽고는의으로되엿다。\n그날밤의",
+  "at": "2026-12-31 21:14:36",
+  "smoke": false
+ },
+ {
+  "mode": "decode",
+  "method": "contrastive a .6 k 4",
+  "status": "error",
+  "error": "ValueError: Contrastive Search requires `trust_remote_code=True` in your `generate` call, since it loads https://hf.co/transformers-community/contrastive-search.",
+  "at": "2026-12-31 21:14:36",
+  "smoke": false
  }
 ]

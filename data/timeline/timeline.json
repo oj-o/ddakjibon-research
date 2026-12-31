@@ -1,5 +1,5 @@
 {
- "made": "12-31 20:29",
+ "made": "12-31 21:19",
  "events": [
   {
    "t": "12-15 21:00",
@@ -3582,6 +3582,90 @@
    "ts": 1798716480.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compute.py quant; true  # §35 bench 2 (accelerate installed)"
+  },
+  {
+   "t": "12-31 20:30",
+   "ts": 1798716600.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compute.py quant; true  # §35 bench 2 (accelerate installed)"
+  },
+  {
+   "t": "12-31 20:30",
+   "ts": 1798716600.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py train; true  # §39 train"
+  },
+  {
+   "t": "12-31 20:32",
+   "ts": 1798716720.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py train; true  # §39 train"
+  },
+  {
+   "t": "12-31 20:32",
+   "ts": 1798716720.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py infer; true  # §39 infer"
+  },
+  {
+   "t": "12-31 20:32",
+   "ts": 1798716720.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py infer; true  # §39 infer"
+  },
+  {
+   "t": "12-31 20:32",
+   "ts": 1798716720.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py decode; true  # §39 decode"
+  },
+  {
+   "t": "12-31 21:14",
+   "ts": 1798719240.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py decode; true  # §39 decode"
+  },
+  {
+   "t": "12-31 21:14",
+   "ts": 1798719240.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compile.py check --model 8B --device cuda; true  # §40 check 8B"
+  },
+  {
+   "t": "12-31 21:15",
+   "ts": 1798719300.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compile.py check --model 8B --device cuda; true  # §40 check 8B"
+  },
+  {
+   "t": "12-31 21:15",
+   "ts": 1798719300.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compile.py aoti --model 2.1B --device cuda; true  # §40 aoti 2.1B gpu"
+  },
+  {
+   "t": "12-31 21:15",
+   "ts": 1798719300.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compile.py aoti --model 2.1B --device cuda; true  # §40 aoti 2.1B gpu"
+  },
+  {
+   "t": "12-31 21:15",
+   "ts": 1798719300.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compile.py aoti --model 8B --device cuda; true  # §40 aoti 8B gpu"
+  },
+  {
+   "t": "12-31 21:17",
+   "ts": 1798719420.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compile.py aoti --model 8B --device cuda; true  # §40 aoti 8B gpu"
+  },
+  {
+   "t": "12-31 21:17",
+   "ts": 1798719420.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f3-s1"
   }
  ],
  "stages": [
@@ -4263,8 +4347,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.267,
- "span_hours": 315.4,
+ "busy_share": 0.266,
+ "span_hours": 316.3,
  "busy_hours": 84.1,
  "failures": 36,
  "plan": [
@@ -4379,6 +4463,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798716546.392069,
+ "now": 1798719547.7509222,
  "running": []
 }

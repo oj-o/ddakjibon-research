@@ -77,5 +77,50 @@
   "eager_forward600_s": 2.43,
   "status": "ok",
   "at": "2026-12-31 18:23:10"
+ },
+ {
+  "mode": "check",
+  "model": "8B",
+  "device": "cuda",
+  "dtype": "bf16",
+  "merged_bpc_diff": {
+   "600": -0.00399,
+   "2000": -0.00066
+  },
+  "merged_same_greedy": true,
+  "eager_score600_s": 0.06,
+  "eager_score2000_s": 0.16,
+  "compile_first_call_s": 31.4,
+  "compiled_score600_s": 0.05,
+  "compiled_bpc600_diff": -0.00485,
+  "compiled_score2000_s": 0.16,
+  "compiled_bpc2000_diff": -0.00125,
+  "at": "2026-12-31 21:15:15"
+ },
+ {
+  "mode": "aoti",
+  "model": "2.1B",
+  "device": "cuda",
+  "export_s": 2.5,
+  "compile_s": 32.6,
+  "package_mb": 4643,
+  "max_logit_diff": 2.4375,
+  "aoti_forward600_s": 0.02,
+  "eager_forward600_s": 0.02,
+  "status": "ok",
+  "at": "2026-12-31 21:15:56"
+ },
+ {
+  "mode": "aoti",
+  "model": "8B",
+  "device": "cuda",
+  "export_s": 2.5,
+  "compile_s": 80.3,
+  "package_mb": 16078,
+  "max_logit_diff": 0.8438,
+  "aoti_forward600_s": 0.05,
+  "eager_forward600_s": 0.05,
+  "status": "ok",
+  "at": "2026-12-31 21:17:34"
  }
 ]
