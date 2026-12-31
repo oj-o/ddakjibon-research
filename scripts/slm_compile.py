@@ -78,8 +78,8 @@ def aoti(a):
         def __init__(self, net): super().__init__(); self.net = net
         def forward(self, ids): return self.net(input_ids=ids, use_cache=False).logits
     try:
-        f = F(s.net).eval(); seq = torch.export.Dim("seq", min=2, max=4096)
-        t0 = time.time(); ep = torch.export.export(f, (x,), dynamic_shapes={"ids": {1: seq}}); row["export_s"] = round(time.time() - t0, 1)
+        f = F(s.net).eval()
+        t0 = time.time(); ep = torch.export.export(f, (x,), dynamic_shapes={"ids": {1: torch.export.Dim.AUTO}}, strict=False); row["export_s"] = round(time.time() - t0, 1)
         MERGED.mkdir(parents=True, exist_ok=True); pkg = MERGED / f"{a.model}-{a.device}.pt2"
         t0 = time.time(); torch._inductor.aoti_compile_and_package(ep, package_path=str(pkg)); row["compile_s"] = round(time.time() - t0, 1); row["package_mb"] = round(pkg.stat().st_size / 1e6)
         run = torch._inductor.aoti_load_package(str(pkg))
@@ -90,6 +90,21 @@ def aoti(a):
     put(row)
 
 
+def save(a):
+    """The merged model as a self-contained Hugging Face folder (runs/slm/merged/<model>-hf, local only): the 929 new characters become added
+    tokens of the tokenizer at the ids the adapter gave them, so plain transformers / ONNX / OpenVINO / llama.cpp tools can read it.
+    Checks that the tokenizer splits the test text into the same ids as the R3 representation."""
+    import torch; from ddakjibon_slm import load
+    s = load(FOLD[a.model], device="cpu", dtype=torch.float32); tok = s.tok; pad = s.base - len(tok)
+    if pad: tok.add_tokens([f"<|pad_new_{i}|>" for i in range(pad)], special_tokens=True)
+    tok.add_tokens(s.card["new_chars"]); assert len(tok) == s.base + len(s.card["new_chars"]), (len(tok), s.base)
+    text = open("data/processed/test.txt", encoding="utf-8").read()[:200000]
+    same = tok(text, add_special_tokens=False)["input_ids"] == s.rep.encode(text)
+    merge(s); d = MERGED / f"{a.model}-hf"; s.net.config.tie_word_embeddings = False
+    s.net.to(torch.bfloat16).save_pretrained(d, safe_serialization=True); tok.save_pretrained(d)
+    put(dict(mode="save", model=a.model, folder=str(d), vocab=len(tok), pad_tokens=pad, tokenizer_same_as_R3=same, gb=round(sum(f.stat().st_size for f in d.iterdir()) / 1e9, 2)))
+
+
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(); p.add_argument("mode", choices=["check", "aoti"]); p.add_argument("--model", default="2.1B"); p.add_argument("--device", default="cpu"); p.add_argument("--dtype", default="bf16"); a = p.parse_args()
-    {"check": check, "aoti": aoti}[a.mode](a)
+    p = argparse.ArgumentParser(); p.add_argument("mode", choices=["check", "aoti", "save"]); p.add_argument("--model", default="2.1B"); p.add_argument("--device", default="cpu"); p.add_argument("--dtype", default="bf16"); a = p.parse_args()
+    {"check": check, "aoti": aoti, "save": save}[a.mode](a)

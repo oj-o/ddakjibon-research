@@ -1,0 +1,55 @@
+[
+ {
+  "mode": "run",
+  "model": "2.1B",
+  "variant": "torch-bf16",
+  "threads": 8,
+  "build_s": 0.1,
+  "files_gb": null,
+  "bpc": 4.1308,
+  "bpc_each": [
+   3.863,
+   3.8678,
+   4.4674,
+   3.8982,
+   4.5574
+  ],
+  "score600_s": 2.36,
+  "gen_tok_s": 9.6,
+  "sample": "○○○\n각셜이에박씨의나히십팔셰라박씨의나히졈々쟝셩니박씨의",
+  "status": "ok",
+  "at": "2026-12-31 18:20:58"
+ },
+ {
+  "mode": "run",
+  "model": "2.1B",
+  "variant": "torch-fp32",
+  "threads": 8,
+  "build_s": 0.4,
+  "files_gb": null,
+  "bpc": 4.1348,
+  "bpc_each": [
+   3.8622,
+   3.8694,
+   4.4671,
+   3.9091,
+   4.5662
+  ],
+  "score600_s": 2.64,
+  "gen_tok_s": 6.17,
+  "sample": "○○○\n각셜이에박씨의나히십팔셰라박씨의나히졈々쟝셩니박씨의",
+  "status": "ok",
+  "at": "2026-12-31 18:21:20"
+ },
+ {
+  "mode": "run",
+  "model": "2.1B",
+  "variant": "ort-fp32",
+  "threads": 8,
+  "build_s": 73.9,
+  "files_gb": 9.3,
+  "status": "error",
+  "error": "InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Got invalid dimensions for input: past_key_values.9.value for the following indices\n index: 3 Got: 74 Expected: 128\n Please fix either the inputs/outputs or the model.",
+  "at": "2026-12-31 18:23:12"
+ }
+]

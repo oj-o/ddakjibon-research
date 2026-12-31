@@ -44,5 +44,38 @@
   "status": "error",
   "error": "UserError: Constraints violated (seq)! For more information, run with TORCH_LOGS=\"+dynamic\".\n  - Not all values of seq = L['ids'].size()[1] in the specified range seq <= 4096 satisfy the generated guard min(128*L['ids'].size()[1], 384*L['ids'].size()[1]) == (128*L['ids'].size()[1]).\n\nThe error above",
   "at": "2026-12-31 17:52:55"
+ },
+ {
+  "mode": "save",
+  "model": "2.1B",
+  "folder": "runs/slm/merged/2.1B-hf",
+  "vocab": 129185,
+  "pad_tokens": 0,
+  "tokenizer_same_as_R3": true,
+  "gb": 4.66,
+  "at": "2026-12-31 18:18:31"
+ },
+ {
+  "mode": "save",
+  "model": "8B",
+  "folder": "runs/slm/merged/8B-hf",
+  "vocab": 129188,
+  "pad_tokens": 0,
+  "tokenizer_same_as_R3": true,
+  "gb": 16.09,
+  "at": "2026-12-31 18:19:10"
+ },
+ {
+  "mode": "aoti",
+  "model": "2.1B",
+  "device": "cpu",
+  "export_s": 2.6,
+  "compile_s": 41.8,
+  "package_mb": 4642,
+  "max_logit_diff": 3.0312,
+  "aoti_forward600_s": 2.99,
+  "eager_forward600_s": 2.43,
+  "status": "ok",
+  "at": "2026-12-31 18:23:10"
  }
 ]

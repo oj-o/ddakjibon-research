@@ -1,0 +1,98 @@
+[
+ {
+  "mode": "cpu",
+  "model": "2.1B",
+  "precision": "bf16",
+  "threads": 4,
+  "score600_s": 4.8,
+  "bpc600": 3.4026,
+  "gen_tok_s": 6.18,
+  "status": "ok",
+  "at": "2026-12-31 17:41:46",
+  "smoke": false
+ },
+ {
+  "mode": "cpu",
+  "model": "2.1B",
+  "precision": "bf16",
+  "threads": 8,
+  "score600_s": 3.24,
+  "bpc600": 3.4017,
+  "gen_tok_s": 8.2,
+  "status": "ok",
+  "at": "2026-12-31 17:41:59",
+  "smoke": false
+ },
+ {
+  "mode": "cpu",
+  "model": "2.1B",
+  "precision": "fp32",
+  "threads": 4,
+  "score600_s": 5.15,
+  "bpc600": 3.4065,
+  "gen_tok_s": 5.04,
+  "status": "ok",
+  "at": "2026-12-31 17:42:12",
+  "smoke": false
+ },
+ {
+  "mode": "cpu",
+  "model": "2.1B",
+  "precision": "fp32",
+  "threads": 8,
+  "score600_s": 2.64,
+  "bpc600": 3.4065,
+  "gen_tok_s": 5.93,
+  "status": "ok",
+  "at": "2026-12-31 17:42:22",
+  "smoke": false
+ },
+ {
+  "mode": "cpu",
+  "model": "2.1B",
+  "precision": "int8",
+  "threads": 4,
+  "score600_s": 2.93,
+  "bpc600": 10.4191,
+  "gen_tok_s": 11.24,
+  "status": "ok",
+  "at": "2026-12-31 17:42:47",
+  "smoke": false
+ },
+ {
+  "mode": "cpu",
+  "model": "2.1B",
+  "precision": "int8",
+  "threads": 8,
+  "score600_s": 1.67,
+  "bpc600": 10.5031,
+  "gen_tok_s": 12.49,
+  "status": "ok",
+  "at": "2026-12-31 17:43:09",
+  "smoke": false
+ },
+ {
+  "mode": "cpu",
+  "model": "8B",
+  "precision": "bf16",
+  "threads": 4,
+  "score600_s": 15.13,
+  "bpc600": 3.3209,
+  "gen_tok_s": 1.87,
+  "status": "ok",
+  "at": "2026-12-31 17:44:00",
+  "smoke": false
+ },
+ {
+  "mode": "cpu",
+  "model": "8B",
+  "precision": "bf16",
+  "threads": 8,
+  "score600_s": 7.93,
+  "bpc600": 3.3208,
+  "gen_tok_s": 2.6,
+  "status": "ok",
+  "at": "2026-12-31 17:44:39",
+  "smoke": false
+ }
+]
