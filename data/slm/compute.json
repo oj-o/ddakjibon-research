@@ -1,0 +1,201 @@
+[
+ {
+  "mode": "logs",
+  "name": "rep R1",
+  "tokens_per_char": 1.2107,
+  "train_tokens": 11204713,
+  "train_h": 0.99,
+  "bpc": 3.6778,
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "rep R2",
+  "tokens_per_char": 1.6995,
+  "train_tokens": 15727903,
+  "train_h": 1.218,
+  "bpc": 3.7412,
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "rep R3",
+  "tokens_per_char": 0.9036,
+  "train_tokens": 8362610,
+  "train_h": 0.761,
+  "bpc": 3.5747,
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "to best checkpoint kanana-8b-instruct",
+  "runs": 18,
+  "best_share_median": 0.5,
+  "best_share_range": [
+   0.37,
+   0.87
+  ],
+  "run_h_median": 3.11,
+  "micro_batches": [
+   8,
+   16
+  ],
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "to best checkpoint kanana-2.1b-base",
+  "runs": 9,
+  "best_share_median": 0.62,
+  "best_share_range": [
+   0.5,
+   1.0
+  ],
+  "run_h_median": 0.92,
+  "micro_batches": [
+   4
+  ],
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "lever model 2.1B base -> 8B instruct",
+  "gain_bits": 0.1668,
+  "extra_gpu_h": 2.33,
+  "bits_per_gpu_h": 0.0717,
+  "from_": "A2-kanana-base",
+  "to": "A2-kanana8b",
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "lever data 50% -> 100% (8B)",
+  "gain_bits": 0.1302,
+  "extra_gpu_h": 1.74,
+  "bits_per_gpu_h": 0.075,
+  "from_": "F3-8b-d50",
+  "to": "A2-kanana8b",
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "lever data 50% -> 100% (2.1B)",
+  "gain_bits": 0.1382,
+  "extra_gpu_h": 0.42,
+  "bits_per_gpu_h": 0.3301,
+  "from_": "F3-21b-d50",
+  "to": "A2-kanana-base",
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "lever rank 16 -> 64 (2.1B base)",
+  "gain_bits": 0.049,
+  "extra_gpu_h": -0.06,
+  "bits_per_gpu_h": null,
+  "from_": "A2-kanana-base",
+  "to": "X-base-r64",
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "lever rank 16 -> 64 (8B)",
+  "gain_bits": 0.0228,
+  "extra_gpu_h": -0.13,
+  "bits_per_gpu_h": null,
+  "from_": "A2-kanana8b",
+  "to": "A3-r64",
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "lever 4 -> 6 passes (2.1B, lr 1e-4)",
+  "gain_bits": -0.0114,
+  "extra_gpu_h": 0.08,
+  "bits_per_gpu_h": -0.1354,
+  "from_": "F7-21b-lr1e4-s1",
+  "to": "F8-21b-lr1e4-p6-s1",
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "lever outside text 3x (2.1B)",
+  "gain_bits": 0.0111,
+  "extra_gpu_h": 1.74,
+  "bits_per_gpu_h": 0.0064,
+  "from_": "F3-21b-d100-s2",
+  "to": "F9-21b-ext3-s2",
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "lever outside text 1x (8B)",
+  "gain_bits": 0.0061,
+  "extra_gpu_h": 2.22,
+  "bits_per_gpu_h": 0.0027,
+  "from_": "F3-8b-d100-s2",
+  "to": "F9-8b-ext1-s2",
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "lever representation R1 -> R3 (2.1B instruct)",
+  "gain_bits": 0.1031,
+  "extra_gpu_h": -0.23,
+  "bits_per_gpu_h": null,
+  "from_": "A1-R1",
+  "to": "A1-R3",
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "logs",
+  "name": "all study runs",
+  "gpu_h": 90.8,
+  "runs": 48,
+  "at": "2026-12-31 15:03:52"
+ },
+ {
+  "mode": "cpu",
+  "name": "2.1B float32",
+  "threads": 8,
+  "load_s": 2.9,
+  "rss_gb": 9.1,
+  "score600_s": 2.77,
+  "gen64_s": 10.7,
+  "gen_tok_s": 5.96,
+  "at": "2026-12-31 15:05:07"
+ },
+ {
+  "mode": "cpu",
+  "name": "2.1B bfloat16",
+  "threads": 8,
+  "load_s": 5.2,
+  "rss_gb": 7.4,
+  "score600_s": 2.53,
+  "gen64_s": 7.3,
+  "gen_tok_s": 8.79,
+  "at": "2026-12-31 15:05:23"
+ },
+ {
+  "mode": "cpu",
+  "name": "8B float32",
+  "threads": 8,
+  "load_s": 24.3,
+  "rss_gb": 33.5,
+  "score600_s": 9.35,
+  "gen64_s": 36.6,
+  "gen_tok_s": 1.75,
+  "at": "2026-12-31 15:06:35"
+ },
+ {
+  "mode": "cpu",
+  "name": "8B bfloat16",
+  "threads": 8,
+  "load_s": 19.0,
+  "rss_gb": 20.6,
+  "score600_s": 8.19,
+  "gen64_s": 23.2,
+  "gen_tok_s": 2.76,
+  "at": "2026-12-31 15:07:27"
+ }
+]
