@@ -38,6 +38,14 @@ def bits_per_char(logits, ids, tok):
 def du(p): p = Path(p); return round(sum(f.stat().st_size for f in p.rglob("*") if f.is_file()) / 1e9, 2) if p.exists() else None
 
 
+def hd(m):
+    """optimum (ORT) takes the KV head size as hidden/heads for Llama; Kanana 2.1B sets head_dim 128 (1792/24 is not whole): use the config's."""
+    h = getattr(m.config, "head_dim", None)
+    if h:
+        for k in ("embed_size_per_head", "qk_head_dim", "v_head_dim"): setattr(m, k, h)
+    return m
+
+
 def build(v, src, tok):
     import torch
     t0 = time.time(); out = M / f"{src.name.replace('-hf', '')}-{v}"
@@ -54,11 +62,11 @@ def build(v, src, tok):
             if not out.exists():
                 from optimum.onnxruntime import ORTQuantizer
                 from optimum.onnxruntime.configuration import AutoQuantizationConfig
-                q = ORTQuantizer.from_pretrained(fp, file_name="model.onnx"); q.quantize(save_dir=out, quantization_config=AutoQuantizationConfig.avx2(is_static=False, per_channel=True))
+                q = ORTQuantizer.from_pretrained(fp, file_name="model.onnx"); q.quantize(save_dir=out, quantization_config=AutoQuantizationConfig.avx2(is_static=False, per_channel=True), use_external_data_format=True)
                 for f in fp.iterdir():
                     if f.suffix in (".json", ".txt", ".jinja") and not (out / f.name).exists(): shutil.copy(f, out / f.name)
-            m = ORTModelForCausalLM.from_pretrained(out, file_name="model_quantized.onnx", session_options=so, use_cache=True); return m, out, round(time.time() - t0, 1)
-        m = ORTModelForCausalLM.from_pretrained(fp, session_options=so, use_cache=True); return m, fp, round(time.time() - t0, 1)
+            m = ORTModelForCausalLM.from_pretrained(out, file_name="model_quantized.onnx", session_options=so, use_cache=True); return hd(m), out, round(time.time() - t0, 1)
+        m = ORTModelForCausalLM.from_pretrained(fp, session_options=so, use_cache=True); return hd(m), fp, round(time.time() - t0, 1)
     if v.startswith("ov"):
         from optimum.intel import OVModelForCausalLM, OVWeightQuantizationConfig
         cfg = {"ov-fp": dict(load_in_8bit=False), "ov-int8": dict(load_in_8bit=True), "ov-int4": dict(quantization_config=OVWeightQuantizationConfig(bits=4, sym=True, group_size=128, ratio=1.0))}[v]
