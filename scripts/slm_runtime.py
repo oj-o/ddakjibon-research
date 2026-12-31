@@ -59,7 +59,8 @@ def build(v, src, tok):
         fp = M / f"{src.name.replace('-hf', '')}-ort-fp32"
         if not (fp / "model.onnx").exists(): ORTModelForCausalLM.from_pretrained(src, export=True, use_cache=True).save_pretrained(fp); tok.save_pretrained(fp)
         if v == "ort-int8":
-            if not out.exists():
+            if not (out / "model_quantized.onnx").exists():
+                shutil.rmtree(out, ignore_errors=True)
                 from optimum.onnxruntime import ORTQuantizer
                 from optimum.onnxruntime.configuration import AutoQuantizationConfig
                 q = ORTQuantizer.from_pretrained(fp, file_name="model.onnx"); q.quantize(save_dir=out, quantization_config=AutoQuantizationConfig.avx2(is_static=False, per_channel=True), use_external_data_format=True)
@@ -70,13 +71,21 @@ def build(v, src, tok):
     if v.startswith("ov"):
         from optimum.intel import OVModelForCausalLM, OVWeightQuantizationConfig
         cfg = {"ov-fp": dict(load_in_8bit=False), "ov-int8": dict(load_in_8bit=True), "ov-int4": dict(quantization_config=OVWeightQuantizationConfig(bits=4, sym=True, group_size=128, ratio=1.0))}[v]
-        if not out.exists(): OVModelForCausalLM.from_pretrained(src, export=True, **cfg).save_pretrained(out); tok.save_pretrained(out)
+        if not (out / "openvino_model.xml").exists():
+            shutil.rmtree(out, ignore_errors=True); OVModelForCausalLM.from_pretrained(src, export=True, **cfg).save_pretrained(out); tok.save_pretrained(out)
         m = OVModelForCausalLM.from_pretrained(out, ov_config={"INFERENCE_NUM_THREADS": str(TH), "PERFORMANCE_HINT": "LATENCY"}); return m, out, round(time.time() - t0, 1)
     raise ValueError(v)
 
 
+def patch():
+    """transformers 5 checks hidden_size % heads for Llama; Kanana 2.1B (1792 / 24, head_dim 128) fails it: the same patch as the package."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent)); from ddakjibon_slm.model import _patch_llama; _patch_llama()
+    except Exception: pass
+
+
 def run(a):
-    import torch; torch.set_num_threads(TH)
+    import torch; torch.set_num_threads(TH); patch()
     from transformers import AutoTokenizer
     src = M / f"{a.model}-hf"; tok = AutoTokenizer.from_pretrained(src); P = passages()
     for v in (a.only.split(",") if a.only else VARIANTS):

@@ -1,94 +1,5 @@
 [
  {
-  "mode": "run",
-  "model": "2.1B",
-  "variant": "torch-bf16",
-  "threads": 8,
-  "build_s": 0.1,
-  "files_gb": null,
-  "bpc": 4.1308,
-  "bpc_each": [
-   3.863,
-   3.8678,
-   4.4674,
-   3.8982,
-   4.5574
-  ],
-  "score600_s": 2.36,
-  "gen_tok_s": 9.6,
-  "sample": "○○○\n각셜이에박씨의나히십팔셰라박씨의나히졈々쟝셩니박씨의",
-  "status": "ok",
-  "at": "2026-12-31 18:20:58"
- },
- {
-  "mode": "run",
-  "model": "2.1B",
-  "variant": "torch-fp32",
-  "threads": 8,
-  "build_s": 0.4,
-  "files_gb": null,
-  "bpc": 4.1348,
-  "bpc_each": [
-   3.8622,
-   3.8694,
-   4.4671,
-   3.9091,
-   4.5662
-  ],
-  "score600_s": 2.64,
-  "gen_tok_s": 6.17,
-  "sample": "○○○\n각셜이에박씨의나히십팔셰라박씨의나히졈々쟝셩니박씨의",
-  "status": "ok",
-  "at": "2026-12-31 18:21:20"
- },
- {
-  "mode": "run",
-  "model": "2.1B",
-  "variant": "ort-fp32",
-  "threads": 8,
-  "build_s": 73.9,
-  "files_gb": 9.3,
-  "status": "error",
-  "error": "InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Got invalid dimensions for input: past_key_values.9.value for the following indices\n index: 3 Got: 74 Expected: 128\n Please fix either the inputs/outputs or the model.",
-  "at": "2026-12-31 18:23:12"
- },
- {
-  "mode": "run",
-  "model": "2.1B",
-  "variant": "ort-int8",
-  "threads": 8,
-  "status": "error",
-  "error": "EncodeError: Failed to serialize proto",
-  "at": "2026-12-31 18:24:27"
- },
- {
-  "mode": "run",
-  "model": "2.1B",
-  "variant": "ov-fp",
-  "threads": 8,
-  "status": "error",
-  "error": "RuntimeError: Couldn't get TorchScript module by tracing.\nException:\nmodule 'torch.jit' has no attribute 'trace'\nPlease check correctness of provided 'example_input'. Sometimes models can be converted in scripted mode, please try running conversion without 'example_input'.\n You can also provide Torc",
-  "at": "2026-12-31 18:24:28"
- },
- {
-  "mode": "run",
-  "model": "2.1B",
-  "variant": "ov-int8",
-  "threads": 8,
-  "status": "error",
-  "error": "RuntimeError: Couldn't get TorchScript module by tracing.\nException:\nmodule 'torch.jit' has no attribute 'trace'\nPlease check correctness of provided 'example_input'. Sometimes models can be converted in scripted mode, please try running conversion without 'example_input'.\n You can also provide Torc",
-  "at": "2026-12-31 18:24:29"
- },
- {
-  "mode": "run",
-  "model": "2.1B",
-  "variant": "ov-int4",
-  "threads": 8,
-  "status": "error",
-  "error": "RuntimeError: Couldn't get TorchScript module by tracing.\nException:\nmodule 'torch.jit' has no attribute 'trace'\nPlease check correctness of provided 'example_input'. Sometimes models can be converted in scripted mode, please try running conversion without 'example_input'.\n You can also provide Torc",
-  "at": "2026-12-31 18:24:30"
- },
- {
   "mode": "gguf",
   "model": "2.1B",
   "variant": "gguf-f16",
@@ -100,7 +11,8 @@
   "ppl": 12.149,
   "bpc_est": 3.4274,
   "note": "llama-perplexity scores the second half of each 512-token window: not the same tokens as run's BPC",
-  "at": "2026-12-31 18:27:02"
+  "at": "2026-12-31 18:27:02",
+  "note2": "carried over: not affected by the rope_theta bug (GGUF freq_base 8e6; OpenVINO exported under transformers 5.15)"
  },
  {
   "mode": "gguf",
@@ -114,7 +26,8 @@
   "ppl": 12.14,
   "bpc_est": 3.4264,
   "note": "llama-perplexity scores the second half of each 512-token window: not the same tokens as run's BPC",
-  "at": "2026-12-31 18:27:47"
+  "at": "2026-12-31 18:27:47",
+  "note2": "carried over: not affected by the rope_theta bug (GGUF freq_base 8e6; OpenVINO exported under transformers 5.15)"
  },
  {
   "mode": "gguf",
@@ -128,46 +41,8 @@
   "ppl": 12.651,
   "bpc_est": 3.483,
   "note": "llama-perplexity scores the second half of each 512-token window: not the same tokens as run's BPC",
-  "at": "2026-12-31 18:28:14"
- },
- {
-  "mode": "run",
-  "model": "8B",
-  "variant": "torch-bf16",
-  "threads": 8,
-  "build_s": 0.1,
-  "files_gb": null,
-  "bpc": 4.1099,
-  "bpc_each": [
-   3.8202,
-   4.0581,
-   4.4605,
-   3.7402,
-   4.4705
-  ],
-  "score600_s": 8.08,
-  "gen_tok_s": 2.86,
-  "sample": "졔십회 졍진의환고운셤이도망다\n셜박씨연마이동야",
-  "status": "ok",
-  "at": "2026-12-31 18:29:14"
- },
- {
-  "mode": "run",
-  "model": "8B",
-  "variant": "ov-int8",
-  "threads": 8,
-  "status": "error",
-  "error": "RuntimeError: Couldn't get TorchScript module by tracing.\nException:\nmodule 'torch.jit' has no attribute 'trace'\nPlease check correctness of provided 'example_input'. Sometimes models can be converted in scripted mode, please try running conversion without 'example_input'.\n You can also provide Torc",
-  "at": "2026-12-31 18:29:15"
- },
- {
-  "mode": "run",
-  "model": "8B",
-  "variant": "ov-int4",
-  "threads": 8,
-  "status": "error",
-  "error": "RuntimeError: Couldn't get TorchScript module by tracing.\nException:\nmodule 'torch.jit' has no attribute 'trace'\nPlease check correctness of provided 'example_input'. Sometimes models can be converted in scripted mode, please try running conversion without 'example_input'.\n You can also provide Torc",
-  "at": "2026-12-31 18:29:16"
+  "at": "2026-12-31 18:28:14",
+  "note2": "carried over: not affected by the rope_theta bug (GGUF freq_base 8e6; OpenVINO exported under transformers 5.15)"
  },
  {
   "mode": "gguf",
@@ -181,28 +56,8 @@
   "ppl": 11.051,
   "bpc_est": 3.2975,
   "note": "llama-perplexity scores the second half of each 512-token window: not the same tokens as run's BPC",
-  "at": "2026-12-31 18:32:54"
- },
- {
-  "mode": "run",
-  "model": "2.1B",
-  "variant": "ort-fp32",
-  "threads": 8,
-  "build_s": 12.5,
-  "files_gb": 9.3,
-  "bpc": 4.1348,
-  "bpc_each": [
-   3.8622,
-   3.8694,
-   4.4671,
-   3.9091,
-   4.5662
-  ],
-  "score600_s": 3.0,
-  "gen_tok_s": 5.25,
-  "sample": "○○○\n각셜이에박씨의나히십팔셰라박씨의나히졈々쟝셩니박씨의",
-  "status": "ok",
-  "at": "2026-12-31 18:35:19"
+  "at": "2026-12-31 18:32:54",
+  "note2": "carried over: not affected by the rope_theta bug (GGUF freq_base 8e6; OpenVINO exported under transformers 5.15)"
  },
  {
   "mode": "gguf",
@@ -216,6 +71,108 @@
   "ppl": 11.006,
   "bpc_est": 3.2919,
   "note": "llama-perplexity scores the second half of each 512-token window: not the same tokens as run's BPC",
-  "at": "2026-12-31 18:35:24"
+  "at": "2026-12-31 18:35:24",
+  "note2": "carried over: not affected by the rope_theta bug (GGUF freq_base 8e6; OpenVINO exported under transformers 5.15)"
+ },
+ {
+  "mode": "gguf",
+  "model": "8B",
+  "variant": "gguf-Q4_K_M",
+  "files_gb": 4.93,
+  "threads": 8,
+  "prompt512_tok_s": 130.0,
+  "score600_s_est": 4.22,
+  "gen_tok_s": 9.28,
+  "ppl": 11.385,
+  "bpc_est": 3.3383,
+  "note": "llama-perplexity scores the second half of each 512-token window: not the same tokens as run's BPC",
+  "at": "2026-12-31 18:36:30",
+  "note2": "carried over: not affected by the rope_theta bug (GGUF freq_base 8e6; OpenVINO exported under transformers 5.15)"
+ },
+ {
+  "mode": "run",
+  "model": "8B",
+  "variant": "ov-int8",
+  "threads": 8,
+  "build_s": 29.4,
+  "files_gb": 8.06,
+  "bpc": 3.6017,
+  "bpc_each": [
+   3.2735,
+   3.3282,
+   3.8594,
+   3.375,
+   4.1724
+  ],
+  "score600_s": 4.5,
+  "gen_tok_s": 4.95,
+  "sample": "졔십회\n셜박씨운셤의말을듯고마에깃거야왈네말이그르다리오",
+  "status": "ok",
+  "at": "2026-12-31 18:37:42",
+  "note2": "carried over: not affected by the rope_theta bug (GGUF freq_base 8e6; OpenVINO exported under transformers 5.15)"
+ },
+ {
+  "mode": "run",
+  "model": "8B",
+  "variant": "ov-int4",
+  "threads": 8,
+  "build_s": 33.1,
+  "files_gb": 4.68,
+  "bpc": 3.7637,
+  "bpc_each": [
+   3.4598,
+   3.5893,
+   4.0517,
+   3.4514,
+   4.2663
+  ],
+  "score600_s": 4.85,
+  "gen_tok_s": 6.53,
+  "sample": "졔십회\n셜박씨운셤의말을듯고마이동야더니이윽고돌광무리가문",
+  "status": "ok",
+  "at": "2026-12-31 18:38:53",
+  "note2": "carried over: not affected by the rope_theta bug (GGUF freq_base 8e6; OpenVINO exported under transformers 5.15)"
+ },
+ {
+  "mode": "run",
+  "model": "2.1B",
+  "variant": "torch-bf16",
+  "threads": 8,
+  "build_s": 0.1,
+  "files_gb": null,
+  "bpc": 3.6254,
+  "bpc_each": [
+   3.4018,
+   3.1082,
+   3.8543,
+   3.52,
+   4.2425
+  ],
+  "score600_s": 2.37,
+  "gen_tok_s": 9.52,
+  "sample": "○○○○\n○○○○\n졔이회 졍진의부뷔셔로만나고박씨의일편심이",
+  "status": "ok",
+  "at": "2026-12-31 18:41:47"
+ },
+ {
+  "mode": "run",
+  "model": "2.1B",
+  "variant": "torch-fp32",
+  "threads": 8,
+  "build_s": 0.5,
+  "files_gb": null,
+  "bpc": 3.6272,
+  "bpc_each": [
+   3.4004,
+   3.1103,
+   3.8539,
+   3.5216,
+   4.2497
+  ],
+  "score600_s": 2.59,
+  "gen_tok_s": 6.17,
+  "sample": "○○○○\n○○○○\n졔이회 졍진의부뷔셔로만나고박씨의일편심이",
+  "status": "ok",
+  "at": "2026-12-31 18:42:09"
  }
 ]

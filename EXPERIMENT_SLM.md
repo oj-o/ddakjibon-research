@@ -922,3 +922,19 @@ F3은 '자료를 늘리면 나아진다', F5b는 '같은 사례를 더 돌려도
   - int8 파일: 2 GB 제한이 있어 외부 데이터 형식으로 저장한다.
   - OpenVINO: torch 2.16에 `torch.jit.trace`가 없다. torch 2.15를 쓰는 별도 환경 `.venv-ov`를 만들었다.
   - 세 가지 모두 다시 대기열에 넣었다.
+
+### §41 바로잡기 (12-31 18:50): RoPE 설정이 읽히지 않은 문제
+
+- **증상.** OpenVINO 8B 행의 BPC(3.60)가 기준 torch 8B(4.11)보다 0.5 낮았다. int8 모델이 원본보다 나을 수는 없으므로 측정 쪽을 의심했다.
+- **배제.** OpenVINO가 상태를 들고 다녀 앞 대목이 다음 대목의 문맥으로 새는지 확인했다. 같은 대목을 두 번 채점해도 같은 값이 나와 이 가설은 배제됐다.
+- **원인.** 합친 모델의 config는 transformers 5 형식이라 위치 부호화 설정이 `rope_parameters`(theta 8,000,000)에만 들어 있다. `.venv-compile`의 transformers 4.57은 이 키를 읽지 못해 기본값 10,000으로 돌았다.
+- **영향.**
+  - 틀림: §41 중간 결과의 torch bf16·fp32 기준(2.1B 4.131, 8B 4.110)과 ONNX Runtime fp32(4.135).
+  - 맞음: llama.cpp 행. GGUF의 freq_base가 8e6으로 들어간 것을 확인했다. OpenVINO 8B 행도 transformers 5.15로 내보내 맞다.
+- **고침.**
+  - config에 `rope_theta`를 함께 적었다.
+  - torch 2.1B 기준을 다시 쟀다: bf16 BPC 3.625, 첫 대목 3.402. 연구 환경의 3.40과 맞는다.
+  - ONNX Runtime 내보내기와 torch 8B 기준은 다시 대기열에 넣었다.
+  - 2.1B OpenVINO는 transformers 5.15의 구조 검사(1792/24)에 걸려 아예 돌지 않았다. 패키지와 같은 패치를 넣어 다시 돌린다.
+- 틀린 행은 지우지 않고 `data/slm/runtime_rope_bug.jsonl`(git 제외)에 남겼다. 위 중간 결과 표의 torch·ONNX BPC 값은 이 문제로 무효다. 속도 값은 유효하다.
+- **교훈.** 실행 형태를 비교할 때는 하나의 고정된 대목에서 BPC가 기준 환경과 맞는지부터 확인한다. 이 확인을 측정 스크립트의 첫 단계로 넣는다.
