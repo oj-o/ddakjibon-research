@@ -197,5 +197,212 @@
   "gen64_s": 23.2,
   "gen_tok_s": 2.76,
   "at": "2026-12-31 15:07:27"
+ },
+ {
+  "mode": "gpu",
+  "name": "2.1B train",
+  "ckpt": true,
+  "micro_batches": 16,
+  "seq": 512,
+  "batch": 16,
+  "status": "ok",
+  "step_s": 1.68,
+  "tokens_s": 4876,
+  "peak_gb": 5.49,
+  "at": "2026-12-31 17:19:20"
+ },
+ {
+  "mode": "gpu",
+  "name": "2.1B train",
+  "ckpt": true,
+  "micro_batches": 4,
+  "seq": 512,
+  "batch": 16,
+  "status": "ok",
+  "step_s": 0.858,
+  "tokens_s": 9553,
+  "peak_gb": 8.06,
+  "at": "2026-12-31 17:19:22"
+ },
+ {
+  "mode": "gpu",
+  "name": "2.1B train",
+  "ckpt": true,
+  "micro_batches": 1,
+  "seq": 512,
+  "batch": 16,
+  "status": "ok",
+  "step_s": 0.857,
+  "tokens_s": 9556,
+  "peak_gb": 18.24,
+  "at": "2026-12-31 17:19:25"
+ },
+ {
+  "mode": "gpu",
+  "name": "2.1B train",
+  "ckpt": false,
+  "micro_batches": 16,
+  "seq": 512,
+  "batch": 16,
+  "status": "ok",
+  "step_s": 0.905,
+  "tokens_s": 9053,
+  "peak_gb": 7.28,
+  "at": "2026-12-31 17:19:28"
+ },
+ {
+  "mode": "gpu",
+  "name": "2.1B train",
+  "ckpt": false,
+  "micro_batches": 4,
+  "seq": 512,
+  "batch": 16,
+  "status": "ok",
+  "step_s": 0.637,
+  "tokens_s": 12867,
+  "peak_gb": 15.2,
+  "at": "2026-12-31 17:19:30"
+ },
+ {
+  "mode": "gpu",
+  "name": "2.1B train",
+  "ckpt": false,
+  "micro_batches": 1,
+  "seq": 512,
+  "batch": 16,
+  "status": "oom",
+  "at": "2026-12-31 17:19:30"
+ },
+ {
+  "mode": "gpu",
+  "name": "2.1B infer",
+  "precision": "bf16",
+  "load_s": 0.6,
+  "weights_gb": 4.65,
+  "prefill512_tok_s": 20862,
+  "prefill2048_tok_s": 27667,
+  "gen_tok_s": 66.0,
+  "bpc600": 3.4089,
+  "status": "ok",
+  "peak_gb": 5.63,
+  "at": "2026-12-31 17:19:33"
+ },
+ {
+  "mode": "gpu",
+  "name": "2.1B infer",
+  "precision": "8bit",
+  "status": "error",
+  "error": "ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`",
+  "at": "2026-12-31 17:19:33"
+ },
+ {
+  "mode": "gpu",
+  "name": "2.1B infer",
+  "precision": "4bit",
+  "status": "error",
+  "error": "ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`",
+  "at": "2026-12-31 17:19:33"
+ },
+ {
+  "mode": "gpu",
+  "name": "8B train",
+  "ckpt": true,
+  "micro_batches": 16,
+  "seq": 512,
+  "batch": 16,
+  "status": "ok",
+  "step_s": 2.775,
+  "tokens_s": 2952,
+  "peak_gb": 17.91,
+  "at": "2026-12-31 17:19:44"
+ },
+ {
+  "mode": "gpu",
+  "name": "8B train",
+  "ckpt": true,
+  "micro_batches": 4,
+  "seq": 512,
+  "batch": 16,
+  "status": "oom",
+  "at": "2026-12-31 17:19:44"
+ },
+ {
+  "mode": "gpu",
+  "name": "8B train",
+  "ckpt": true,
+  "micro_batches": 1,
+  "seq": 512,
+  "batch": 16,
+  "status": "oom",
+  "at": "2026-12-31 17:19:45"
+ },
+ {
+  "mode": "gpu",
+  "name": "8B train",
+  "ckpt": false,
+  "micro_batches": 16,
+  "seq": 512,
+  "batch": 16,
+  "status": "oom",
+  "at": "2026-12-31 17:19:45"
+ },
+ {
+  "mode": "gpu",
+  "name": "8B train",
+  "ckpt": false,
+  "micro_batches": 4,
+  "seq": 512,
+  "batch": 16,
+  "status": "oom",
+  "at": "2026-12-31 17:19:45"
+ },
+ {
+  "mode": "gpu",
+  "name": "8B train",
+  "ckpt": false,
+  "micro_batches": 1,
+  "seq": 512,
+  "batch": 16,
+  "status": "oom",
+  "at": "2026-12-31 17:19:45"
+ },
+ {
+  "mode": "gpu",
+  "name": "8B infer",
+  "precision": "bf16",
+  "load_s": 1.7,
+  "weights_gb": 17.16,
+  "prefill512_tok_s": 9574,
+  "prefill2048_tok_s": 10271,
+  "gen_tok_s": 55.2,
+  "bpc600": 3.3224,
+  "status": "ok",
+  "peak_gb": 17.65,
+  "at": "2026-12-31 17:19:49"
+ },
+ {
+  "mode": "gpu",
+  "name": "8B infer",
+  "precision": "8bit",
+  "status": "error",
+  "error": "ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`",
+  "at": "2026-12-31 17:19:50"
+ },
+ {
+  "mode": "gpu",
+  "name": "8B infer",
+  "precision": "4bit",
+  "status": "error",
+  "error": "ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`",
+  "at": "2026-12-31 17:19:50"
+ },
+ {
+  "mode": "gpu",
+  "name": "31B-class 4-bit QLoRA",
+  "model": "google/gemma-4-31B-it (local cache)",
+  "seq": 512,
+  "status": "error",
+  "error": "ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`",
+  "at": "2026-12-31 17:19:51"
  }
 ]

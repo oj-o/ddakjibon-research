@@ -164,5 +164,50 @@ def big():
     put(row)
 
 
+def quant():
+    """§35 again after installing accelerate (12-31): inference in 8 and 4 bit; 8B training steps with a 4-bit base (QLoRA) and with bf16 at
+    8 micro-batches (not in the first bench); then the 31B-class QLoRA step."""
+    import torch; from ddakjibon_slm import load
+    torch.cuda.set_per_process_memory_fraction(min(1., LIMIT / torch.cuda.get_device_properties(0).total_memory)); prep21()
+    text = open("data/processed/test.txt", encoding="utf-8").read()[:400000]
+    def peak(): return round(torch.cuda.max_memory_allocated() / 1e9, 2)
+    for folder, name in ((SLM21, "2.1B"), (SLM8, "8B")):
+        for q in ("8bit", "4bit"):
+            torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats(); row = dict(mode="gpu", name=f"{name} infer", precision=q)
+            try:
+                t0 = time.time(); slm = load(folder, device="cuda", quant=q); row["load_s"] = round(time.time() - t0, 1); row["weights_gb"] = peak(); ids = slm.rep.encode(text)
+                with torch.inference_mode():
+                    for L in (512, 2048):
+                        x = torch.tensor([ids[:L]], device="cuda"); slm.net(input_ids=x); torch.cuda.synchronize(); t0 = time.time(); slm.net(input_ids=x); torch.cuda.synchronize()
+                        row[f"prefill{L}_tok_s"] = round(L / (time.time() - t0))
+                    x = torch.tensor([ids[:300]], device="cuda"); torch.cuda.synchronize(); t0 = time.time()
+                    slm.net.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=64, min_new_tokens=64, do_sample=False, pad_token_id=slm.tok.eos_token_id); torch.cuda.synchronize()
+                    row["gen_tok_s"] = round(64 / (time.time() - t0), 1)
+                row["bpc600"] = round(slm.bpc(text[30000:30600]), 4); row.update(status="ok", peak_gb=peak()); del slm
+            except torch.cuda.OutOfMemoryError: row.update(status="oom")
+            except Exception as e: row.update(status="error", error=f"{type(e).__name__}: {e}"[:200])
+            gc.collect(); torch.cuda.empty_cache(); put(row)
+    for q, grid in ((None, ((True, 8),)), ("4bit", ((True, 16), (True, 8), (True, 4), (False, 16), (False, 8), (False, 4)))):
+        slm = load(SLM8, device="cuda", quant=q); net = slm.net; ids = torch.tensor(slm.rep.encode(text))
+        for n, p in net.named_parameters(): p.requires_grad_(n.endswith((".a", ".b", ".new")))
+        opt = torch.optim.AdamW([p for p in net.parameters() if p.requires_grad], lr=1e-5); x16 = torch.stack([ids[i * 512:(i + 1) * 512] for i in range(16)]).cuda()
+        for ckpt, micro in grid:
+            if ckpt: net.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); net.config.use_cache = False
+            else: net.gradient_checkpointing_disable()
+            net.train(); torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats(); row = dict(mode="gpu", name="8B train", base=q or "bf16", ckpt=ckpt, micro_batches=micro, seq=512, batch=16)
+            try:
+                for rep in range(3):
+                    if rep == 1: torch.cuda.synchronize(); t0 = time.time()
+                    for xs in x16.chunk(micro):
+                        with torch.autocast("cuda", torch.bfloat16): (net(input_ids=xs, labels=xs).loss / micro).backward()
+                    opt.step(); opt.zero_grad(set_to_none=True)
+                torch.cuda.synchronize(); s = (time.time() - t0) / 2; row.update(status="ok", step_s=round(s, 3), tokens_s=round(16 * 512 / s), peak_gb=peak())
+            except torch.cuda.OutOfMemoryError: row.update(status="oom")
+            except Exception as e: row.update(status="error", error=f"{type(e).__name__}: {e}"[:200])
+            opt.zero_grad(set_to_none=True); gc.collect(); torch.cuda.empty_cache(); put(row)
+        net.gradient_checkpointing_disable(); del opt, slm, net; gc.collect(); torch.cuda.empty_cache()
+    big()
+
+
 if __name__ == "__main__":
-    {"logs": logs, "cpu": cpu, "gpu": gpu, "big": big}[sys.argv[1]]()
+    {"logs": logs, "cpu": cpu, "gpu": gpu, "big": big, "quant": quant}[sys.argv[1]]()
