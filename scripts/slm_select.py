@@ -50,6 +50,7 @@ ARMS.update({f"F13-21b-f{f}-s1": ("X", dict(rep="R3", model="kanana-2.1b-base", 
 REL8 = dict(rep="R3", model="kanana-8b-instruct", r=16, emb=False, data=1., patience=2)
 ARMS.update({f"F14-8b-p2-s{s}": ("X", dict(REL8, seed=s, passes=2)) for s in (1, 2, 3)})          # F14: 2 passes instead of 4 (Muennighoff et al. 2023)
 ARMS.update({f"F15-8b-attn-s{s}": ("X", dict(REL8, seed=s, target="attn")) for s in (1, 2, 3)})   # F15: LoRA on attention only (Hu et al. 2021 vs Dettmers et al. 2023)
+ARMS["M2-8b-q4-s3"] = ("X", dict(rep="R3", model="kanana-8b-instruct", r=16, emb=False, seed=3, quant="4bit"))   # M2 check: the release run (A4-top2-s3) again on a 4-bit base, same seed and patience
 ARMS.update({f"F17-8b-seq1024-s{s}": ("X", dict(REL8, seed=s, seq=1024, batch=8)) for s in (1, 2, 3)})   # F17: training on the scoring window (same tokens a step)
 ARMS.update({f"F13-21b-f{f}-s2": ("X", dict(rep="R3", model="kanana-2.1b-base", r=16, emb=False, data=1., seed=2, fold=f, patience=2)) for f in (1, 2, 3, 4)})
 # §38 R block: earlier verdicts that had fewer than 3 seeds ("선별용") run again with the missing seeds, the same config as the first run, patience 2
@@ -137,7 +138,12 @@ class Slm(mc.Big):
     """Study ⑥'s Big with a representation (R1/R2/R3), a LoRA rank, optional embedding training and a seed."""
     def __init__(self, cfg):
         self.cfg, self.mode, self.lr = cfg, "lora", cfg.get("lr", 2e-4); snap = sc.snapshot(cfg["model"]); self.tok = AutoTokenizer.from_pretrained(snap)
-        self.net = AutoModelForCausalLM.from_pretrained(snap, dtype=torch.bfloat16).to(DEV); self.size = sum(p.numel() for p in self.net.parameters()); self.micro = 4
+        if cfg.get("quant") == "4bit":             # M2 (§35/§42): QLoRA base (Dettmers et al. 2023), NF4 with bf16 compute; embeddings and output layer stay bf16
+            from transformers import BitsAndBytesConfig
+            q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
+            self.net = AutoModelForCausalLM.from_pretrained(snap, dtype=torch.bfloat16, quantization_config=q, device_map={"": 0})
+        else: self.net = AutoModelForCausalLM.from_pretrained(snap, dtype=torch.bfloat16).to(DEV)
+        self.size = sum(p.numel() for p in self.net.parameters()); self.micro = 4
         rows = self.net.get_input_embeddings().weight.shape[0]; self.base = max(rows, len(self.tok)); self.tied = self.net.get_output_embeddings().weight is self.net.get_input_embeddings().weight
         chars = sc.vocab(cfg["model"]) if cfg["rep"] == "R3" else None
         if chars and cfg.get("new") == "pua": chars = [c for c in chars if 0xE000 <= ord(c) <= 0xF8FF]
@@ -192,7 +198,12 @@ class Slm(mc.Big):
     def fit(self, flat):
         """8B only: gradient checkpointing, then the fewest micro-batches (same batch of 16) whose trial step leaves 2 GB under the limit
         (for Adam, the validation logits and fragmentation)."""
-        self.net.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); self.net.config.use_cache = False; self.fits = []
+        self.fits = []
+        if self.cfg.get("quant"):                  # 4-bit base: first without checkpointing (the §35 bench's fastest fit, micro 8 at 15.1 GB)
+            for m in (8, 16):
+                peak = self.probe(m, flat); gc.collect(); torch.cuda.empty_cache(); self.fits.append((m, "no ckpt", round(peak / 1e9, 2) if peak else "OOM"))
+                if peak and peak < LIMIT - 2e9: return True
+        self.net.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); self.net.config.use_cache = False
         for m in (4, 8, 16):
             peak = self.probe(m, flat); gc.collect(); torch.cuda.empty_cache(); self.fits.append((m, round(peak / 1e9, 2) if peak else "OOM"))
             if peak and peak < LIMIT - (1e9 if OFFLOAD else 2e9): return True     # with the moments on the CPU only the validation and fragmentation need room
