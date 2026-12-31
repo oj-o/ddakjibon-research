@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>옛 소설 한 덩이씩 읽기</title>
+<style>
+@font-face{font-family:"OH";src:url("/reading/font.woff2") format("woff2");font-display:block}
+:root{color-scheme:light dark;--bg:#f6f7f8;--card:#fff;--fg:#1b1f24;--sub:#5c6670;--line:#d5dade;--bar:#1f6f8b;--on:#fff;--mask:#c9d0d5}
+@media(prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1e2327;--fg:#e8ebed;--sub:#9aa5ae;--line:#323a41;--bar:#58b0cd;--on:#10181c;--mask:#3b444b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,"Noto Sans KR",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}section{background:var(--card);border-radius:12px;padding:20px;margin-bottom:14px}
+h1{font-size:1.3rem;margin:0 0 8px}h2{font-size:1.05rem;margin:0 0 8px}.sub{color:var(--sub);font-size:.92rem}
+button{min-height:48px;padding:8px 20px;font:inherit;font-weight:600;color:var(--on);background:var(--bar);border:0;border-radius:10px;cursor:pointer}
+button.alt{color:var(--fg);background:var(--bg);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+label{display:block;margin:12px 0 4px;font-weight:600}select{font:inherit;min-height:44px;padding:6px 10px;width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:22px;height:22px;margin-top:3px;flex:none}
+#text{font-family:"OH","Noto Sans CJK KR","Noto Sans KR",sans-serif;font-size:1.45rem;line-height:2.2;min-height:9em;word-break:keep-all;overflow-wrap:anywhere}
+#text span{border-radius:3px}#text .m{color:transparent;background:var(--mask);background-clip:content-box;padding:.35em 0}#text .s{color:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.big{width:100%;min-height:64px;font-size:1.1rem}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}.prog div{height:100%;background:var(--bar);width:0}
+[hidden]{display:none!important}
+</style></head><body><main>
+<section id="s-intro"><h1>옛 소설 한 덩이씩 읽기</h1>
+<p>1910~30년대 딱지본 소설의 짧은 대목 12개를 한 덩이씩 읽는 실험입니다. 글이 한 번에 한 덩이만 보이고, 다음 덩이로 넘어가는 데 걸린 시간을 잽니다. 15분쯤 걸립니다.</p>
+<p>이 기록은 언어 모델이 예측하는 '읽기의 어려움'이 실제 독자의 읽기 시간과 맞는지 확인하는 데 쓰입니다(연구 ⑪ §44, 딱지본 연구).</p>
+<h2>모으는 것</h2>
+<p class="sub">덩이마다 머문 시간, 대목 뒤 질문의 답, 연령대, 한국어 모국어 여부, 옛 글 읽기 경험, 화면 너비와 입력 방식(키보드·터치). 이름·연락처·접속 주소는 저장하지 않습니다(중복 참여를 가리려고 접속 주소의 일방향 해시만 남깁니다). 기록은 연구 서버에만 두고, 공개할 때는 참여자별 무작위 번호로만 냅니다. 언제든 창을 닫아 그만둘 수 있고, 끝까지 하지 않은 기록은 보내지 않습니다.</p>
+<label class="check"><input type="checkbox" id="agree"> 위 내용을 읽었고 실험에 참여하겠습니다.</label>
+<div class="row"><button id="go-bg" disabled>다음</button></div></section>
+
+<section id="s-bg" hidden><h1>읽는 분에 대해</h1>
+<label for="age">연령대</label><select id="age"><option value="">고르세요</option><option>10대</option><option>20대</option><option>30대</option><option>40대</option><option>50대</option><option>60대 이상</option></select>
+<label for="l1">한국어가 모국어인가요?</label><select id="l1"><option value="">고르세요</option><option value="yes">예</option><option value="no">아니요</option></select>
+<label for="exp">옛 한글이나 고전·근대 소설 원문을 읽어 본 경험</label><select id="exp"><option value="">고르세요</option><option value="none">거의 없음</option><option value="some">가끔 읽음</option><option value="much">자주 읽음 또는 전공·연구</option></select>
+<div class="row"><button id="go-help" disabled>다음</button></div></section>
+
+<section id="s-help" hidden><h1>읽는 방법</h1>
+<p>글 자리가 회색 막대로 가려져 있습니다. <b>스페이스바</b>를 누르거나 화면 아래 <b>다음</b> 단추를 누를 때마다 한 덩이가 보이고, 앞 덩이는 다시 가려집니다. 뒤로 돌아갈 수는 없습니다.</p>
+<p>평소에 책을 읽는 빠르기로, 뜻을 따라가며 읽어 주세요. 옛 표기라 낯선 글자가 있어도 괜찮습니다. 대목이 끝나면 낱말 하나가 방금 글에 있었는지 묻습니다.</p>
+<p class="sub">먼저 연습 대목 하나를 읽습니다.</p>
+<div class="row"><button id="go-practice">연습 시작</button></div></section>
+
+<section id="s-read" hidden><div class="prog"><div id="bar"></div></div><div class="sub" id="where"></div>
+<div id="text" aria-live="off"></div><p class="sub" id="hint">준비되면 스페이스바나 다음 단추를 누르세요.</p>
+<button id="next" class="big">다음</button></section>
+
+<section id="s-q" hidden><h2 id="qtext"></h2><div class="row"><button id="yes">있었다 (Y)</button><button id="no" class="alt">없었다 (N)</button></div></section>
+
+<section id="s-mid" hidden><h2 id="midh">연습이 끝났습니다</h2><p id="midp">이제 실험 대목 12개를 읽습니다. 중간에 쉬고 싶으면 질문에 답한 뒤 쉬어도 됩니다.</p><div class="row"><button id="go-main">시작</button></div></section>
+
+<section id="s-end" hidden><h1 id="endh">보내는 중…</h1><p id="endp"></p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let S={},items=[],k=-1,u=-1,t0=0,rts=[],trials=[],practice=null,qShown=0,cur=null,started=performance.now();
+const show=id=>{["s-intro","s-bg","s-help","s-read","s-q","s-mid","s-end"].forEach(x=>$(x).hidden=x!==id);const f=$(id).querySelector("button:not([disabled]),select,input");if(f&&id!=="s-read")f.focus()};
+$("agree").onchange=e=>$("go-bg").disabled=!e.target.checked;
+$("go-bg").onclick=()=>show("s-bg");
+const bgOk=()=>$("go-help").disabled=!($("age").value&&$("l1").value&&$("exp").value);["age","l1","exp"].forEach(x=>$(x).onchange=bgOk);
+$("go-help").onclick=async()=>{S={age:$("age").value,l1:$("l1").value,exp:$("exp").value};const r=await fetch("/reading/items");const j=await r.json();if(!r.ok){alert(j.error||"지금은 실험을 할 수 없습니다");return}items=j.items;practice=j.practice;S.set=j.set;show("s-help")};
+function begin(item){cur=item;u=-1;rts=[];const b=$("text");b.replaceChildren();item.units.forEach((w,i)=>{const s=document.createElement("span");s.className="m";s.textContent=w;b.append(s);if(i<item.units.length-1&&item.gaps[i])b.append(document.createTextNode(" "))});
+ $("hint").hidden=false;$("where").textContent=item.practice?"연습":(k+1)+" / "+items.length;$("bar").style.width=(item.practice?0:k/items.length*100)+"%";show("s-read");$("next").focus()}
+function step(){if($("s-read").hidden)return;const now=performance.now();const sp=$("text").querySelectorAll("span");
+ if(u>=0){rts.push(Math.round(now-t0));sp[u].className="m"}else $("hint").hidden=true;u++;
+ if(u<sp.length){sp[u].className="s";t0=now}else ask()}
+function ask(){$("qtext").textContent="‘"+cur.word+"’, 이 낱말이 방금 글에 있었나요?";qShown=performance.now();show("s-q")}
+function answer(a){if($("s-q").hidden)return;const rec={id:cur.id,rts,q:cur.q,answer:a,qrt:Math.round(performance.now()-qShown)};
+ if(cur.practice){S.practice=rec;$("midh").textContent="연습이 끝났습니다";$("midp").textContent="이제 실험 대목 "+items.length+"개를 읽습니다. 중간에 쉬고 싶으면 질문에 답한 뒤 쉬어도 됩니다.";show("s-mid");return}
+ trials.push(rec);k++;if(k<items.length)begin(items[k]);else send()}
+$("go-practice").onclick=()=>begin(Object.assign(practice,{practice:true}));
+$("go-main").onclick=()=>{k=0;begin(items[0])};
+$("next").onclick=step;$("yes").onclick=()=>answer("yes");$("no").onclick=()=>answer("no");
+document.addEventListener("keydown",e=>{if(e.repeat)return;if(e.code==="Space"&&!$("s-read").hidden){e.preventDefault();step()}else if(!$("s-q").hidden&&(e.key==="y"||e.key==="Y"))answer("yes");else if(!$("s-q").hidden&&(e.key==="n"||e.key==="N"))answer("no")});
+$("next").addEventListener("keydown",e=>{if(e.code==="Space"||e.key==="Enter")e.preventDefault()});
+async function send(){show("s-end");const pid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));
+ const body={pid,bg:S,set:S.set,practice:S.practice,trials,screen:innerWidth,touch:matchMedia("(pointer:coarse)").matches,minutes:Math.round((performance.now()-started)/600)/100};
+ try{const r=await fetch("/reading/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error);
+  $("endh").textContent="고맙습니다";$("endp").textContent="기록이 저장되었습니다(참여 번호 "+j.n+"). 창을 닫으셔도 됩니다."}
+ catch(e){$("endh").textContent="보내지 못했습니다";$("endp").textContent="잠시 뒤 새로 고침 없이 이 화면을 그대로 두고 다시 시도해 주세요: "+e.message;const b=document.createElement("button");b.textContent="다시 보내기";b.onclick=send;$("s-end").append(b)}}
+</script></body></html>

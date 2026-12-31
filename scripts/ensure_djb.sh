@@ -22,7 +22,7 @@ for _ in $(seq 15); do h=$(grep -ohE 'https://[a-z0-9-]+\.trycloudflare\.com' ru
 [ -n "$h" ] && [ "$h" != "$(tail -1 runs/transfer/url_history 2>/dev/null | cut -f2)" ] && printf '%s\t%s\n' "$(now)" "$h" >> runs/transfer/url_history
 # public demo of the release SLM (user, 12-30: "모델 파일은 미공개, 사용만"): the web page on the CPU (the GPU stays with the queue), and its own tunnel
 # §41 (12-31): the page runs the merged 8B in OpenVINO with 8-bit weights (scoring 1.8x, generation 1.7x faster than torch bf16, BPC -0.0003)
-up "ddakjibon_slm.web --runtime openvino" || start demo "OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python -m ddakjibon_slm.web --runtime openvino --model runs/slm/merged/8B-ov-int8 --port 7860 --max-chars 150 --rate 20 >> runs/transfer/demo_web.out 2>&1"
+up "ddakjibon_slm.web --runtime openvino" || start demo "OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python -m ddakjibon_slm.web --runtime openvino --model runs/slm/merged/8B-ov-int8 --port 7860 --max-chars 150 --rate 20 --reading runs/reading >> runs/transfer/demo_web.out 2>&1"
 up "tunnel --no-autoupdate --url http://127.0.0.1:7860" || start demo-tunnel "/home/doit/.local/bin/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:7860 > runs/transfer/demo_tunnel.out 2>&1"
 for _ in $(seq 15); do d=$(grep -ohE 'https://[a-z0-9-]+\.trycloudflare\.com' runs/transfer/demo_tunnel.out 2>/dev/null | head -1); [ -n "$d" ] && break; sleep 2; done
 [ -n "$d" ] && [ "$d" != "$(tail -1 runs/transfer/demo_url_history 2>/dev/null | cut -f2)" ] && printf '%s\t%s\n' "$(now)" "$d" >> runs/transfer/demo_url_history

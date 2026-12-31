@@ -5,14 +5,14 @@
 
 Standard library HTTP server, one request at a time (the GPU is the limit). The converter tab works without the model (--no-model).
 """
-import argparse, json, threading, time
+import argparse, hashlib, json, os, random, re, secrets, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .hangul import to_jamo, to_pua
 
 HERE = Path(__file__).parent; STATE = {"ready": False, "error": None, "slm": None, "info": {}}; LOCK = threading.Lock(); MAX_BODY = 65536
-OPT = {"max_chars": 600, "rate": 0}; HITS = {}          # rate: model requests per client per 10 minutes (0 = no limit)
+OPT = {"max_chars": 600, "rate": 0, "reading": None}; HITS = {}          # rate: model requests per client per 10 minutes (0 = no limit)
 
 
 def allowed(client):
@@ -55,6 +55,36 @@ def run(req):
     res["seconds"] = round(time.time() - t0, 1); return res
 
 
+# ------------------------------------------------------------------ §44 C5: self-paced reading (moving window), served only with --reading DIR
+UNIT = re.compile(r"[^ ]+?(?:[、。,.?!」』]+|(?= )|$)"); RLOCK = threading.Lock()
+PRACTICE = "그날 저녁에 어머니는 마당에 나와 하늘을 한참 바라보더니、 내일은 비가 오겠다 하시며 빨래를 거두어 들이셨다。"
+
+
+def reading_items():
+    d = Path(OPT["reading"]); P = json.loads((d / "passages.json").read_text(encoding="utf-8"))
+    n = sum(1 for _ in open(d / "responses.jsonl", encoding="utf-8")) if (d / "responses.jsonl").exists() else 0
+    half = sorted(P, key=lambda x: x["id"])[n % 2::2]          # two sets of 12, alternating between participants
+    rng = random.Random(secrets.randbits(32)); rng.shuffle(half); out = []
+    for x in half:
+        w = UNIT.findall(x["text"]); gaps, pos = [], 0
+        for v in w: pos = x["text"].index(v, pos) + len(v); gaps.append(x["text"][pos:pos + 1] == " ")
+        q = rng.choice(["probe", "foil"]); out.append(dict(id=x["id"], units=[to_jamo(v) for v in w], gaps=gaps, q=q, word=to_jamo(x[q])))
+    w = UNIT.findall(PRACTICE)
+    return dict(set="AB"[n % 2], items=out, practice=dict(id="practice", units=w, gaps=[True] * len(w), q="probe", word="마당에"))
+
+
+def reading_save(o, client):
+    d = Path(OPT["reading"]); salt = d / "salt"
+    if not salt.exists(): salt.write_text(secrets.token_hex(16))
+    if not isinstance(o.get("trials"), list) or not 1 <= len(o["trials"]) <= 30: raise ValueError("기록이 비었습니다")
+    for t in o["trials"]:
+        if not (isinstance(t.get("rts"), list) and len(t["rts"]) <= 80 and all(isinstance(v, (int, float)) for v in t["rts"])): raise ValueError("기록 형식이 맞지 않습니다")
+    keep = {k: o.get(k) for k in ("pid", "bg", "set", "practice", "trials", "screen", "touch", "minutes")}
+    keep.update(at=time.strftime("%F %T"), who=hashlib.sha256((salt.read_text() + client).encode()).hexdigest()[:12])
+    with RLOCK, open(d / "responses.jsonl", "a", encoding="utf-8") as f: f.write(json.dumps(keep, ensure_ascii=False) + "\n")
+    return sum(1 for _ in open(d / "responses.jsonl", encoding="utf-8"))
+
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
@@ -65,12 +95,24 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         p = self.path.split("?")[0]
         if p in ("/", "/index.html"): return self.send(200, (HERE / "static/index.html").read_bytes(), "text/html; charset=utf-8")
+        if p in ("/reading", "/reading/", "/reading/items", "/reading/font.woff2"):
+            if not OPT["reading"]: return self.send(404, b"not found", "text/plain")
+            if p == "/reading/items":
+                try: return self.send(200, json.dumps(reading_items(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+                except OSError: return self.send(503, json.dumps({"error": "실험 대목이 준비되지 않았습니다"}, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if p == "/reading/font.woff2": return self.send(200, (Path(OPT["reading"]) / "old-hangul.woff2").read_bytes(), "font/woff2")
+            return self.send(200, (HERE / "static/reading.html").read_bytes(), "text/html; charset=utf-8")
         if p == "/status": return self.send(200, json.dumps(dict(ready=STATE["ready"], error=STATE["error"], info=STATE["info"]), ensure_ascii=False).encode(), "application/json; charset=utf-8")
         self.send(404, b"not found", "text/plain")
 
     def do_POST(self):
-        if self.path != "/api": return self.send(404, b"not found", "text/plain")
         j = lambda code, o: self.send(code, json.dumps(o, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+        if self.path == "/reading/submit" and OPT["reading"]:
+            try: o = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 262144)))
+            except ValueError: return j(400, {"error": "잘못된 요청"})
+            try: return j(200, {"n": reading_save(o, self.headers.get("CF-Connecting-IP") or self.client_address[0])})
+            except (ValueError, AttributeError, TypeError) as e: return j(400, {"error": str(e)})
+        if self.path != "/api": return self.send(404, b"not found", "text/plain")
         try: req = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), MAX_BODY)))
         except ValueError: return j(400, {"error": "잘못된 요청"})
         if req.get("task") == "convert": return j(200, run(req))
@@ -93,7 +135,8 @@ def main():
     ap.add_argument("--no-model", action="store_true", help="모델 없이 옛 한글 변환만")
     ap.add_argument("--max-chars", type=int, default=600, help="이야기 잇기의 최대 글자 수 (CPU라면 줄이세요)")
     ap.add_argument("--rate", type=int, default=0, help="한 사용자가 10분에 보낼 수 있는 모델 요청 수 (0 = 제한 없음; 공개할 때 쓰세요)")
-    a = ap.parse_args(); OPT.update(max_chars=a.max_chars, rate=a.rate)
+    ap.add_argument("--reading", default=None, help="읽기 실험(§44 C5) 폴더: passages.json, old-hangul.woff2; 응답은 responses.jsonl에 쌓임")
+    a = ap.parse_args(); OPT.update(max_chars=a.max_chars, rate=a.rate, reading=a.reading)
     if a.device == "cpu":
         import torch; torch.set_num_threads(min(8, torch.get_num_threads()))
     if a.no_model: STATE["error"] = "모델 없이 실행 중입니다 (--no-model). 옛 한글 변환만 됩니다."
