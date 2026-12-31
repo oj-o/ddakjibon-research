@@ -1,19 +1,20 @@
 # 딱지본 연구 · 딱지본 SLM
 
-1910~30년대 한국 대중소설 **딱지본** 303권을 컴퓨터로 읽는 디지털 인문학 연구입니다. 딱지본 문체에 적응시킨 한국어 언어모델(SLM)과, 그것을 브라우저에서 쓰는 웹 화면도 함께 공개합니다.
+1910~30년대 한국 대중소설 **딱지본** 303권을 컴퓨터로 읽는 디지털 인문학 연구입니다. 딱지본 문체에 적응시킨 한국어 언어모델(SLM)도 만들었습니다. 모델 파일은 공개하지 않고, 웹 화면에서 쓸 수 있게 했습니다.
 
-*Digital-humanities studies of 303 Korean popular novels (ddakjibon, 1910s–30s), and a Korean language model adapted to them, with a small web UI. Documentation is in Korean.*
+*Digital-humanities studies of 303 Korean popular novels (ddakjibon, 1910s–30s), and a Korean language model adapted to them, usable through a web page (the model files are not distributed). Documentation is in Korean.*
 
+- **웹에서 바로 쓰기:** <!--demo-->https://blogs-peers-cruz-zen.trycloudflare.com<!--/demo--> (연구 서버에서 돕니다. 서버를 다시 켜면 주소가 바뀌며, 바뀌면 여기와 소개 사이트에 새 주소를 적습니다)
 - **소개 사이트:** https://oj-o.github.io/ddakjibon-research/ (옛 한글 변환기는 설치 없이 바로 쓸 수 있습니다)
 - **결과 요약:** [RESULTS_SLM.md](RESULTS_SLM.md) · 설계와 판정 전체: [EXPERIMENT_SLM.md](EXPERIMENT_SLM.md) · 평가 기준의 근거: [docs/EVAL_CRITERIA.md](docs/EVAL_CRITERIA.md)
 
 ## 무엇을 할 수 있나
 
-| 기능 | 하는 일 | 필요한 것 |
-|---|---|---|
-| 이야기 잇기 | 딱지본 문체로 대목의 뒤를 이어 씁니다 | 모델, GPU 권장 |
-| 낯선 글자 찾기 | 글자마다 모델이 놀란 정도(비트)를 색으로 칠합니다. 전사 오류나 드문 표기의 후보를 보여 줍니다 | 모델 |
-| 옛 한글 변환 | 한양 PUA 옛 한글(글꼴이 없으면 □로 보임)과 표준 옛한글 자모를 서로 바꿉니다 | 없음 (소개 사이트에서 바로) |
+| 기능 | 하는 일 |
+|---|---|
+| 이야기 잇기 | 딱지본 문체로 대목의 뒤를 이어 씁니다 |
+| 낯선 글자 찾기 | 글자마다 모델이 놀란 정도(비트)를 색으로 칠합니다. 전사 오류나 드문 표기의 후보를 보여 줍니다 |
+| 옛 한글 변환 | 한양 PUA 옛 한글(글꼴이 없으면 □로 보임)과 표준 옛한글 자모를 서로 바꿉니다. 소개 사이트에서는 서버 없이 브라우저 안에서 돕니다 |
 
 ## 주요 결과
 
@@ -33,54 +34,39 @@
 
 ## 쓰는 법
 
-### 1. 설치
+### 1. 웹 화면 (설치 필요 없음)
 
-Python 3.10 이상이 필요합니다.
+<!--demo-->https://blogs-peers-cruz-zen.trycloudflare.com<!--/demo-->에 들어가 탭을 고릅니다.
+
+- **이야기 잇기:** 딱지본 문체의 대목을 넣고 길이를 정한 뒤 '이어 쓰기'를 누릅니다.
+  - 기본은 같은 글을 내는 탐욕 생성(반복 억제)이고, '무작위 생성'을 켜면 매번 다른 글이 나옵니다.
+  - 공개 화면은 CPU에서 돌기 때문에 최대 150자이고 1~3분 걸립니다.
+- **낯선 글자 찾기:** 대목(최대 4,000자)을 붙여 넣고 '점수 매기기'를 누릅니다.
+  - 진하게 칠해진 글자일수록 모델이 낯설어한 글자입니다. 상위 10자리를 앞뒤 글과 함께 보여 줍니다.
+  - 후보를 좁히는 보조 도구이니, 판단은 원본 대조로 하세요.
+- **옛 한글 변환:** PUA 글자와 표준 자모를 서로 바꿉니다.
+- **입력:** 옛 한글은 표준 옛한글 자모(예: `ᄒᆞ`)로 넣어도 됩니다.
+- **이용 제한:** 한 사람이 10분에 모델 요청을 20번까지 보낼 수 있습니다. 넣은 글은 저장하지 않습니다.
+- **주의:** 연구 서버에서 도는 화면이라, 서버를 손볼 때는 잠시 멈추거나 주소가 바뀔 수 있습니다.
+
+### 2. 옛 한글 변환기만 내 컴퓨터에서
+
+모델 없이 변환기만 쓸 수 있습니다.
 
 ```bash
 git clone https://github.com/oj-o/ddakjibon-research.git
-cd ddakjibon-research
-python -m venv .venv && source .venv/bin/activate
-pip install torch            # GPU라면 https://pytorch.org/get-started/locally/ 의 명령을 따르세요
-pip install -e .
+cd ddakjibon-research && pip install -e .
+python -m ddakjibon_slm.web --no-model        # http://127.0.0.1:7860
+python -c "from ddakjibon_slm import to_jamo; print(to_jamo(open('본문.txt', encoding='utf-8').read()))"
 ```
 
-### 2. 모델 받기
+### 모델 파일에 대해
 
-모델은 두 부분으로 되어 있습니다.
+학습된 모델 파일은 공개하지 않습니다. 웹 화면에서만 쓸 수 있습니다.
 
-- **바탕 모델:** [kakaocorp/kanana-1.5-8b-instruct-2505](https://huggingface.co/kakaocorp/kanana-1.5-8b-instruct-2505) (Apache-2.0, 약 16 GB). 처음 실행할 때 자동으로 받습니다.
-- **학습된 부분:** `adapter.safetensors`(190 MB)와 `card.json`. 한 폴더(예: `model/`)에 둡니다.
-  - *공개 준비 중입니다. 올리면 이 자리에 받는 곳을 적습니다.*
-  - 자세한 내용은 모델 카드 [ddakjibon_slm/MODEL_CARD.md](ddakjibon_slm/MODEL_CARD.md)에 있습니다.
-
-### 3. 웹 화면
-
-```bash
-python -m ddakjibon_slm.web --model model            # 브라우저에서 http://127.0.0.1:7860
-python -m ddakjibon_slm.web --no-model               # 모델 없이 옛 한글 변환만
-python -m ddakjibon_slm.web --model model --host 0.0.0.0 --port 7860   # 같은 망의 다른 사람도 접속
-```
-
-- **GPU:** 메모리 약 17 GB(bf16)가 필요합니다. 처음 불러오는 데 1~3분 걸립니다.
-- **CPU:** 메모리 약 40 GB(fp32)가 필요합니다. 글자 점수는 몇 초 걸리지만, 이야기 잇기는 몇 분 걸립니다.
-- **공유 주의:** 이 화면에는 로그인 기능이 없습니다. 다른 사람과 함께 쓸 때는 믿을 수 있는 망에서만 여세요.
-
-### 4. 파이썬에서 쓰기
-
-```python
-from ddakjibon_slm import load, to_jamo, to_pua
-
-slm = load("model")                       # device="cpu"로 CPU 강제
-text = "화셜 대명 셩화 년간에 한 재상이 잇스니"
-print(to_jamo(slm.continue_text(text, 200)))             # 기본: 탐욕 생성 + repetition_penalty 1.15
-print(to_jamo(slm.continue_text(text, 200, sample=True)))
-for ch, bits in slm.surprisal(text): print(ch, round(bits, 1))   # 높을수록 낯선 글자
-print(slm.bpc(text))
-```
-
-- 옛 한글은 표준 옛한글 자모(예: `ᄒᆞ`)로 넣어도 됩니다. 모델이 배운 PUA 표기로 자동으로 바뀝니다.
-- 모델이 내놓는 글은 PUA 표기입니다. `to_jamo`로 바꾸면 보통 글꼴로 볼 수 있습니다.
+- **모델 구성:** 바탕 모델 [kakaocorp/kanana-1.5-8b-instruct-2505](https://huggingface.co/kakaocorp/kanana-1.5-8b-instruct-2505)(Apache-2.0)에 LoRA r=16과 새 토큰 929개를 얹었습니다.
+- **더 자세히:** 모델 카드는 [ddakjibon_slm/MODEL_CARD.md](ddakjibon_slm/MODEL_CARD.md)에 있습니다.
+- **코드:** 웹 화면과 불러오기 코드(`ddakjibon_slm/`)는 공개합니다.
 
 ## 연구 기록
 

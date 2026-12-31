@@ -39,6 +39,9 @@ ARMS.update({f"F7-{m}-lr{n}-s2": ("X", dict(rep="R3", model=mdl, data=1., seed=2
 # F10 (12-30, §30): lr 1e-4 on 8B with the other two seeds (references A2-kanana8b, A4-top2-s3 = the release), and 5e-5 on seed 2
 ARMS.update({f"F10-8b-lr1e4-s{s}": ("X", dict(rep="R3", model="kanana-8b-instruct", data=1., seed=s, lr=1e-4)) for s in (1, 3)})
 ARMS["F10-8b-lr5e5-s2"] = ("X", dict(rep="R3", model="kanana-8b-instruct", data=1., seed=2, lr=5e-5))
+# F11 (12-31, §32): the release setting on folds 3 and 4 (never run), and lr 1e-4 on folds 1-4 with seed 1 (pairs: B-f1-s1, B-f2-s1, F11-8b-f3-s1, F11-8b-f4-s1)
+ARMS.update({f"F11-8b-f{f}-s1": ("X", dict(rep="R3", model="kanana-8b-instruct", r=16, emb=False, data=1., seed=1, fold=f)) for f in (3, 4)})
+ARMS.update({f"F11-8b-lr1e4-f{f}-s1": ("X", dict(rep="R3", model="kanana-8b-instruct", r=16, emb=False, data=1., seed=1, fold=f, lr=1e-4)) for f in (1, 2, 3, 4)})
 # F9 (12-29, §28): the Open Korean Historical Corpus (public domain, before 1946) mixed into training, 1x and 3x the ddakjibon characters
 ARMS.update({f"F9-21b-ext{x}-s2": ("X", dict(rep="R3", model="kanana-2.1b-base", data=1., seed=2, ext=x)) for x in (1, 3)})
 ARMS["F9-8b-ext1-s2"] = ("X", dict(rep="R3", model="kanana-8b-instruct", data=1., seed=2, ext=1))

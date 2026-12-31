@@ -27,7 +27,7 @@ section[hidden]{display:none}
 </head>
 <body><div class="wrap">
 <h1>딱지본 SLM</h1>
-<p class="lede">1910~30년대 딱지본 소설 303권으로 적응시킨 한국어 언어모델입니다. 연구용이며, 결과는 기계 지표로만 검증했습니다.</p>
+<p class="lede">1910~30년대 딱지본 소설 303권으로 적응시킨 한국어 언어모델입니다. 연구용이며, 결과는 기계 지표로만 검증했습니다. 넣은 글은 저장하지 않습니다.</p>
 <div class="status" id="status">모델 상태 확인 중…</div>
 <nav role="tablist">
  <button role="tab" aria-selected="true" data-t="cont">이야기 잇기</button>
@@ -68,7 +68,8 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==b.dataset.t)});
 async function api(body){const r=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
 async function status(){try{const j=await (await fetch("/status")).json();
- $("status").innerHTML=j.ready?`모델 <b>${esc(j.info.model)}</b> 준비됨 (${j.info.device}${j.info.bpc?", 시험 BPC "+j.info.bpc:""})`:(j.error?`<span class="err">${esc(j.error)}</span>`:"모델을 올리는 중입니다 (처음에는 몇 분 걸립니다)…");
+ if(j.ready&&j.info.max_chars){$("cont-n").max=j.info.max_chars;if(+$("cont-n").value>j.info.max_chars)$("cont-n").value=Math.min(100,j.info.max_chars)}
+ $("status").innerHTML=j.ready?`모델 <b>${esc(j.info.model)}</b> 준비됨 (${esc(j.info.device)}${j.info.device==="cpu"?", CPU라서 이야기 잇기는 1~3분 걸립니다":""}${j.info.max_chars?", 최대 "+j.info.max_chars+"자":""})`:(j.error?`<span class="err">${esc(j.error)}</span>`:"모델을 올리는 중입니다 (처음에는 몇 분 걸립니다)…");
  if(!j.ready&&!j.error)setTimeout(status,5000)}catch(e){$("status").textContent="서버에 연결할 수 없습니다"}}
 status();
 function busy(btn,on){btn.disabled=on}

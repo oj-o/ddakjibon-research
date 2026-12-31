@@ -20,4 +20,9 @@ up "tunnel --no-autoupdate --url http://127.0.0.1:8765" || start tunnel "/home/d
 # the quick tunnel gets a new address each time it starts: note each new one (time and host only, not the page key) in runs/transfer/url_history
 for _ in $(seq 15); do h=$(grep -ohE 'https://[a-z0-9-]+\.trycloudflare\.com' runs/transfer/tunnel.out 2>/dev/null | head -1); [ -n "$h" ] && break; sleep 2; done
 [ -n "$h" ] && [ "$h" != "$(tail -1 runs/transfer/url_history 2>/dev/null | cut -f2)" ] && printf '%s\t%s\n' "$(now)" "$h" >> runs/transfer/url_history
+# public demo of the release SLM (user, 12-30: "모델 파일은 미공개, 사용만"): the web page on the CPU (the GPU stays with the queue), and its own tunnel
+up "ddakjibon_slm.web --model runs/slm/public" || start demo "OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-dh/bin/python -m ddakjibon_slm.web --model runs/slm/public --device cpu --port 7860 --max-chars 150 --rate 20 >> runs/transfer/demo_web.out 2>&1"
+up "tunnel --no-autoupdate --url http://127.0.0.1:7860" || start demo-tunnel "/home/doit/.local/bin/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:7860 > runs/transfer/demo_tunnel.out 2>&1"
+for _ in $(seq 15); do d=$(grep -ohE 'https://[a-z0-9-]+\.trycloudflare\.com' runs/transfer/demo_tunnel.out 2>/dev/null | head -1); [ -n "$d" ] && break; sleep 2; done
+[ -n "$d" ] && [ "$d" != "$(tail -1 runs/transfer/demo_url_history 2>/dev/null | cut -f2)" ] && printf '%s\t%s\n' "$(now)" "$d" >> runs/transfer/demo_url_history
 exit 0

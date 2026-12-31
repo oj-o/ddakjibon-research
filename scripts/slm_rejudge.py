@@ -65,5 +65,23 @@ for name, a, b, old in C:
     j = judge(a, b); j.update(name=name, a=a, b=b, earlier=old); res["items"].append(j)
     lines.append(f"- {name}: 차 {j['gap']:+.4f}, 95% 구간 [{j['ci'][0]:+.4f}, {j['ci'][1]:+.4f}], 기준 {j['T']:.3f} (시드 {j['n']}), A가 나은 책 {j['books_a_better']}/{j['books']}"
                  f" -> 새 규칙 {j['verdict']}{' (선별용)' if j['screening'] else ''} / 옛 규칙 {j['old_rule']} / 그때 판정: {old}")
+# F11 (§32): lr 1e-4 against 2e-4 over the folds. Pairs (same fold, same seed); books resampled within each fold, the pair gaps averaged.
+F11 = [("F10-8b-lr1e4-s1", "A2-kanana8b"), ("F7-8b-lr1e4-s2", "F3-8b-d100-s2"), ("F10-8b-lr1e4-s3", "A4-top2-s3"), ("F11-8b-lr1e4-f1-s1", "B-f1-s1"),
+       ("F11-8b-lr1e4-f2-s1", "B-f2-s1"), ("F11-8b-lr1e4-f3-s1", "F11-8b-f3-s1"), ("F11-8b-lr1e4-f4-s1", "F11-8b-f4-s1")]
+have = [(a, b) for a, b in F11 if a in rows and b in rows]
+if len(have) > 3:
+    rng = np.random.default_rng(0); d = [np.array(rows[a]["bpc"]) - np.array(rows[b]["bpc"]) for a, b in have]
+    gaps = [rows[a]["bpc_mean"] - rows[b]["bpc_mean"] for a, b in have]; gap = float(np.mean(gaps)); n = len(have)
+    boot = np.mean([x[rng.integers(0, len(x), (B, len(x)))].mean(1) for x in d], 0); lo, hi = np.percentile(boot, [2.5, 97.5])
+    T = max(BAR, 2 * SD * math.sqrt(2 / n)); same = all(g < 0 for g in gaps) or all(g > 0 for g in gaps); ok = abs(gap) >= T and (hi < 0 or lo > 0) and same
+    v = ("1e-4 나음" if gap < 0 else "1e-4 나쁨") if ok else "비김"
+    res["F11"] = dict(pairs=[[a, b, round(g, 4)] for (a, b), g in zip(have, gaps)], gap=round(gap, 4), ci=[round(float(lo), 4), round(float(hi), 4)], T=round(T, 4), n=n, same_sign=same, verdict=v,
+                      release="F10-8b-lr1e4-s3로 바꿈" if v == "1e-4 나음" and n == len(F11) else "유지")
+    lines += ["", f"F11 학습률 1e-4 대 2e-4, 겹을 가로질러 (짝 {n}개): 평균 차 {gap:+.4f}, 95% 구간 [{lo:+.4f}, {hi:+.4f}], 기준 {T:.3f}, 같은 방향 {same} -> {v}; 공개 모델 {res['F11']['release']}"]
+    lines += [f"  - {a} 대 {b}: {g:+.4f}" for (a, b), g in zip(have, gaps)]
+rel = [k for k in ("A2-kanana8b", "B-f1-s1", "B-f2-s1", "F11-8b-f3-s1", "F11-8b-f4-s1") if k in rows]
+if len(rel) > 3:
+    v = [rows[k]["bpc_mean"] for k in rel]; res["folds"] = dict(runs=rel, bpc=v, mean=round(float(np.mean(v)), 4), sd=round(float(np.std(v, ddof=1)), 4))
+    lines += ["", f"공개 설정(8B, 2e-4, 시드 1)의 겹별 시험 BPC: " + ", ".join(f"{k} {x}" for k, x in zip(rel, v)) + f" -> 평균 {res['folds']['mean']}, SD {res['folds']['sd']}"]
 (OUT / "rejudge.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8"); (OUT / "rejudge.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("\n".join(lines))

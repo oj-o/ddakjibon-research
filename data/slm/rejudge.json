@@ -279,6 +279,64 @@
    "earlier": "기준 안"
   },
   {
+   "gap": -0.0199,
+   "ci": [
+    -0.0228,
+    -0.0171
+   ],
+   "T": 0.02,
+   "n": 3,
+   "seed_pairs": [
+    -0.0255,
+    -0.0248,
+    -0.0093
+   ],
+   "same_sign": true,
+   "books_a_better": 60,
+   "books": 63,
+   "old_rule": "비김",
+   "verdict": "비김",
+   "screening": false,
+   "name": "F10 학습률 1e-4 대 2e-4 (8B, 시드 3)",
+   "a": [
+    "F10-8b-lr1e4-s1",
+    "F7-8b-lr1e4-s2",
+    "F10-8b-lr1e4-s3"
+   ],
+   "b": [
+    "A2-kanana8b",
+    "F3-8b-d100-s2",
+    "A4-top2-s3"
+   ],
+   "earlier": "F10 판정 대기"
+  },
+  {
+   "gap": 0.0102,
+   "ci": [
+    0.0061,
+    0.0142
+   ],
+   "T": 0.0261,
+   "n": 1,
+   "seed_pairs": [
+    0.0102
+   ],
+   "same_sign": true,
+   "books_a_better": 13,
+   "books": 63,
+   "old_rule": "비김",
+   "verdict": "비김",
+   "screening": true,
+   "name": "F10 학습률 5e-5 대 1e-4 (8B, 시드 2)",
+   "a": [
+    "F10-8b-lr5e5-s2"
+   ],
+   "b": [
+    "F7-8b-lr1e4-s2"
+   ],
+   "earlier": "F10 판정 대기"
+  },
+  {
    "gap": 0.0756,
    "ci": [
     0.0655,

@@ -7,7 +7,7 @@ tags: [korean, historical-korean, old-hangul, digital-humanities, lora]
 
 # 딱지본 SLM (연구용 판)
 
-1910~30년대 딱지본 소설에 적응시킨 한국어 언어모델입니다. 이 폴더에는 바탕 모델 위에 얹는 **학습된 부분만** 들어 있습니다. 바탕 모델은 Hugging Face에서 따로 받습니다.
+1910~30년대 딱지본 소설에 적응시킨 한국어 언어모델입니다. 학습된 부분(LoRA와 새 토큰)은 공개하지 않습니다. 이 카드는 모델의 구성과 시험 결과를 설명합니다.
 
 *English summary: a LoRA (r=16) adaptation of Kanana 1.5 8B Instruct to early-20th-century Korean popular novels (ddakjibon), with 929 added tokens for old-Hangul (Hanyang PUA) characters and split syllables. Research use; evaluated with automatic metrics only.*
 
@@ -24,18 +24,7 @@ tags: [korean, historical-korean, old-hangul, digital-humanities, lora]
 
 ## 쓰는 법
 
-```bash
-pip install -e .            # 저장소 루트에서
-python -m ddakjibon_slm.web --model <이 폴더>
-```
-
-```python
-from ddakjibon_slm import load, to_jamo
-slm = load("<이 폴더>")
-print(to_jamo(slm.continue_text("화셜 대명 셩화 년간에 …", 200)))
-```
-
-GPU 메모리 약 17 GB(bf16)가 필요합니다. CPU에서도 돌지만 느립니다.
+모델 파일은 공개하지 않습니다. 저장소 README의 '웹 화면'에서 쓸 수 있습니다. 공개 화면은 CPU에서 돌고, 이야기 잇기는 150자까지입니다.
 
 ## 시험 결과 (시험 책 63권, 학습에 쓰지 않음)
 
