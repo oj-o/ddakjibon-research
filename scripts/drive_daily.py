@@ -15,8 +15,8 @@ SECRET = list(_R)
 for f in Path("runs/transfer").glob("monitor_key*"): SECRET.append((re.compile(re.escape(f.read_text().strip())), "[주소키]"))
 KIND = {"요청": "사용자 지시", "판정": "판정", "분석": "분석", "설계": "설계", "발견": "발견", "결정": "결정", "보고": "보고", "문제": "문제", "고침": "고침",
         "실패": "실패", "재시작": "대기열", "완료": "실행 완료", "단계": "단계"}
-SKIP_DIRS = ("data/models", "data/raw", "data/external", "data/openai/pages")
-SKIP = re.compile(r"\.(pt|safetensors|bin|ckpt|pid|pdf)$|monitor_key|tunnel.*\.out|monitor_web\.log|\.current$|\.runner\.pid$|queue.*\.(txt|done|log)$|control\.log$")
+SKIP_DIRS = ("data/models", "data/raw", "data/external", "data/openai/pages", "runs/slm/merged", "runs/tools")   # merged models and built tools: model files stay off Drive
+SKIP = re.compile(r"\.(pt|pt2|safetensors|bin|ckpt|pid|pdf|gguf|onnx|onnx_data)$|monitor_key|tunnel.*\.out|monitor_web\.log|\.current$|\.runner\.pid$|queue.*\.(txt|done|log)$|control\.log$")
 PART = 6_000_000
 
 
@@ -65,6 +65,14 @@ def note(day, rows, tl, files, docs):
     st = [s for s in tl["stages"] if (s.get("start") or "").startswith(d) or (s.get("end") or "").startswith(d)]
     L = [f"# 연구 노트 {day}", "", f"딱지본 연구의 {day} 기록이다. 시각은 서버 시각(KST)이다. 사용자 지시, 판정과 발견, 설계 변경, 실행된 작업, 실패와 고침을 시간 순서로 적었다. "
          "분석 자료와 바뀐 문서는 같은 날짜 폴더의 '분석자료', '문서'에 있다.", ""]
+    plan = Path("data/schedule") / f"{day}.md"           # the user, 01-01: the day's expected schedule (hourly) and a timeline in the daily note
+    if plan.exists(): L += ["## 예상 스케줄 (그날 아침에 세운 것)", ""] + plan.read_text(encoding="utf-8").strip().splitlines() + [""]
+    if rows:
+        L += ["## 타임라인 (1시간 간격, 실제 기록)", "", "| 시간대 | 기록 |", "|---|---|"]
+        for h in range(24):
+            sel = [r for r in rows if int(r["time"][:2]) == h]
+            L.append(f"| {h:02d}:00–{h + 1:02d}:00 | " + (" ／ ".join(f"{r['time']} [{r['kind']}] {r['text']}".replace("|", "/") for r in sel) if sel else "–") + " |")
+        L += [""]
     for title, kinds in (("사용자 지시", {"사용자 지시"}), ("판정·분석·발견", {"판정", "분석", "발견", "결정", "보고"}), ("설계와 고침", {"설계", "고침", "문제"}), ("실패", {"실패"})):
         sel = [r for r in rows if r["kind"] in kinds]
         if sel: L += [f"## {title}", ""] + [f"- {r['time']} {r['text']}" for r in sel] + [""]
