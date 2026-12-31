@@ -1,10 +1,10 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 12-30 16:08 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 12-31 13:18 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 287.1시간 가운데 계산이 돈 시간은 84.1시간(29%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 308.3시간 가운데 계산이 돈 시간은 84.1시간(27%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
 - 실패와 문제는 36건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
@@ -576,12 +576,14 @@
 | 12-29 23:48 | 요청 | 모니터링 사이트 - 구글드라이브에 별도 표기, 바뀔 때마다 업데이트 |
 | 12-30 01:17 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr1e4-s2 |
 | 12-30 01:17 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr4e4-s2 |
+| 12-30 03:20 | 판정 | ⑪ F7 8B: 1e-4 나음(3.3801, −0.025, 공개 모델보다 낮음), 4e-4 나쁨 |
 | 12-30 04:57 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr4e4-s2 |
 | 12-30 04:57 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F7 |
 | 12-30 04:57 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F7 |
 | 12-30 04:57 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s1 |
 | 12-30 05:58 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s1 |
 | 12-30 05:58 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s2 |
+| 12-30 06:10 | 판정 | ⑪ F8: 1e-4로 6회분 학습은 기준 안(+0.008~0.011) |
 | 12-30 06:53 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s2 |
 | 12-30 06:53 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F8 |
 | 12-30 06:53 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F8 |
@@ -597,3 +599,18 @@
 | 12-30 16:07 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F9-8b-ext1-s2 |
 | 12-30 16:07 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F9 |
 | 12-30 16:07 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F9 |
+| 12-30 16:07 | 판정 | ⑪ F9: 바깥 글 섞기 세 판 모두 기준 안(딱지본 두 배 효과의 0.05~0.08배) |
+| 12-30 16:11 | 요청 | 진행 보고 |
+| 12-30 16:12 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr1e4-s3 |
+| 12-30 16:15 | 설계 | ⑪ F10: 8B 1e-4 시드 1·3과 5e-5, 세 시드 모두 나음이면 공개 모델 교체(§30) |
+| 12-30 17:32 | 요청 | 연구 시사점 |
+| 12-30 17:33 | 요청 | github에는 외부인들이 볼 수 있도록 표시, 사용법 명시, 웹에서 쓸 수 있는 형태로 개발 |
+| 12-30 17:57 | 요청 | 모델 파일은 미공개, 사용만 |
+| 12-30 19:28 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr1e4-s3 |
+| 12-30 19:28 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr1e4-s1 |
+| 12-30 22:43 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr1e4-s1 |
+| 12-30 22:43 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr5e5-s2 |
+| 12-31 02:24 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr5e5-s2 |
+| 12-31 02:24 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F10 |
+| 12-31 02:24 | 완료 | done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F10 |
+| 12-31 13:15 | 요청 | 끊기면 다시 시도, 지속 진행, 상황 보고 |

@@ -283,6 +283,27 @@
    "ref_bpc": 3.4049,
    "diff": -0.0248,
    "best_step": 2550
+  },
+  "F10-8b-lr1e4-s1": {
+   "bpc": 3.3739,
+   "ref": "A2-kanana8b",
+   "ref_bpc": 3.3994,
+   "diff": -0.0255,
+   "best_step": 2040
+  },
+  "F10-8b-lr1e4-s3": {
+   "bpc": 3.3806,
+   "ref": "A4-top2-s3",
+   "ref_bpc": 3.3899,
+   "diff": -0.0093,
+   "best_step": 2040
+  },
+  "F10-8b-lr5e5-s2": {
+   "bpc": 3.3903,
+   "ref": "F3-8b-d100-s2",
+   "ref_bpc": 3.4049,
+   "diff": -0.0146,
+   "best_step": 3570
   }
  }
 }

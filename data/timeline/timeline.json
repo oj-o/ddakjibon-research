@@ -1,5 +1,5 @@
 {
- "made": "12-30 16:08",
+ "made": "12-31 13:18",
  "events": [
   {
    "t": "12-15 21:00",
@@ -3098,6 +3098,12 @@
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F7-8b-lr4e4-s2"
   },
   {
+   "t": "12-30 03:20",
+   "ts": 1798568400.0,
+   "kind": "판정",
+   "text": "⑪ F7 8B: 1e-4 나음(3.3801, −0.025, 공개 모델보다 낮음), 4e-4 나쁨"
+  },
+  {
    "t": "12-30 04:57",
    "ts": 1798574220.0,
    "kind": "완료",
@@ -3132,6 +3138,12 @@
    "ts": 1798577880.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F8-21b-lr1e4-p6-s2"
+  },
+  {
+   "t": "12-30 06:10",
+   "ts": 1798578600.0,
+   "kind": "판정",
+   "text": "⑪ F8: 1e-4로 6회분 학습은 기준 안(+0.008~0.011)"
   },
   {
    "t": "12-30 06:53",
@@ -3222,6 +3234,96 @@
    "ts": 1798614420.0,
    "kind": "완료",
    "text": "done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F9"
+  },
+  {
+   "t": "12-30 16:07",
+   "ts": 1798614420.0,
+   "kind": "판정",
+   "text": "⑪ F9: 바깥 글 섞기 세 판 모두 기준 안(딱지본 두 배 효과의 0.05~0.08배)"
+  },
+  {
+   "t": "12-30 16:11",
+   "ts": 1798614692.981,
+   "kind": "요청",
+   "text": "진행 보고"
+  },
+  {
+   "t": "12-30 16:12",
+   "ts": 1798614720.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr1e4-s3"
+  },
+  {
+   "t": "12-30 16:15",
+   "ts": 1798614900.0,
+   "kind": "설계",
+   "text": "⑪ F10: 8B 1e-4 시드 1·3과 5e-5, 세 시드 모두 나음이면 공개 모델 교체(§30)"
+  },
+  {
+   "t": "12-30 17:32",
+   "ts": 1798619538.558,
+   "kind": "요청",
+   "text": "연구 시사점"
+  },
+  {
+   "t": "12-30 17:33",
+   "ts": 1798619615.462,
+   "kind": "요청",
+   "text": "github에는 외부인들이 볼 수 있도록 표시, 사용법 명시, 웹에서 쓸 수 있는 형태로 개발"
+  },
+  {
+   "t": "12-30 17:57",
+   "ts": 1798621033.209,
+   "kind": "요청",
+   "text": "모델 파일은 미공개, 사용만"
+  },
+  {
+   "t": "12-30 19:28",
+   "ts": 1798626480.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr1e4-s3"
+  },
+  {
+   "t": "12-30 19:28",
+   "ts": 1798626480.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr1e4-s1"
+  },
+  {
+   "t": "12-30 22:43",
+   "ts": 1798638180.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr1e4-s1"
+  },
+  {
+   "t": "12-30 22:43",
+   "ts": 1798638180.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr5e5-s2"
+  },
+  {
+   "t": "12-31 02:24",
+   "ts": 1798651440.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F10-8b-lr5e5-s2"
+  },
+  {
+   "t": "12-31 02:24",
+   "ts": 1798651440.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F10"
+  },
+  {
+   "t": "12-31 02:24",
+   "ts": 1798651440.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_auto_verdict.py  # after F10"
+  },
+  {
+   "t": "12-31 13:15",
+   "ts": 1798690511.709,
+   "kind": "요청",
+   "text": "끊기면 다시 시도, 지속 진행, 상황 보고"
   }
  ],
  "stages": [
@@ -3903,8 +4005,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.293,
- "span_hours": 287.1,
+ "busy_share": 0.273,
+ "span_hours": 308.3,
  "busy_hours": 84.1,
  "failures": 36,
  "plan": [
@@ -3965,7 +4067,9 @@
   "12-25": 14,
   "12-27": 5,
   "12-28": 3,
-  "12-29": 7
+  "12-29": 7,
+  "12-30": 4,
+  "12-31": 1
  },
  "work": [
   [
@@ -4017,6 +4121,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798614501.887233,
+ "now": 1798690734.358237,
  "running": []
 }

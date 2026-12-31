@@ -161,3 +161,12 @@
   - ok PYTHONHASHSEED=0 scripts/slm_select.py F9-8b-ext1-s2 
   - ok PYTHONPATH=scripts scripts/slm_auto_verdict.py 
 - 바뀐 파일: 10개
+
+## 2026-12-31 13:22
+
+- 실행 중: `scripts/slm_select.py F11-8b-lr1e4-f1-s1 `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F10-8b-lr1e4-s1 
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F10-8b-lr5e5-s2 
+  - ok PYTHONPATH=scripts scripts/slm_auto_verdict.py 
+- 바뀐 파일: 4개
