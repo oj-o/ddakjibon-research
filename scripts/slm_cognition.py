@@ -32,7 +32,7 @@ def char_bits(m, t):
     chars, bits, run, acc = [], [], [], 0.
     for i, b in zip(x.tolist(), loss):
         run.append(i); acc += b; piece = m.rep.decode(run)
-        if "\ufffd" in piece and len(run) < 4: continue
+        if "\ufffd" in piece and len(run) < 8: continue          # an old-Hangul character can take up to 8 byte tokens in R1 (01-01: cap 4 dropped 29 books)
         chars.append(piece); bits += [acc / max(1, len(piece))] * len(piece); run, acc = [], 0.
     s = "".join(chars)
     if s == t: return s, bits
