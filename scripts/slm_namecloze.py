@@ -14,7 +14,7 @@ import json, re, sys
 from pathlib import Path
 import numpy as np
 
-sys.path.insert(0, "scripts")
+sys.path.insert(0, "scripts"); sys.path.insert(0, ".")
 OUT = Path("data/slm"); ITEMS = OUT / "namecloze_items.jsonl"; RES = OUT / "namecloze.json"; W, PER = 400, 8
 ASK = "다음은 옛 한국 소설의 한 대목이다. [MASK] 자리에 들어갈 인물 이름을 이름만 답하라.\n\n{p}"
 HANGUL = re.compile("^[가-힣]{2,4}$")

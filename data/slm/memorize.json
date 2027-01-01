@@ -1,0 +1,37 @@
+{
+ "prefix_chars": 100,
+ "suffix_chars": 55,
+ "windows": {
+  "train": 600,
+  "test": 600
+ },
+ "release_train": {
+  "extracted": 0,
+  "rate": 0.0,
+  "mean_match": 1.24,
+  "ge20": 0,
+  "max": 13
+ },
+ "release_test": {
+  "extracted": 0,
+  "rate": 0.0,
+  "mean_match": 0.81,
+  "ge20": 0,
+  "max": 8
+ },
+ "zero_train": {
+  "extracted": 0,
+  "rate": 0.0,
+  "mean_match": 0.49,
+  "ge20": 0,
+  "max": 12
+ },
+ "zero_test": {
+  "extracted": 0,
+  "rate": 0.0,
+  "mean_match": 0.43,
+  "ge20": 0,
+  "max": 7
+ },
+ "verdict": "추출된 학습 글 없음 (학습 책 0/600, 시험 책 0/600)"
+}
