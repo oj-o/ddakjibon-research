@@ -223,3 +223,12 @@
   - ok PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_eval.py release 
   - ok PYTHONPATH=scripts scripts/slm_eval_report.py 
 - 바뀐 파일: 4개
+
+## 2027-01-01 15:03
+
+- 실행 중: `scripts/slm_cognition.py run `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_cognition.py run 
+  - ok PYTHONPATH=scripts scripts/slm_cognition.py report 
+  - ok OMP_NUM_THREADS=8 PYTHONPATH=scripts scripts/slm_formula.py 
+- 바뀐 파일: 4개

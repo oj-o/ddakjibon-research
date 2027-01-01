@@ -1,5 +1,5 @@
 {
- "made": "01-01 14:39",
+ "made": "01-01 14:59",
  "events": [
   {
    "t": "12-15 21:00",
@@ -4044,6 +4044,54 @@
    "ts": 1798779960.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_eval.py release"
+  },
+  {
+   "t": "01-01 14:39",
+   "ts": 1798781940.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_eval.py release"
+  },
+  {
+   "t": "01-01 14:39",
+   "ts": 1798781940.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_eval_report.py"
+  },
+  {
+   "t": "01-01 14:40",
+   "ts": 1798782000.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_eval_report.py"
+  },
+  {
+   "t": "01-01 14:40",
+   "ts": 1798782000.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run  # §44 retry"
+  },
+  {
+   "t": "01-01 14:40",
+   "ts": 1798782000.0,
+   "kind": "분석",
+   "text": "⑪ 새 배포 판 E 평가: BPC 3.3806, 나머지 시험은 이전 판과 구간이 겹침"
+  },
+  {
+   "t": "01-01 14:59",
+   "ts": 1798783140.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run  # §44 retry"
+  },
+  {
+   "t": "01-01 14:59",
+   "ts": 1798783140.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_cognition.py report  # §44 report"
+  },
+  {
+   "t": "01-01 14:59",
+   "ts": 1798783140.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_cognition.py report  # §44 report"
   }
  ],
  "stages": [
@@ -4726,7 +4774,7 @@
   }
  ],
  "busy_share": 0.252,
- "span_hours": 333.6,
+ "span_hours": 333.9,
  "busy_hours": 84.1,
  "failures": 40,
  "plan": [
@@ -4842,6 +4890,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798781978.0218816,
+ "now": 1798783178.6662712,
  "running": []
 }
