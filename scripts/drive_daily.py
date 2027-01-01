@@ -2,6 +2,7 @@
 material). Builds the files under output/drive/; the upload itself is done through the Drive connector (not from this server).
 
   drive_daily.py log [--since TS]   rows for the running notebook sheet (CSV on stdout): date, time, kind, text; only events after TS
+  drive_daily.py plan DATE          output/drive/DATE/상세계획_DATE.docx (from data/schedule/DATE_상세.md) and the note rebuilt with it
   drive_daily.py day DATE           output/drive/DATE/: 연구노트_DATE.docx, 분석자료/ (zips of the data files changed that day, split
                                     below 6 MB), 문서/ (the md documents changed that day, as docx); prints the file list as JSON
 DATE is YYYY-MM-DD. Secrets (control PIN, page key) are masked. Run from the repository root with .venv-dh/bin/python."""
@@ -67,6 +68,8 @@ def note(day, rows, tl, files, docs):
          "분석 자료와 바뀐 문서는 같은 날짜 폴더의 '분석자료', '문서'에 있다.", ""]
     plan = Path("data/schedule") / f"{day}.md"           # the user, 01-01: the day's expected schedule (hourly) and a timeline in the daily note
     if plan.exists(): L += ["## 예상 스케줄 (그날 아침에 세운 것)", ""] + plan.read_text(encoding="utf-8").strip().splitlines() + [""]
+    detail = Path("data/schedule") / f"{day}_상세.md"    # the user, 01-01: the detailed plan goes into Drive with the daily note, every day
+    if detail.exists(): L += ["## 상세 계획", ""] + [("#" + l if l.startswith("## ") else l) for l in detail.read_text(encoding="utf-8").strip().splitlines()[1:]] + [""]
     if rows:
         L += ["## 타임라인 (1시간 간격, 실제 기록)", "", "| 시간대 | 기록 |", "|---|---|"]
         for h in range(24):
@@ -100,6 +103,16 @@ def pack(day, files):
     return out
 
 
+def plan(d):
+    """The day's detailed plan as its own docx (상세계획_DATE.docx) next to the note, and the note rebuilt with it."""
+    import paper_build
+    src = Path("data/schedule") / f"{d}_상세.md"; (OUT / d).mkdir(parents=True, exist_ok=True)
+    md = OUT / d / f"상세계획_{d}.md"; md.write_text(mask(src.read_text(encoding="utf-8")), encoding="utf-8")
+    rows, tl = events(); rows = [r for r in rows if r["date"] == d]
+    out = [paper_build.build(md, OUT / d), note(d, rows, tl, [], [])]
+    print(json.dumps([dict(path=str(p), bytes=p.stat().st_size) for p in out], ensure_ascii=False))
+
+
 def day(d):
     import shutil, paper_build
     lo = dt.datetime.fromisoformat(d).timestamp(); rows, tl = events(); rows = [r for r in rows if r["date"] == d]
@@ -108,6 +121,7 @@ def day(d):
     files = [p for p in files if p.suffix != ".md" or p.parts[0] == "data"]
     notes = note(d, rows, tl, files, docs); zips = pack(d, files)
     built = [paper_build.build(p, OUT / d / "문서") for p in docs]
+    if (Path("data/schedule") / f"{d}_상세.md").exists(): plan(d)
     res = [dict(path=str(p), kind=k, bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for k, ps in (("note", [notes]), ("data", zips), ("doc", built)) for p in ps]
     print(json.dumps(res, ensure_ascii=False, indent=0))
 
@@ -117,4 +131,5 @@ if __name__ == "__main__":
     if not a: sys.exit(__doc__)
     if a[0] == "log": log(float(a[2]) if len(a) > 2 and a[1] == "--since" else 0.0)
     elif a[0] == "day": day(a[1])
+    elif a[0] == "plan": plan(a[1])
     else: sys.exit(__doc__)
