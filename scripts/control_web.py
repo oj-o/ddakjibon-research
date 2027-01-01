@@ -47,6 +47,59 @@ def slm_stop():
     qc.log("slm-stop"); return ("SLM을 껐습니다." if pid else "SLM은 꺼져 있었습니다.") + (" GPU 대기열을 다시 이어 갑니다." if resumed else "")
 
 
+# ---- more fixed operations for the control panel of the monitoring page (user, 01-01: "웹으로 모든 컨트롤 가능하도록")
+import re as _re
+import backlog_feed as bf
+SERVICES = {"check": ("전체 점검: 멈춘 것 다시 켜기", ["bash", "scripts/ensure_djb.sh"]),
+            "demo": ("데모 서버 다시 켜기 (주소는 그대로)", ["bash", "-c", "pkill -f 'ddakjibon_slm.web --runtime openvino'; sleep 2; bash scripts/ensure_djb.sh"])}
+TASKS = {"rejudge": ("§31 재판정 (slm_rejudge)", "PYTHONPATH=scripts .venv-dh/bin/python scripts/slm_rejudge.py > data/slm/rejudge-web.log 2>&1"),
+         "fdr": ("거짓 발견률 보정 다시 (slm_fdr)", "PYTHONPATH=. .venv-dh/bin/python scripts/slm_fdr.py > data/slm/fdr-web.log 2>&1"),
+         "timeline": ("타임라인 다시 만들기", ".venv-dh/bin/python scripts/timeline.py > data/timeline/web.log 2>&1 && .venv-dh/bin/python scripts/timeline_page.py >> data/timeline/web.log 2>&1"),
+         "drive": ("오늘 Drive 파일 만들기 (올리기는 세션이)", ".venv-dh/bin/python scripts/drive_daily.py day $(date +%F) > output/drive/web.log 2>&1")}
+
+
+def backlog():
+    fed = set(bf.F.read_text(encoding="utf-8").split("\n")) if bf.F.exists() else set()
+    return [dict(name=n, runs=sum(1 for x in l if x.strip() and not x.lstrip().startswith("#")), fed=n in fed) for n, l in bf.blocks()]
+
+
+def feed(name):
+    """Put one pre-designed block at the end of the GPU queue now (the same as backlog_feed.py does when the queue is empty)."""
+    hit = next((l for n, l in bf.blocks() if n == name), None)
+    if hit is None: raise ValueError("그런 묶음이 없습니다")
+    fed = set(bf.F.read_text(encoding="utf-8").split("\n")) if bf.F.exists() else set()
+    if name in fed: return f"이미 넣은 묶음입니다: {name}"
+    with open(bf.Q, "a", encoding="utf-8") as f: f.write(f"\n# backlog block: {name} (fed from the web {time.strftime('%F %T')})\n" + "\n".join(hit) + "\n")
+    with open(bf.F, "a", encoding="utf-8") as f: f.write(name + "\n")
+    qc.log("feed", name); return f"GPU 대기열 끝에 넣었습니다: {name}"
+
+
+def service(name):
+    lab, cmd = SERVICES[name]
+    subprocess.Popen(cmd, stdout=open("data/ensure.log", "ab"), stderr=subprocess.STDOUT, start_new_session=True); qc.log("service", name)
+    return f"실행했습니다: {lab}. 30초쯤 뒤 상태를 보세요."
+
+
+def push():
+    """Commit the progress log and push to the public repository (the same as after a verdict)."""
+    cmd = "bash scripts/git_progress.sh once && timeout 300 git push -q origin research"
+    subprocess.Popen(["bash", "-c", cmd + " >> data/control_push.log 2>&1; echo \"$(date '+%F %T') push exit $?\" >> data/control_push.log"], start_new_session=True)
+    qc.log("push"); return "진행 기록을 커밋하고 GitHub에 올리는 중입니다 (1~2분)."
+
+
+def task(name):
+    lab, line = TASKS[name]; tagged = f"{line}  # web {time.strftime('%m%d-%H%M%S')}"
+    with open(qc.QUEUES["cpu"], "a", encoding="utf-8") as f: f.write(tagged + "\n")
+    qc.log("task", name); return f"CPU 대기열에 넣었습니다: {lab}"
+
+
+SECRETISH = _re.compile(r"(key|token|pass|pin)[^\s]*\s*[=:]\s*\S+", _re.I)
+def joblog(q):
+    cur = qc.current(q)
+    if not cur or not qc.log_of(cur["line"]): return []
+    return [SECRETISH.sub("[가림]", l) for l in qc.tail(qc.log_of(cur["line"]), 25)]
+
+
 def setpin(pin):
     salt = secrets.token_bytes(16); h = hashlib.pbkdf2_hmac("sha256", pin.encode(), salt, 300_000)
     PIN.parent.mkdir(parents=True, exist_ok=True, mode=0o700); tmp = PIN.with_suffix(".tmp")
@@ -127,6 +180,13 @@ def post(handler, key):
         elif act in ("skip", "unskip", "retry") and q in qc.QUEUES: msg = qc.mark(q, int(body["n"]), act)
         elif act in ("up", "down") and q in qc.QUEUES: msg = qc.move(q, int(body["n"]), act)
         elif act == "add" and body.get("preset") in qc.PRESETS: msg = qc.add(body["preset"])
+        elif act == "backlog": return send(handler, 200, {"blocks": backlog()})
+        elif act == "feed": msg = feed(str(body.get("name", "")))
+        elif act == "service" and body.get("name") in SERVICES: msg = service(body["name"])
+        elif act == "push": msg = push()
+        elif act == "joblog" and q in qc.QUEUES: return send(handler, 200, {"lines": joblog(q)})
+        elif act == "tasks": return send(handler, 200, {"tasks": [dict(id=k, label=v[0]) for k, v in TASKS.items()]})
+        elif act == "task" and body.get("name") in TASKS: msg = task(body["name"])
         elif act == "slm_start": msg = slm_start()
         elif act == "slm_stop": msg = slm_stop()
         elif act == "ask":

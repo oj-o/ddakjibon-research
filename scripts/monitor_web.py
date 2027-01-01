@@ -51,9 +51,26 @@ textarea,input{width:100%;font:inherit;color:var(--fg);background:var(--bg);bord
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}summary::-webkit-details-marker{display:none}
 summary::after{content:"자세히";flex:none;font-size:.85rem;font-weight:400;color:var(--bar);border:1px solid var(--bar);border-radius:16px;padding:5px 12px}details[open]>summary::after{content:"접기"}
 .bad,.line .bad:last-child{color:var(--bad);font-weight:600}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}.box{border:1px solid var(--track);border-radius:10px;padding:10px 12px}.box h3{margin:0 0 6px}
+.b{min-height:34px;padding:4px 11px;margin:3px 4px 3px 0;font:inherit;font-size:.86rem;font-weight:600;border:0;border-radius:8px;cursor:pointer;color:var(--c,#1f6f8b);background:var(--k,#e1eff4)}
+.b.g{--c:#2e7d4f;--k:#e1f2e7}.b.y{--c:#9a6700;--k:#fbf0d4}.b.r{--c:#b3261e;--k:#fbe3e1}.b.v{--c:#5b4bb7;--k:#ebe8fa}.b.s{--c:#4b5560;--k:#eceff1}
+@media(prefers-color-scheme:dark){.b{--k:#1d3640}.b.g{--k:#1d3526}.b.y{--k:#3a3019}.b.r{--k:#3d1f1d}.b.v{--k:#2a2545}.b.s{--k:#2b3035}}
+.qrow{display:flex;gap:6px;align-items:center;padding:4px 0;border-top:1px solid var(--track);font-size:.85rem}.qrow span{flex:1;overflow-wrap:anywhere}.qrow .b{min-height:28px;padding:2px 8px;margin:0}
+@media(min-width:760px){#q-gpu{grid-column:span 2}}.qrow span{word-break:keep-all}
+.st{font-size:.75rem;padding:1px 7px;border-radius:10px;background:var(--track)}pre.log{font-size:.75rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;background:var(--bg);border-radius:8px;padding:8px;margin:6px 0 0}
 </style></head><body><main>
 <h1 id="head" style="font-size:1.35rem">작업 진행 현황</h1><div class="sub" id="about"></div>
 <section id="plan" style="margin-top:14px" hidden><h2 id="plan-h">오늘 예상 스케줄</h2><div class="sub" id="plan-note"></div><div class="scroll"><table id="plan-t"></table></div></section>
+<section id="ctlbox" style="margin-top:14px" hidden><h2>제어</h2><div class="sub">대기열, 다음 연구, 서버, 기록을 여기서 다룹니다. 정해진 조작만 있고 자유 명령은 없습니다. 그 밖의 일은 아래 'Claude에게 지시'로 보내세요.</div>
+<div id="ctl-login" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><label style="flex:1;min-width:160px">제어 PIN<input id="ctl-pin" type="password" autocomplete="off" inputmode="numeric"></label><button class="go" id="ctl-in" type="button">로그인</button></div>
+<div id="ctl-main" hidden><p class="sub" id="ctl-msg" role="status"></p><div class="ctl">
+<div class="box" id="q-gpu"></div><div class="box" id="q-cpu"></div>
+<div class="box"><h3>다음 연구 묶음</h3><div class="sub">미리 정한 실험 묶음. 대기열이 비면 위에서부터 자동으로 들어갑니다. '넣기'는 지금 바로 GPU 대기열 끝에 넣습니다.</div><div id="bl"></div></div>
+<div class="box"><h3>작업 넣기 (CPU)</h3><div id="tk"></div><h3 style="margin-top:12px">서버·기록</h3>
+<button class="b g" data-svc="check" type="button">전체 점검</button><button class="b y" data-svc="demo" type="button">데모 재시작</button><button class="b v" id="ctl-push" type="button">기록 푸시</button>
+<div class="sub">전체 점검은 멈춘 서버·대기열을 다시 켭니다. 데모 재시작은 주소가 그대로입니다. 기록 푸시는 진행 기록을 GitHub에 올립니다.</div>
+<h3 style="margin-top:12px">최근 조작</h3><pre class="log" id="ctl-recent"></pre><button class="b s" id="ctl-out" type="button">로그아웃</button></div>
+</div></div></section>
 <section style="margin-top:14px"><h2>연구 내용과 분석</h2><div id="research"></div></section>
 <h2 style="margin-top:18px">진행 상황</h2><div id="tabs" role="tablist" aria-label="세션 선택"></div>
 <div id="panel" role="tabpanel"><section><h1 id="name"></h1><div class="sub" id="scope"></div><div id="pct">–</div>
@@ -81,7 +98,7 @@ function draw(){if(!data)return;
   b.dataset.id=x.id;b.setAttribute("aria-selected",x===s);b.children[0].textContent=x.name;b.children[1].textContent=x.short});
  const study=data.page!=="all";document.title=$("head").textContent=data.page==="types"?"딱지본 소설의 유형과 관계":study?"추리소설 딱지본 연구":"전체 작업 진행 현황";
  $("about").textContent=study?"이 연구의 내용과 분석, 진행 상황만 보여 줍니다.":"이 서버에서 하는 모든 작업의 진행 상황입니다.";
- plan(data.plan);
+ plan(data.plan);$("ctlbox").hidden=!(data.page==="study"||data.page==="types");
  if(study){$("share").textContent=data.procs.length?"이 연구가 GPU를 쓰고 있습니다 (메모리 "+data.memory+"). 아래는 다른 작업까지 합한 값입니다.":"지금 이 연구가 쓰는 GPU 작업은 없습니다. 아래는 다른 작업까지 합한 값입니다.";$("uses").textContent="이 연구가 쓰는 프로그램과 최근 1시간";research(data.research)}
  else if(data.study&&!$("research").firstChild){$("research").append(el("div","sub","연구 내용과 분석은 연구마다 별도 페이지에 있습니다."));[["추리소설 딱지본 연구",data.study],["딱지본 소설의 유형과 관계",data.types]].forEach(([n,k])=>{const a=el("a","go",n);a.href="../"+k+"/";a.style.cssText="display:inline-flex;align-items:center;text-decoration:none;margin-right:8px";$("research").append(a)})}
  procs(data.procs);hist(data.history);agents(data.agents);$("link").textContent=data.claude?"Claude가 지시를 기다리고 있습니다":"지금은 Claude가 다른 일을 하거나 꺼져 있습니다. 지시는 저장되고, 다시 연결되면 처리합니다.";
@@ -121,6 +138,31 @@ let open=false;async function see(){const r=await post("thread",{});if(!r)return
  $("thread").replaceChildren(...r.thread.slice().reverse().map(m=>{const d=el("div","msg",m.text);d.prepend(el("div","sub",m.when+" · "+state[m.state]));m.replies.forEach(a=>d.append(el("div","reply",a.text)));return d}));if(!r.thread.length)$("sent").textContent="아직 지시가 없습니다."}
 $("ask").onsubmit=async e=>{e.preventDefault();const text=$("text").value.trim();if(!text)return;try{if(await post("ask",{text})){$("text").value="";$("sent").textContent="보냈습니다.";see()}}catch(x){$("sent").textContent="보내지 못했습니다."}};
 $("see").onclick=()=>see().catch(()=>{});setInterval(()=>{if(open)see().catch(()=>{})},15000);
+
+const CTL={on:false,busy:false};
+async function cpost(body){if(location.protocol!=="https:")throw new Error("https 주소에서만 제어할 수 있습니다");const r=await fetch("control",{method:"POST",headers:{"Content-Type":"application/json","X-Control":"1"},body:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));if(r.status===401){CTL.on=false;ctlShow();throw new Error("로그인이 필요합니다")}if(!r.ok)throw new Error(j.error||("오류 "+r.status));return j}
+function ctlShow(){$("ctl-login").hidden=CTL.on;$("ctl-main").hidden=!CTL.on}
+function cb(cls,text,fn){const b=el("button","b "+cls,text);b.type="button";b.onclick=async()=>{if(cls.includes("r")&&!confirm(text+"?"))return;b.disabled=true;try{const j=await fn();if(j&&j.message)$("ctl-msg").textContent=j.message;await ctlLoad()}catch(e){$("ctl-msg").textContent=e.message}b.disabled=false};return b}
+const QN={gpu:"GPU 대기열",cpu:"CPU 대기열"},SN={waiting:"대기",running:"실행 중",ok:"끝",failed:"실패",skipped:"건너뜀",stopped:"중지"};
+function qbox(q,d){const box=$("q-"+q),h=el("h3","",QN[q]+(d.paused?" · 일시정지":""));const cur=d.current;
+ const top=el("div","sub",cur?("▶ "+cur.label+" · "+Math.round(cur.seconds/60)+"분째"):"지금 도는 작업 없음");
+ const bar=el("div","");bar.append(d.paused?cb("g","▶ 재개",()=>cpost({action:"resume",queue:q})):cb("y","⏸ 일시정지",()=>cpost({action:"pause",queue:q})));
+ if(cur){bar.append(cb("r","■ 현재 작업 중지",()=>cpost({action:"stop",queue:q})),cb("s","로그",async()=>{const j=await cpost({action:"joblog",queue:q});lg.textContent=j.lines.join("\\n")||"(로그 없음)";lg.hidden=false}))}
+ const lg=el("pre","log");lg.hidden=true;const list=el("div","");
+ d.rows.filter(r=>r.state==="waiting"||r.state==="skipped"||r.state==="failed").slice(0,10).forEach(r=>{const row=el("div","qrow");row.append(el("span","",r.label),el("em","st",SN[r.state]));
+  if(r.state==="waiting")row.append(cb("s","↑",()=>cpost({action:"up",queue:q,n:r.n})),cb("s","↓",()=>cpost({action:"down",queue:q,n:r.n})),cb("y","건너뛰기",()=>cpost({action:"skip",queue:q,n:r.n})));
+  else if(r.state==="skipped")row.append(cb("g","되돌리기",()=>cpost({action:"unskip",queue:q,n:r.n})));else row.append(cb("g","다시",()=>cpost({action:"retry",queue:q,n:r.n})));list.append(row)});
+ const w=d.rows.filter(r=>r.state==="waiting").length;box.replaceChildren(h,top,bar,lg,el("div","sub",`대기 ${w}개`+(w>10?" (앞 10개만 보임)":"")),list)}
+async function ctlLoad(){if(!CTL.on||CTL.busy)return;CTL.busy=true;try{const s=await cpost({action:"status"});qbox("gpu",s.queues.gpu);qbox("cpu",s.queues.cpu);$("ctl-recent").textContent=(s.recent||[]).slice(-8).join("\\n");
+ const b=await cpost({action:"backlog"});$("bl").replaceChildren(...b.blocks.map(x=>{const r=el("div","qrow");r.append(el("span","",x.name),el("em","st",x.runs+"판"));r.append(x.fed?el("em","st","넣음"):cb("v","넣기",()=>cpost({action:"feed",name:x.name})));return r}));
+ if(!$("tk").firstChild){const t=await cpost({action:"tasks"});$("tk").replaceChildren(...t.tasks.map(x=>cb("v",x.label,()=>cpost({action:"task",name:x.id}))))}}
+ catch(e){$("ctl-msg").textContent=e.message}CTL.busy=false}
+$("ctl-in").onclick=async()=>{try{await cpost({action:"login",pin:$("ctl-pin").value});$("ctl-pin").value="";CTL.on=true;ctlShow();ctlLoad()}catch(e){alert(e.message)}};
+$("ctl-out").onclick=async()=>{await cpost({action:"logout"}).catch(()=>{});CTL.on=false;ctlShow()};
+document.querySelectorAll("[data-svc]").forEach(b=>b.onclick=async()=>{try{const j=await cpost({action:"service",name:b.dataset.svc});$("ctl-msg").textContent=j.message}catch(e){$("ctl-msg").textContent=e.message}});
+$("ctl-push").onclick=async()=>{try{const j=await cpost({action:"push"});$("ctl-msg").textContent=j.message}catch(e){$("ctl-msg").textContent=e.message}};
+setInterval(ctlLoad,10000);cpost({action:"status"}).then(()=>{CTL.on=true;ctlShow();ctlLoad()}).catch(()=>{});
 addEventListener("hashchange",draw);tick();
 </script></body></html>"""
 
@@ -376,7 +418,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parts = self.path.split("?")[0].split("/")
-        if len(parts) == 3 and parts[2] == "control" and self.page(parts[1]) == "study":      # control page (control_web.py), study key only
+        if len(parts) == 3 and parts[2] == "control" and self.page(parts[1]) in ("study", "types"):      # control page (control_web.py), study keys only
             return control_web.get(self)
         page = self.page(parts[1]) if len(parts) == 3 and parts[2] in ("", "status.json") else None
         if page is None:
@@ -393,7 +435,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parts = self.path.split("?")[0].split("/")
-        if len(parts) == 3 and parts[2] == "control" and self.page(parts[1]) == "study":
+        if len(parts) == 3 and parts[2] == "control" and self.page(parts[1]) in ("study", "types"):
             return control_web.post(self, parts[1])
         if len(parts) != 3 or parts[2] not in ("ask", "thread") or self.page(parts[1]) is None:
             return self.send_error(404)
