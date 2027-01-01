@@ -1,17 +1,22 @@
 """Study ⑪ §4/§9: the release SLM = the fold-0 run of the A4 winner's setting with the lowest test BPC (its training books are all books
 but the 63 test books). Copies its trained parts to runs/slm/release/adapter.pt and writes card.json and README.md (the model card).
-Stops when A4 is not decided. Run from the repository root: .venv-dh/bin/python scripts/slm_release.py"""
+Stops when A4 is not decided. Run from the repository root: .venv-dh/bin/python scripts/slm_release.py [RUN]
+RUN names the release run directly when a later pre-registered verdict changed it (F11, 01-01: F10-8b-lr1e4-s3)."""
 import json, shutil, sys, time
 from pathlib import Path
 sys.path.insert(0, "scripts")
 import slm_common as sc
 
+F11_SEEDS = ("F10-8b-lr1e4-s1", "F7-8b-lr1e4-s2", "F10-8b-lr1e4-s3")
 OUT = Path("runs/slm/release"); dec = json.loads(Path("data/slm/decision.json").read_text(encoding="utf-8")); a4 = dec.get("A4", {})
 if a4.get("status") != "decided": sys.exit(f"A4 is {a4.get('status', 'missing')}: no release yet")
 same = lambda c: {k: v for k, v in c.items() if k != "seed"} == {k: v for k, v in a4["config"].items() if k != "seed"}
 rows = [json.loads(l) for l in open("data/slm/select.jsonl", encoding="utf-8")]
 cand = [r for r in rows if r.get("status") == "done" and same(r["config"]) and r["config"].get("fold", 0) == 0 and not r.get("smoke")]
-best = min(cand, key=lambda r: r["bpc_mean"]); src = Path("runs/slm") / f"{best['key']}.pt"
+best = min(cand, key=lambda r: r["bpc_mean"])
+if len(sys.argv) > 1:                  # a run named by a pre-registered rule (F11, 01-01: lr 1e-4 better across folds -> F10-8b-lr1e4-s3)
+    best = next(r for r in rows if r["key"] == sys.argv[1] and r.get("status") == "done"); cand = [r for r in rows if r.get("status") == "done" and r["key"] in F11_SEEDS] or [best]
+src = Path("runs/slm") / f"{best['key']}.pt"
 OUT.mkdir(parents=True, exist_ok=True); shutil.copy(src, OUT / "adapter.pt")
 chars = sc.vocab(best["config"]["model"]) if best["config"]["rep"] == "R3" else []
 card = dict(made=time.strftime("%F %T"), source_run=best["key"], config=best["config"], base_model=sc.MODELS[best["config"]["model"]], snapshot=str(sc.snapshot(best["config"]["model"]).name),

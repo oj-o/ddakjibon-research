@@ -105,7 +105,7 @@ def judge():
     res["V1_any_type_20pct"] = [t for t, v in res["V1"].items() if v["share"] >= .2]
     res["zero_acc_all"] = round(float(np.mean([x["zero_ok"] for x in its])), 3); res["release_acc_all"] = round(float(np.mean([x["release_ok"] for x in its])), 3)
     # V2: prior knowledge against the adaptation gain on the 63 test books, also with the old-Hangul share partialled out (ranks)
-    rel = next(json.loads(l) for l in open(OUT / "select.jsonl", encoding="utf-8") if json.loads(l)["key"] == "A4-top2-s3")
+    rel = next(json.loads(l) for l in open(OUT / "select.jsonl", encoding="utf-8") if json.loads(l)["key"] == json.loads(open("runs/slm/release/card.json", encoding="utf-8").read())["source_run"])   # the release run (F11, 01-01: F10-8b-lr1e4-s3)
     rb = dict(zip(rel["books"], rel["bpc"])); zb = res.get("zero_bpc", {})
     import slm_common as sc
     docs, texts, test, train = sc.load_data(0); idx = {d["id"]: i for i, d in enumerate(docs)}
