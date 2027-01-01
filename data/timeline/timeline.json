@@ -1,5 +1,5 @@
 {
- "made": "01-01 18:29",
+ "made": "01-01 19:39",
  "events": [
   {
    "t": "12-15 21:00",
@@ -4302,6 +4302,48 @@
    "ts": 1798795740.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f2-s1"
+  },
+  {
+   "t": "01-01 18:45",
+   "ts": 1798796700.0,
+   "kind": "판정",
+   "text": "⑪ G2 이름 맞히기: 측정이 성립하지 않음(배포 모델은 질문에 답하지 않고 원문을 이음, 정답률 0.001/0.003). 가능도로 고르는 G2b를 정해 F13 2겹 뒤에 넣음"
+  },
+  {
+   "t": "01-01 19:12",
+   "ts": 1798798320.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f2-s1"
+  },
+  {
+   "t": "01-01 19:12",
+   "ts": 1798798320.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze2.py run --smoke"
+  },
+  {
+   "t": "01-01 19:12",
+   "ts": 1798798320.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze2.py run --smoke"
+  },
+  {
+   "t": "01-01 19:12",
+   "ts": 1798798320.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze2.py run"
+  },
+  {
+   "t": "01-01 19:39",
+   "ts": 1798799940.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze2.py run"
+  },
+  {
+   "t": "01-01 19:39",
+   "ts": 1798799940.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f3-s1"
   }
  ],
  "stages": [
@@ -4983,8 +5025,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.249,
- "span_hours": 337.4,
+ "busy_share": 0.248,
+ "span_hours": 338.6,
  "busy_hours": 84.1,
  "failures": 48,
  "plan": [
@@ -5100,6 +5142,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798795784.7523184,
+ "now": 1798799986.7885785,
  "running": []
 }
