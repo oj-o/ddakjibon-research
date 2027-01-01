@@ -197,3 +197,11 @@
   - ok PYTHONPATH=scripts scripts/slm_rejudge.py 
   - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_efficiency.py spec 
 - 바뀐 파일: 8개
+
+## 2027-01-01 13:49
+
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 PYTHONPATH=scripts scripts/slm_eval.py release 
+  - ok PYTHONPATH=scripts scripts/slm_eval_report.py 
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_cognition.py run --smoke 
+- 바뀐 파일: 5개

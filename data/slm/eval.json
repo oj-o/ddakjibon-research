@@ -1,6 +1,6 @@
 {
  "models": {
-  "release": "release (A4-top2-s3)",
+  "release": "release (F10-8b-lr1e4-s3)",
   "small": "kanana-2.1b-base R3 r16 (A4old-top2-s2)",
   "zero": "kanana-8b-instruct, R1, untrained"
  },

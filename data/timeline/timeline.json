@@ -1,5 +1,5 @@
 {
- "made": "01-01 11:29",
+ "made": "01-01 13:39",
  "events": [
   {
    "t": "12-15 21:00",
@@ -3752,10 +3752,22 @@
    "text": "신경과학, 인지과학, 행동과학 측면 연구"
   },
   {
+   "t": "01-01 01:40",
+   "ts": 1798735200.0,
+   "kind": "설계",
+   "text": "⑪ §44 인지·행동 관점 등록: 두 독자의 놀람(UID·연속성·반복 이득), C5 사람 읽기 실험 설계"
+  },
+  {
    "t": "01-01 02:05",
    "ts": 1798736728.407,
    "kind": "요청",
    "text": "연구윤리 문제없음, 스케줄표 표시"
+  },
+  {
+   "t": "01-01 02:20",
+   "ts": 1798737600.0,
+   "kind": "설계",
+   "text": "⑪ §44 C5 자기조절 읽기 페이지 /reading, 모니터 페이지에 오늘 예상 스케줄 표"
   },
   {
    "t": "01-01 04:05",
@@ -3794,6 +3806,12 @@
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f4-s1"
   },
   {
+   "t": "01-01 04:38",
+   "ts": 1798745880.0,
+   "kind": "판정",
+   "text": "⑪ §43 S1: nucleus .95 생성도 글자 n-gram 판별기에 가려짐(AUC 0.852, 기준 0.75)"
+  },
+  {
    "t": "01-01 07:15",
    "ts": 1798755300.0,
    "kind": "완료",
@@ -3804,6 +3822,18 @@
    "ts": 1798755300.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f4-s1"
+  },
+  {
+   "t": "01-01 07:15",
+   "ts": 1798755300.0,
+   "kind": "완료",
+   "text": "⑪ F11 겹 4 2e-4 판 끝(BPC 3.4422)"
+  },
+  {
+   "t": "01-01 09:08",
+   "ts": 1798762080.0,
+   "kind": "결정",
+   "text": "⑪ §44 C5 사람 실험 보류, 추후 진행 가능하게 유지(사용자 지시)"
   },
   {
    "t": "01-01 09:08",
@@ -3822,6 +3852,12 @@
    "ts": 1798767389.568,
    "kind": "요청",
    "text": "상세 계획, 드라이브 문서에, 매 일 연구노트와 함께 기록"
+  },
+  {
+   "t": "01-01 10:40",
+   "ts": 1798767600.0,
+   "kind": "설계",
+   "text": "일일 상세 계획(작업별 이유·방법·시간·판정 기준·다음 할 일)을 Drive에 연구노트와 함께 올림"
   },
   {
    "t": "01-01 11:27",
@@ -3858,6 +3894,42 @@
    "ts": 1798770480.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_select.py M2-8b-q4-s3"
+  },
+  {
+   "t": "01-01 11:28",
+   "ts": 1798770480.0,
+   "kind": "판정",
+   "text": "⑪ F11: 학습률 1e-4가 일곱 짝 모두에서 나음(−0.0246 [−0.0262, −0.0229]) → 배포 모델 F10-8b-lr1e4-s3(BPC 3.3806)로 교체"
+  },
+  {
+   "t": "01-01 11:28",
+   "ts": 1798770480.0,
+   "kind": "판정",
+   "text": "⑪ 추측 디코딩 재측정: 15.7~22.5 tok/s로 기준 55.2보다 느림 → 쓸 만하지 않음"
+  },
+  {
+   "t": "01-01 11:30",
+   "ts": 1798770600.0,
+   "kind": "시작",
+   "text": "start (try 1): bash scripts/slm_swap_demo.sh  # F11: demo model -> F10-8b-lr1e4-s3"
+  },
+  {
+   "t": "01-01 11:33",
+   "ts": 1798770780.0,
+   "kind": "완료",
+   "text": "done: bash scripts/slm_swap_demo.sh  # F11: demo model -> F10-8b-lr1e4-s3"
+  },
+  {
+   "t": "01-01 11:36",
+   "ts": 1798770960.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # F11: torch reference for the new merged 8B (§41 bar)"
+  },
+  {
+   "t": "01-01 11:36",
+   "ts": 1798770960.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # F11: torch reference for the new merged 8B (§41 bar)"
   }
  ],
  "stages": [
@@ -4539,8 +4611,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.254,
- "span_hours": 330.4,
+ "busy_share": 0.253,
+ "span_hours": 332.6,
  "busy_hours": 84.1,
  "failures": 36,
  "plan": [
@@ -4656,6 +4728,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798770572.1316118,
+ "now": 1798778376.1773849,
  "running": []
 }

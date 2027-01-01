@@ -1,10 +1,10 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 01-01 11:29 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 01-01 13:39 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 330.4시간 가운데 계산이 돈 시간은 84.1시간(25%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 332.6시간 가운데 계산이 돈 시간은 84.1시간(25%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
 - 실패와 문제는 36건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
@@ -685,21 +685,33 @@
 | 01-01 01:03 | 요청 | 오늘 연구 예상 스케줄 보고, 1시간 간격, 드라이브 일일 연구노트에 타임라인도 기록 |
 | 01-01 01:05 | 설계 | 하루 예상 스케줄(1시간 간격)을 data/schedule/2027-01-01.md에 적고 일일 연구노트에 타임라인 추가 |
 | 01-01 01:32 | 요청 | 신경과학, 인지과학, 행동과학 측면 연구 |
+| 01-01 01:40 | 설계 | ⑪ §44 인지·행동 관점 등록: 두 독자의 놀람(UID·연속성·반복 이득), C5 사람 읽기 실험 설계 |
 | 01-01 02:05 | 요청 | 연구윤리 문제없음, 스케줄표 표시 |
+| 01-01 02:20 | 설계 | ⑪ §44 C5 자기조절 읽기 페이지 /reading, 모니터 페이지에 오늘 예상 스케줄 표 |
 | 01-01 04:05 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f2-s1 |
 | 01-01 04:05 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
 | 01-01 04:38 | 완료 | done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
 | 01-01 04:38 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_decode.py report |
 | 01-01 04:38 | 완료 | done: PYTHONPATH=scripts scripts/slm_decode.py report |
 | 01-01 04:38 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f4-s1 |
+| 01-01 04:38 | 판정 | ⑪ §43 S1: nucleus .95 생성도 글자 n-gram 판별기에 가려짐(AUC 0.852, 기준 0.75) |
 | 01-01 07:15 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f4-s1 |
 | 01-01 07:15 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f4-s1 |
+| 01-01 07:15 | 완료 | ⑪ F11 겹 4 2e-4 판 끝(BPC 3.4422) |
+| 01-01 09:08 | 결정 | ⑪ §44 C5 사람 실험 보류, 추후 진행 가능하게 유지(사용자 지시) |
 | 01-01 09:08 | 요청 | 사람 실험은 추후 진행가능하게 유지 |
 | 01-01 10:25 | 요청 | 오늘 계획, 시간별 타임라인 |
 | 01-01 10:36 | 요청 | 상세 계획, 드라이브 문서에, 매 일 연구노트와 함께 기록 |
+| 01-01 10:40 | 설계 | 일일 상세 계획(작업별 이유·방법·시간·판정 기준·다음 할 일)을 Drive에 연구노트와 함께 올림 |
 | 01-01 11:27 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f4-s1 |
 | 01-01 11:27 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_rejudge.py  # after F11 |
 | 01-01 11:27 | 완료 | done: PYTHONPATH=scripts scripts/slm_rejudge.py  # after F11 |
 | 01-01 11:27 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py spec; true  # §39 spec rerun |
 | 01-01 11:28 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py spec; true  # §39 spec rerun |
 | 01-01 11:28 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_select.py M2-8b-q4-s3 |
+| 01-01 11:28 | 판정 | ⑪ F11: 학습률 1e-4가 일곱 짝 모두에서 나음(−0.0246 [−0.0262, −0.0229]) → 배포 모델 F10-8b-lr1e4-s3(BPC 3.3806)로 교체 |
+| 01-01 11:28 | 판정 | ⑪ 추측 디코딩 재측정: 15.7~22.5 tok/s로 기준 55.2보다 느림 → 쓸 만하지 않음 |
+| 01-01 11:30 | 시작 | start (try 1): bash scripts/slm_swap_demo.sh  # F11: demo model -> F10-8b-lr1e4-s3 |
+| 01-01 11:33 | 완료 | done: bash scripts/slm_swap_demo.sh  # F11: demo model -> F10-8b-lr1e4-s3 |
+| 01-01 11:36 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # F11: torch reference for the new merged 8B (§41 bar) |
+| 01-01 11:36 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # F11: torch reference for the new merged 8B (§41 bar) |
