@@ -267,3 +267,12 @@
   - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_namecloze2.py run --smoke 
   - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_namecloze2.py run 
 - 바뀐 파일: 3개
+
+## 2027-01-01 21:33
+
+- 실행 중: `scripts/slm_cognition.py run `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_namecloze2.py run 
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F13-21b-f3-s1 
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F13-21b-f4-s1 
+- 바뀐 파일: 3개

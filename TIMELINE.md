@@ -1,10 +1,10 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 01-01 19:39 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 01-01 21:29 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 338.6시간 가운데 계산이 돈 시간은 84.1시간(25%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 340.4시간 가운데 계산이 돈 시간은 84.1시간(25%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
 - 실패와 문제는 48건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
@@ -784,3 +784,10 @@
 | 01-01 19:12 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze2.py run |
 | 01-01 19:39 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze2.py run |
 | 01-01 19:39 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f3-s1 |
+| 01-01 19:40 | 판정 | ⑪ G2b 가능도 이름 빈칸: K3 학습 책 이름을 익힘(+0.31 [0.25, 0.37]; 배포 0.74/0.43, 바탕 0.28/0.29), K1 알려진 유형 5개(고전·역사 계열), K2 사전 지식과 적응 이득 관계 없음(ρ −0.05) |
+| 01-01 20:32 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f3-s1 |
+| 01-01 20:32 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f4-s1 |
+| 01-01 21:01 | 요청 | 드라이브 루트 DJB에 폴더별 설명/기능 등 개요 문서 추가 |
+| 01-01 21:06 | 요청 | github slm 용도 다양화, 쉬운 설명 별도 추가, 연구자들이 써볼 수 있는 요소들 추가 |
+| 01-01 21:26 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f4-s1 |
+| 01-01 21:26 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run |

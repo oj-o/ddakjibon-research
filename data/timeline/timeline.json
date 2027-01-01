@@ -1,5 +1,5 @@
 {
- "made": "01-01 19:39",
+ "made": "01-01 21:29",
  "events": [
   {
    "t": "12-15 21:00",
@@ -4344,6 +4344,48 @@
    "ts": 1798799940.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f3-s1"
+  },
+  {
+   "t": "01-01 19:40",
+   "ts": 1798800000.0,
+   "kind": "판정",
+   "text": "⑪ G2b 가능도 이름 빈칸: K3 학습 책 이름을 익힘(+0.31 [0.25, 0.37]; 배포 0.74/0.43, 바탕 0.28/0.29), K1 알려진 유형 5개(고전·역사 계열), K2 사전 지식과 적응 이득 관계 없음(ρ −0.05)"
+  },
+  {
+   "t": "01-01 20:32",
+   "ts": 1798803120.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f3-s1"
+  },
+  {
+   "t": "01-01 20:32",
+   "ts": 1798803120.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f4-s1"
+  },
+  {
+   "t": "01-01 21:01",
+   "ts": 1798804863.339,
+   "kind": "요청",
+   "text": "드라이브 루트 DJB에 폴더별 설명/기능 등 개요 문서 추가"
+  },
+  {
+   "t": "01-01 21:06",
+   "ts": 1798805206.386,
+   "kind": "요청",
+   "text": "github slm 용도 다양화, 쉬운 설명 별도 추가, 연구자들이 써볼 수 있는 요소들 추가"
+  },
+  {
+   "t": "01-01 21:26",
+   "ts": 1798806360.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f4-s1"
+  },
+  {
+   "t": "01-01 21:26",
+   "ts": 1798806360.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run"
   }
  ],
  "stages": [
@@ -5025,8 +5067,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.248,
- "span_hours": 338.6,
+ "busy_share": 0.247,
+ "span_hours": 340.4,
  "busy_hours": 84.1,
  "failures": 48,
  "plan": [
@@ -5074,7 +5116,7 @@
   }
  ],
  "requests_per_day": {
-  "01-01": 7,
+  "01-01": 9,
   "12-15": 10,
   "12-16": 5,
   "12-17": 8,
@@ -5142,6 +5184,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798799986.7885785,
+ "now": 1798806590.0088003,
  "running": []
 }
