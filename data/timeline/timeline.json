@@ -1,5 +1,5 @@
 {
- "made": "01-01 13:39",
+ "made": "01-01 13:49",
  "events": [
   {
    "t": "12-15 21:00",
@@ -3930,6 +3930,72 @@
    "ts": 1798770960.0,
    "kind": "완료",
    "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # F11: torch reference for the new merged 8B (§41 bar)"
+  },
+  {
+   "t": "01-01 11:50",
+   "ts": 1798771800.0,
+   "kind": "고침",
+   "text": "⑪ 데모 모델을 새 배포 판으로 다시 만듦: OpenVINO 8비트가 torch와 +0.0006 BPC"
+  },
+  {
+   "t": "01-01 13:45",
+   "ts": 1798778700.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_select.py M2-8b-q4-s3"
+  },
+  {
+   "t": "01-01 13:45",
+   "ts": 1798778700.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_eval.py release"
+  },
+  {
+   "t": "01-01 13:45",
+   "ts": 1798778700.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_eval.py release"
+  },
+  {
+   "t": "01-01 13:45",
+   "ts": 1798778700.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_eval_report.py"
+  },
+  {
+   "t": "01-01 13:45",
+   "ts": 1798778700.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_eval_report.py"
+  },
+  {
+   "t": "01-01 13:45",
+   "ts": 1798778700.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run --smoke"
+  },
+  {
+   "t": "01-01 13:45",
+   "ts": 1798778700.0,
+   "kind": "판정",
+   "text": "⑪ M2: 4비트 바탕 학습 23% 빠르지만 BPC +0.0236(기준 0.02 초과) → 채택하지 않음"
+  },
+  {
+   "t": "01-01 13:46",
+   "ts": 1798778760.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run --smoke"
+  },
+  {
+   "t": "01-01 13:46",
+   "ts": 1798778760.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run"
+  },
+  {
+   "t": "01-01 13:46",
+   "ts": 1798778760.0,
+   "kind": "실패",
+   "text": "FAILED (try 1, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run"
   }
  ],
  "stages": [
@@ -4612,9 +4678,9 @@
   }
  ],
  "busy_share": 0.253,
- "span_hours": 332.6,
+ "span_hours": 332.8,
  "busy_hours": 84.1,
- "failures": 36,
+ "failures": 37,
  "plan": [
   {
    "stage": "4. 신경망 학습 (분류와 대조학습)",
@@ -4728,6 +4794,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798778376.1773849,
+ "now": 1798778976.476982,
  "running": []
 }

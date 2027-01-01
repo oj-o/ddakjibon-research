@@ -1,12 +1,12 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 01-01 13:39 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 01-01 13:49 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 332.6시간 가운데 계산이 돈 시간은 84.1시간(25%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 332.8시간 가운데 계산이 돈 시간은 84.1시간(25%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
-- 실패와 문제는 36건 기록되었다.
+- 실패와 문제는 37건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
 
 ## 예상과 실제 (분)
@@ -715,3 +715,14 @@
 | 01-01 11:33 | 완료 | done: bash scripts/slm_swap_demo.sh  # F11: demo model -> F10-8b-lr1e4-s3 |
 | 01-01 11:36 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # F11: torch reference for the new merged 8B (§41 bar) |
 | 01-01 11:36 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # F11: torch reference for the new merged 8B (§41 bar) |
+| 01-01 11:50 | 고침 | ⑪ 데모 모델을 새 배포 판으로 다시 만듦: OpenVINO 8비트가 torch와 +0.0006 BPC |
+| 01-01 13:45 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_select.py M2-8b-q4-s3 |
+| 01-01 13:45 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_eval.py release |
+| 01-01 13:45 | 완료 | done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_eval.py release |
+| 01-01 13:45 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_eval_report.py |
+| 01-01 13:45 | 완료 | done: PYTHONPATH=scripts scripts/slm_eval_report.py |
+| 01-01 13:45 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run --smoke |
+| 01-01 13:45 | 판정 | ⑪ M2: 4비트 바탕 학습 23% 빠르지만 BPC +0.0236(기준 0.02 초과) → 채택하지 않음 |
+| 01-01 13:46 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run --smoke |
+| 01-01 13:46 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run |
+| 01-01 13:46 | 실패 | FAILED (try 1, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run |
