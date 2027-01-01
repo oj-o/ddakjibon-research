@@ -232,3 +232,11 @@
   - ok PYTHONPATH=scripts scripts/slm_cognition.py report 
   - ok OMP_NUM_THREADS=8 PYTHONPATH=scripts scripts/slm_formula.py 
 - 바뀐 파일: 4개
+
+## 2027-01-01 15:24
+
+- 최근 완료:
+  - ok OMP_NUM_THREADS=8 PYTHONPATH=scripts scripts/slm_formula.py 
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_cognition.py run 
+  - ok PYTHONPATH=scripts scripts/slm_cognition.py report 
+- 바뀐 파일: 3개

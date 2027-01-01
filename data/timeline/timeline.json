@@ -1,5 +1,5 @@
 {
- "made": "01-01 14:59",
+ "made": "01-01 15:19",
  "events": [
   {
    "t": "12-15 21:00",
@@ -4092,6 +4092,36 @@
    "ts": 1798783140.0,
    "kind": "완료",
    "text": "done: PYTHONPATH=scripts scripts/slm_cognition.py report  # §44 report"
+  },
+  {
+   "t": "01-01 15:00",
+   "ts": 1798783200.0,
+   "kind": "시작",
+   "text": "start (try 1): OMP_NUM_THREADS=8 PYTHONPATH=scripts scripts/slm_formula.py"
+  },
+  {
+   "t": "01-01 15:00",
+   "ts": 1798783200.0,
+   "kind": "완료",
+   "text": "done: OMP_NUM_THREADS=8 PYTHONPATH=scripts scripts/slm_formula.py"
+  },
+  {
+   "t": "01-01 15:00",
+   "ts": 1798783200.0,
+   "kind": "판정",
+   "text": "⑪ G1: 책 안 반복(rep8)과 BPC 부분상관 −0.352 → 관계 있음; 다른 책과의 구절 공유 −0.199 → 기준 안"
+  },
+  {
+   "t": "01-01 15:01",
+   "ts": 1798783260.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run  # §44 run 3 (cap 8)"
+  },
+  {
+   "t": "01-01 15:10",
+   "ts": 1798783800.0,
+   "kind": "고침",
+   "text": "⑪ §44: 학습 전 모델 쪽 29권이 글자 맞추기에서 빠짐(토큰 상한 4) → 8로 고쳐 다시 돌림"
   }
  ],
  "stages": [
@@ -4773,8 +4803,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.252,
- "span_hours": 333.9,
+ "busy_share": 0.251,
+ "span_hours": 334.3,
  "busy_hours": 84.1,
  "failures": 40,
  "plan": [
@@ -4890,6 +4920,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798783178.6662712,
+ "now": 1798784379.256946,
  "running": []
 }
