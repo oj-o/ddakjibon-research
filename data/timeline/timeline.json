@@ -1,5 +1,5 @@
 {
- "made": "01-01 17:19",
+ "made": "01-01 18:29",
  "events": [
   {
    "t": "12-15 21:00",
@@ -4248,6 +4248,60 @@
    "ts": 1798788300.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_memorize.py"
+  },
+  {
+   "t": "01-01 17:19",
+   "ts": 1798791540.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_memorize.py"
+  },
+  {
+   "t": "01-01 17:20",
+   "ts": 1798791600.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f1-s1"
+  },
+  {
+   "t": "01-01 17:23",
+   "ts": 1798791780.0,
+   "kind": "판정",
+   "text": "암기 재측정(Carlini 방식) 판정: 추출된 학습 글 없음(학습 책 0/600, 시험 책 0/600; 평균 일치 1.24자 대 0.81자). G2 이름 맞히기는 모듈 경로 오류로 멈춰 고쳐 다시 넣음(F13 1겹 뒤)"
+  },
+  {
+   "t": "01-01 18:13",
+   "ts": 1798794780.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f1-s1"
+  },
+  {
+   "t": "01-01 18:13",
+   "ts": 1798794780.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke  # G2 retry (sys.path)"
+  },
+  {
+   "t": "01-01 18:14",
+   "ts": 1798794840.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke  # G2 retry (sys.path)"
+  },
+  {
+   "t": "01-01 18:14",
+   "ts": 1798794840.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run  # G2 retry (sys.path)"
+  },
+  {
+   "t": "01-01 18:29",
+   "ts": 1798795740.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run  # G2 retry (sys.path)"
+  },
+  {
+   "t": "01-01 18:29",
+   "ts": 1798795740.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F13-21b-f2-s1"
   }
  ],
  "stages": [
@@ -4929,8 +4983,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.25,
- "span_hours": 336.3,
+ "busy_share": 0.249,
+ "span_hours": 337.4,
  "busy_hours": 84.1,
  "failures": 48,
  "plan": [
@@ -5046,6 +5100,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798791582.723969,
+ "now": 1798795784.7523184,
  "running": []
 }

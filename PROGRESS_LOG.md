@@ -249,3 +249,12 @@
   - failed PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run 
   - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_memorize.py 
 - 바뀐 파일: 3개
+
+## 2027-01-01 18:32
+
+- 실행 중: `scripts/slm_select.py F13-21b-f2-s1 `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F13-21b-f1-s1 
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke 
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run 
+- 바뀐 파일: 3개
