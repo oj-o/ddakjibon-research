@@ -15,7 +15,7 @@ import json, math, re, sys
 from pathlib import Path
 import numpy as np
 
-sys.path.insert(0, "scripts")
+sys.path.insert(0, "scripts"); sys.path.insert(0, ".")          # scripts/ helpers and the ddakjibon_slm package (repository root)
 RAW = Path("runs/slm/cognition_raw.json"); OUT = Path("data/slm/cognition.json"); N, LN2 = 30000, math.log(2)
 END = re.compile(r"[。.?!」』\n]+"); SMOKE = "--smoke" in sys.argv
 
