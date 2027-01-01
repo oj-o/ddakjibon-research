@@ -1,0 +1,180 @@
+{
+ "method": "paired book bootstrap p (two-sided), Benjamini-Hochberg 1995",
+ "q": 0.05,
+ "B": 20000,
+ "m": 19,
+ "tests": [
+  {
+   "name": "A1 표현: R3 대 R1 (2.1B instruct)",
+   "gap": -0.1031,
+   "verdict": "A 나음",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤에도 유의"
+  },
+  {
+   "name": "A2 바탕: 8B 대 2.1B instruct",
+   "gap": -0.1753,
+   "verdict": "A 나음",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤에도 유의"
+  },
+  {
+   "name": "A2 바탕: 2.1B base 대 instruct",
+   "gap": -0.0085,
+   "verdict": "비김",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤 유의(판정은 비김)"
+  },
+  {
+   "name": "A3/A4 용량: r=64 대 r=16 (8B, 시드 3)",
+   "gap": -0.0172,
+   "verdict": "비김",
+   "screening": false,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤 유의(판정은 비김)"
+  },
+  {
+   "name": "X 용량: r=64 대 r=16 (2.1B base)",
+   "gap": -0.049,
+   "verdict": "A 나음",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤에도 유의"
+  },
+  {
+   "name": "F1 같은 본문 양: R3 대 R1",
+   "gap": -0.0876,
+   "verdict": "A 나음",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤에도 유의"
+  },
+  {
+   "name": "F3 자료 100% 대 50% (8B, 시드 2)",
+   "gap": -0.1284,
+   "verdict": "A 나음",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤에도 유의"
+  },
+  {
+   "name": "F3 자료 100% 대 50% (2.1B, 시드 2)",
+   "gap": -0.1403,
+   "verdict": "A 나음",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤에도 유의"
+  },
+  {
+   "name": "F7 학습률 1e-4 대 2e-4 (8B, 시드 2)",
+   "gap": -0.0248,
+   "verdict": "비김",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤 유의(판정은 비김)"
+  },
+  {
+   "name": "F7 학습률 1e-4 대 2e-4 (2.1B, 시드 1·2)",
+   "gap": -0.011,
+   "verdict": "비김",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤 유의(판정은 비김)"
+  },
+  {
+   "name": "F10 학습률 1e-4 대 2e-4 (8B, 시드 3)",
+   "gap": -0.0199,
+   "verdict": "비김",
+   "screening": false,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤 유의(판정은 비김)"
+  },
+  {
+   "name": "F10 학습률 5e-5 대 1e-4 (8B, 시드 2)",
+   "gap": 0.0102,
+   "verdict": "비김",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤 유의(판정은 비김)"
+  },
+  {
+   "name": "F7 학습률 4e-4 대 2e-4 (8B)",
+   "gap": 0.0756,
+   "verdict": "A 나쁨",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤에도 유의"
+  },
+  {
+   "name": "F7 학습률 4e-4 대 2e-4 (2.1B)",
+   "gap": 0.0351,
+   "verdict": "A 나쁨",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤에도 유의"
+  },
+  {
+   "name": "F8 6회분 대 4회분 (2.1B, 1e-4, 시드 1·2)",
+   "gap": 0.0098,
+   "verdict": "비김",
+   "screening": true,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤 유의(판정은 비김)"
+  },
+  {
+   "name": "F9 바깥 글 1배 (2.1B)",
+   "gap": -0.0084,
+   "verdict": "비김",
+   "screening": true,
+   "p": 0.0366,
+   "p_bh": 0.04091,
+   "after": "보정 뒤 유의(판정은 비김)"
+  },
+  {
+   "name": "F9 바깥 글 3배 (2.1B)",
+   "gap": -0.0111,
+   "verdict": "비김",
+   "screening": true,
+   "p": 0.0804,
+   "p_bh": 0.08487,
+   "after": ""
+  },
+  {
+   "name": "F9 바깥 글 1배 (8B)",
+   "gap": -0.0061,
+   "verdict": "비김",
+   "screening": true,
+   "p": 0.173,
+   "p_bh": 0.173,
+   "after": ""
+  },
+  {
+   "name": "F11 학습률 1e-4 대 2e-4 (겹을 가로질러, 짝 7개)",
+   "gap": -0.0246,
+   "verdict": "1e-4 나음",
+   "screening": false,
+   "p": 5e-05,
+   "p_bh": 6e-05,
+   "after": "보정 뒤에도 유의"
+  }
+ ],
+ "weak": []
+}
