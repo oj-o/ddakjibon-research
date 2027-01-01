@@ -122,5 +122,15 @@
   "eager_forward600_s": 0.05,
   "status": "ok",
   "at": "2026-12-31 21:17:34"
+ },
+ {
+  "mode": "save",
+  "model": "8B",
+  "folder": "runs/slm/merged/8B-hf",
+  "vocab": 129188,
+  "pad_tokens": 0,
+  "tokenizer_same_as_R3": true,
+  "gb": 16.09,
+  "at": "2027-01-01 11:31:21"
  }
 ]

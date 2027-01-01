@@ -503,5 +503,46 @@
   "error": "ValueError: Contrastive Search requires `trust_remote_code=True` in your `generate` call, since it loads https://hf.co/transformers-community/contrastive-search.",
   "at": "2026-12-31 21:14:36",
   "smoke": false
+ },
+ {
+  "mode": "infer",
+  "variant": "greedy, KV 캐시 (추측 디코딩 비교 기준)",
+  "batch": 1,
+  "tok_s": 55.2,
+  "at": "2027-01-01 11:27:40",
+  "smoke": false
+ },
+ {
+  "mode": "infer",
+  "variant": "추측 디코딩 (2.1B 4bit 초안)",
+  "k": 2,
+  "tok_s": 22.5,
+  "acceptance": 0.516,
+  "same_output": false,
+  "peak_gb": 18.25,
+  "at": "2027-01-01 11:27:47",
+  "smoke": false
+ },
+ {
+  "mode": "infer",
+  "variant": "추측 디코딩 (2.1B 4bit 초안)",
+  "k": 4,
+  "tok_s": 20.2,
+  "acceptance": 0.436,
+  "same_output": false,
+  "peak_gb": 18.25,
+  "at": "2027-01-01 11:27:54",
+  "smoke": false
+ },
+ {
+  "mode": "infer",
+  "variant": "추측 디코딩 (2.1B 4bit 초안)",
+  "k": 6,
+  "tok_s": 15.7,
+  "acceptance": 0.307,
+  "same_output": true,
+  "peak_gb": 18.25,
+  "at": "2027-01-01 11:28:02",
+  "smoke": false
  }
 ]

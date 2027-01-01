@@ -1,10 +1,10 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 12-31 21:19 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 01-01 11:29 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 316.3시간 가운데 계산이 돈 시간은 84.1시간(27%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 330.4시간 가운데 계산이 돈 시간은 84.1시간(25%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
 - 실패와 문제는 36건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
@@ -635,6 +635,7 @@
 | 12-31 17:52 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= scripts/slm_compile.py aoti --model 2.1B --device cpu; true  # §40 aoti cpu |
 | 12-31 17:52 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= scripts/slm_compile.py aoti --model 2.1B --device cpu; true  # §40 aoti cpu |
 | 12-31 18:16 | 요청 | 진행 |
+| 12-31 18:20 | 설계 | ⑪ §40·§41: 어댑터를 합친 평범한 Llama로 컴파일 런타임(ONNX Runtime·OpenVINO·llama.cpp) 비교 설계 |
 | 12-31 18:21 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8,ov-fp,ov-int8,ov-int4; true  # §41 2.1B |
 | 12-31 18:24 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8,ov-fp,ov-int8,ov-int4; true  # §41 2.1B |
 | 12-31 18:24 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py gguf --model 2.1B; true  # §41 gguf 2.1B |
@@ -652,9 +653,11 @@
 | 12-31 18:42 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8; true  # §41 2.1B ORT after rope fix |
 | 12-31 18:45 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 2.1B --only ort-fp32,ort-int8; true  # §41 2.1B ORT after rope fix |
 | 12-31 18:45 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 2.1B --only ov-fp,ov-int8,ov-int4; true  # §41 2.1B OpenVINO after patch |
+| 12-31 18:45 | 발견 | ⑪ §41: transformers 4.57이 RoPE 설정(theta 8e6)을 읽지 못해 torch·ORT 기준 행이 잘못됨 → 설정 고치고 다시 잼 |
 | 12-31 18:47 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 2.1B --only ov-fp,ov-int8,ov-int4; true  # §41 2.1B OpenVINO after patch |
 | 12-31 18:47 | 시작 | start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # §41 8B reference after rope fix |
 | 12-31 18:48 | 완료 | done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # §41 8B reference after rope fix |
+| 12-31 19:30 | 판정 | ⑪ §41: 8B OpenVINO 8비트 가중치만 기준 통과(채점 1.83배, 생성 1.71배, BPC −0.0003) → 공개 페이지 전환(150자 74초→38초) |
 | 12-31 20:28 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f3-s1 |
 | 12-31 20:28 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compute.py quant; true  # §35 bench 2 (accelerate installed) |
 | 12-31 20:30 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compute.py quant; true  # §35 bench 2 (accelerate installed) |
@@ -663,6 +666,7 @@
 | 12-31 20:32 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py infer; true  # §39 infer |
 | 12-31 20:32 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py infer; true  # §39 infer |
 | 12-31 20:32 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py decode; true  # §39 decode |
+| 12-31 20:33 | 판정 | ⑪ §35 2차: 8B 4비트 바탕 학습 44% 빠름 → 품질 확인 판 M2-8b-q4-s3(§42); GPU 8·4비트 추론은 느리고 BPC 기준 넘음; 31B 학습 불가 |
 | 12-31 21:14 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py decode; true  # §39 decode |
 | 12-31 21:14 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compile.py check --model 8B --device cuda; true  # §40 check 8B |
 | 12-31 21:15 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compile.py check --model 8B --device cuda; true  # §40 check 8B |
@@ -671,3 +675,31 @@
 | 12-31 21:15 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compile.py aoti --model 8B --device cuda; true  # §40 aoti 8B gpu |
 | 12-31 21:17 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_compile.py aoti --model 8B --device cuda; true  # §40 aoti 8B gpu |
 | 12-31 21:17 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f3-s1 |
+| 12-31 21:20 | 판정 | ⑪ §39: 학습 기법 ±5% 안; 디코딩은 nucleus·typical만 비트·rep8에서 실제 글과 구별 안 됨 → 페이지 기본 nucleus .95 |
+| 12-31 22:10 | 판정 | ⑪ §40 GPU: 합친 8B는 bf16 반올림 차이만, torch.compile·AOTInductor는 GPU에서 이득 없음 |
+| 12-31 22:27 | 요청 | 진행 보고 |
+| 01-01 00:52 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f3-s1 |
+| 01-01 00:52 | 요청 | 연구 보고, 시사점 검토, 연구 보완점 있는지 |
+| 01-01 00:53 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f2-s1 |
+| 01-01 01:00 | 설계 | ⑪ §43 보완 연구 등록: S1 nucleus 판별기, S2 다중 비교 보정, S3 사람 판정 묶음, S4 실제 오류 교정 |
+| 01-01 01:03 | 요청 | 오늘 연구 예상 스케줄 보고, 1시간 간격, 드라이브 일일 연구노트에 타임라인도 기록 |
+| 01-01 01:05 | 설계 | 하루 예상 스케줄(1시간 간격)을 data/schedule/2027-01-01.md에 적고 일일 연구노트에 타임라인 추가 |
+| 01-01 01:32 | 요청 | 신경과학, 인지과학, 행동과학 측면 연구 |
+| 01-01 02:05 | 요청 | 연구윤리 문제없음, 스케줄표 표시 |
+| 01-01 04:05 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f2-s1 |
+| 01-01 04:05 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
+| 01-01 04:38 | 완료 | done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run |
+| 01-01 04:38 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_decode.py report |
+| 01-01 04:38 | 완료 | done: PYTHONPATH=scripts scripts/slm_decode.py report |
+| 01-01 04:38 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f4-s1 |
+| 01-01 07:15 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f4-s1 |
+| 01-01 07:15 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f4-s1 |
+| 01-01 09:08 | 요청 | 사람 실험은 추후 진행가능하게 유지 |
+| 01-01 10:25 | 요청 | 오늘 계획, 시간별 타임라인 |
+| 01-01 10:36 | 요청 | 상세 계획, 드라이브 문서에, 매 일 연구노트와 함께 기록 |
+| 01-01 11:27 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f4-s1 |
+| 01-01 11:27 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_rejudge.py  # after F11 |
+| 01-01 11:27 | 완료 | done: PYTHONPATH=scripts scripts/slm_rejudge.py  # after F11 |
+| 01-01 11:27 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py spec; true  # §39 spec rerun |
+| 01-01 11:28 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py spec; true  # §39 spec rerun |
+| 01-01 11:28 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_select.py M2-8b-q4-s3 |

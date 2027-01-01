@@ -1,5 +1,5 @@
 {
- "made": "12-31 21:19",
+ "made": "01-01 11:29",
  "events": [
   {
    "t": "12-15 21:00",
@@ -3452,6 +3452,12 @@
    "text": "진행"
   },
   {
+   "t": "12-31 18:20",
+   "ts": 1798708800.0,
+   "kind": "설계",
+   "text": "⑪ §40·§41: 어댑터를 합친 평범한 Llama로 컴파일 런타임(ONNX Runtime·OpenVINO·llama.cpp) 비교 설계"
+  },
+  {
    "t": "12-31 18:21",
    "ts": 1798708860.0,
    "kind": "시작",
@@ -3554,6 +3560,12 @@
    "text": "start (try 1): OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES= .venv-ov/bin/python scripts/slm_runtime.py run --model 2.1B --only ov-fp,ov-int8,ov-int4; true  # §41 2.1B OpenVINO after patch"
   },
   {
+   "t": "12-31 18:45",
+   "ts": 1798710300.0,
+   "kind": "발견",
+   "text": "⑪ §41: transformers 4.57이 RoPE 설정(theta 8e6)을 읽지 못해 torch·ORT 기준 행이 잘못됨 → 설정 고치고 다시 잼"
+  },
+  {
    "t": "12-31 18:47",
    "ts": 1798710420.0,
    "kind": "완료",
@@ -3570,6 +3582,12 @@
    "ts": 1798710480.0,
    "kind": "완료",
    "text": "done: OMP_NUM_THREADS=8 HF_HUB_OFFLINE=1 .venv-compile/bin/python scripts/slm_runtime.py run --model 8B --only torch-bf16; true  # §41 8B reference after rope fix"
+  },
+  {
+   "t": "12-31 19:30",
+   "ts": 1798713000.0,
+   "kind": "판정",
+   "text": "⑪ §41: 8B OpenVINO 8비트 가중치만 기준 통과(채점 1.83배, 생성 1.71배, BPC −0.0003) → 공개 페이지 전환(150자 74초→38초)"
   },
   {
    "t": "12-31 20:28",
@@ -3620,6 +3638,12 @@
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py decode; true  # §39 decode"
   },
   {
+   "t": "12-31 20:33",
+   "ts": 1798716780.0,
+   "kind": "판정",
+   "text": "⑪ §35 2차: 8B 4비트 바탕 학습 44% 빠름 → 품질 확인 판 M2-8b-q4-s3(§42); GPU 8·4비트 추론은 느리고 BPC 기준 넘음; 31B 학습 불가"
+  },
+  {
    "t": "12-31 21:14",
    "ts": 1798719240.0,
    "kind": "완료",
@@ -3666,6 +3690,174 @@
    "ts": 1798719420.0,
    "kind": "시작",
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f3-s1"
+  },
+  {
+   "t": "12-31 21:20",
+   "ts": 1798719600.0,
+   "kind": "판정",
+   "text": "⑪ §39: 학습 기법 ±5% 안; 디코딩은 nucleus·typical만 비트·rep8에서 실제 글과 구별 안 됨 → 페이지 기본 nucleus .95"
+  },
+  {
+   "t": "12-31 22:10",
+   "ts": 1798722600.0,
+   "kind": "판정",
+   "text": "⑪ §40 GPU: 합친 8B는 bf16 반올림 차이만, torch.compile·AOTInductor는 GPU에서 이득 없음"
+  },
+  {
+   "t": "12-31 22:27",
+   "ts": 1798723650.697,
+   "kind": "요청",
+   "text": "진행 보고"
+  },
+  {
+   "t": "01-01 00:52",
+   "ts": 1798732320.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f3-s1"
+  },
+  {
+   "t": "01-01 00:52",
+   "ts": 1798732369.748,
+   "kind": "요청",
+   "text": "연구 보고, 시사점 검토, 연구 보완점 있는지"
+  },
+  {
+   "t": "01-01 00:53",
+   "ts": 1798732380.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f2-s1"
+  },
+  {
+   "t": "01-01 01:00",
+   "ts": 1798732800.0,
+   "kind": "설계",
+   "text": "⑪ §43 보완 연구 등록: S1 nucleus 판별기, S2 다중 비교 보정, S3 사람 판정 묶음, S4 실제 오류 교정"
+  },
+  {
+   "t": "01-01 01:03",
+   "ts": 1798733033.922,
+   "kind": "요청",
+   "text": "오늘 연구 예상 스케줄 보고, 1시간 간격, 드라이브 일일 연구노트에 타임라인도 기록"
+  },
+  {
+   "t": "01-01 01:05",
+   "ts": 1798733100.0,
+   "kind": "설계",
+   "text": "하루 예상 스케줄(1시간 간격)을 data/schedule/2027-01-01.md에 적고 일일 연구노트에 타임라인 추가"
+  },
+  {
+   "t": "01-01 01:32",
+   "ts": 1798734751.588,
+   "kind": "요청",
+   "text": "신경과학, 인지과학, 행동과학 측면 연구"
+  },
+  {
+   "t": "01-01 02:05",
+   "ts": 1798736728.407,
+   "kind": "요청",
+   "text": "연구윤리 문제없음, 스케줄표 표시"
+  },
+  {
+   "t": "01-01 04:05",
+   "ts": 1798743900.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f2-s1"
+  },
+  {
+   "t": "01-01 04:05",
+   "ts": 1798743900.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run"
+  },
+  {
+   "t": "01-01 04:38",
+   "ts": 1798745880.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_decode.py run"
+  },
+  {
+   "t": "01-01 04:38",
+   "ts": 1798745880.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_decode.py report"
+  },
+  {
+   "t": "01-01 04:38",
+   "ts": 1798745880.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_decode.py report"
+  },
+  {
+   "t": "01-01 04:38",
+   "ts": 1798745880.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f4-s1"
+  },
+  {
+   "t": "01-01 07:15",
+   "ts": 1798755300.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-f4-s1"
+  },
+  {
+   "t": "01-01 07:15",
+   "ts": 1798755300.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f4-s1"
+  },
+  {
+   "t": "01-01 09:08",
+   "ts": 1798762104.295,
+   "kind": "요청",
+   "text": "사람 실험은 추후 진행가능하게 유지"
+  },
+  {
+   "t": "01-01 10:25",
+   "ts": 1798766739.158,
+   "kind": "요청",
+   "text": "오늘 계획, 시간별 타임라인"
+  },
+  {
+   "t": "01-01 10:36",
+   "ts": 1798767389.568,
+   "kind": "요청",
+   "text": "상세 계획, 드라이브 문서에, 매 일 연구노트와 함께 기록"
+  },
+  {
+   "t": "01-01 11:27",
+   "ts": 1798770420.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F11-8b-lr1e4-f4-s1"
+  },
+  {
+   "t": "01-01 11:27",
+   "ts": 1798770420.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_rejudge.py  # after F11"
+  },
+  {
+   "t": "01-01 11:27",
+   "ts": 1798770420.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_rejudge.py  # after F11"
+  },
+  {
+   "t": "01-01 11:27",
+   "ts": 1798770420.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py spec; true  # §39 spec rerun"
+  },
+  {
+   "t": "01-01 11:28",
+   "ts": 1798770480.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_efficiency.py spec; true  # §39 spec rerun"
+  },
+  {
+   "t": "01-01 11:28",
+   "ts": 1798770480.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_select.py M2-8b-q4-s3"
   }
  ],
  "stages": [
@@ -4347,8 +4539,8 @@
    "why": ""
   }
  ],
- "busy_share": 0.266,
- "span_hours": 316.3,
+ "busy_share": 0.254,
+ "span_hours": 330.4,
  "busy_hours": 84.1,
  "failures": 36,
  "plan": [
@@ -4396,6 +4588,7 @@
   }
  ],
  "requests_per_day": {
+  "01-01": 7,
   "12-15": 10,
   "12-16": 5,
   "12-17": 8,
@@ -4411,7 +4604,7 @@
   "12-28": 3,
   "12-29": 7,
   "12-30": 4,
-  "12-31": 13
+  "12-31": 14
  },
  "work": [
   [
@@ -4463,6 +4656,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798719547.7509222,
+ "now": 1798770572.1316118,
  "running": []
 }

@@ -188,3 +188,12 @@
   - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_compile.py aoti --model 2.1B --device cuda 
   - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_compile.py aoti --model 8B --device cuda 
 - 바뀐 파일: 5개
+
+## 2027-01-01 11:31
+
+- 실행 중: `scripts/slm_select.py M2-8b-q4-s3 `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F11-8b-lr1e4-f4-s1 
+  - ok PYTHONPATH=scripts scripts/slm_rejudge.py 
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_efficiency.py spec 
+- 바뀐 파일: 8개
