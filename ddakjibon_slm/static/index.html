@@ -4,87 +4,290 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>딱지본 SLM</title>
+<meta name="description" content="1910~30년대 딱지본 소설 303권으로 적응시킨 한국어 언어모델: 이야기 잇기, 낯선 글자 찾기, 빈칸 후보 비교, 대목 비교, 옛 한글 변환">
 <style>
-:root{--bg:#fbfaf7;--fg:#1f1d1a;--muted:#6b665e;--line:#e2ddd3;--panel:#fff;--accent:#7a3e1d;--s1:#fbeee2;--s2:#f5d3b5;--s3:#eaa877;--s4:#d0703c;--s5:#9c4316}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--fg:#ece8e1;--muted:#a59f95;--line:#3a3732;--panel:#24221f;--accent:#e9a46f;--s1:#3a2a1f;--s2:#5a3820;--s3:#86501f;--s4:#b8692a;--s5:#e9944a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:24px 18px 60px}
-h1{font-size:26px;margin:0 0 4px;font-weight:600}.lede{color:var(--muted);margin:0 0 18px}
-.status{font-size:14px;color:var(--muted);margin-bottom:16px}.status b{color:var(--fg)}
-nav{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
-nav button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;font:inherit;color:var(--muted);cursor:pointer}
-nav button[aria-selected=true]{color:var(--fg);border-color:var(--accent);font-weight:600}
-textarea{width:100%;min-height:170px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:17px/1.8 "Noto Serif KR","Noto Serif CJK KR","HCR Batang","함초롬바탕",serif}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
-button.go{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;font:inherit;cursor:pointer}button.go:disabled{opacity:.5;cursor:wait}
-.out{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;min-height:60px;font:17px/1.9 "Noto Serif KR","Noto Serif CJK KR","HCR Batang","함초롬바탕",serif}
-.note{font-size:14px;color:var(--muted)}.err{color:#b3261e}
-.heat span{border-radius:3px;padding:1px 0}.l1{background:var(--s1)}.l2{background:var(--s2)}.l3{background:var(--s3)}.l4{background:var(--s4);color:#fff}.l5{background:var(--s5);color:#fff}
-.legend{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--muted);margin:8px 0}.legend i{display:inline-block;width:26px;height:14px;border-radius:3px}
-table{border-collapse:collapse;font-size:15px;margin-top:10px}td,th{border-bottom:1px solid var(--line);padding:4px 10px;text-align:left}
-section[hidden]{display:none}
+:root{--bg:#f7f5f0;--fg:#1f1d1a;--muted:#6b665e;--line:#e2ddd3;--panel:#fff;--soft:#f0ece4;--accent:#7a3e1d;
+ --t1:#b45309;--t1b:#fdf0dc;--t2:#be3455;--t2b:#fbe4ea;--t3:#0f766e;--t3b:#dcf2ef;--t4:#4f46b8;--t4b:#e7e6fb;--t5:#57534e;--t5b:#ece9e4;
+ --s1:#fbeee2;--s2:#f5d3b5;--s3:#eaa877;--s4:#d0703c;--s5:#9c4316}
+@media (prefers-color-scheme:dark){:root{--bg:#191816;--fg:#ece8e1;--muted:#a59f95;--line:#3a3732;--panel:#22201d;--soft:#2a2824;--accent:#e9a46f;
+ --t1:#f0b45e;--t1b:#3a2c17;--t2:#f08aa2;--t2b:#3b1f27;--t3:#5fcdbf;--t3b:#173330;--t4:#a9a4f5;--t4b:#25233f;--t5:#c9c3b9;--t5b:#302e2a;
+ --s1:#3a2a1f;--s2:#5a3820;--s3:#86501f;--s4:#b8692a;--s5:#e9944a}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 "Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+a{color:var(--accent)}
+.serif{font-family:"Noto Serif KR","Noto Serif CJK KR","HCR Batang","함초롬바탕",serif}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}header .sub{color:var(--muted);font-size:13px}
+header .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:999px;padding:3px 11px;font:13px/1.6 inherit;text-decoration:none;cursor:pointer}
+.pill:hover{border-color:var(--accent)}
+.dot{width:8px;height:8px;border-radius:50%;background:#aaa;display:inline-block}.dot.ok{background:#2e9b5b}.dot.wait{background:#d4a017}.dot.bad{background:#c43c3c}
+.layout{display:grid;grid-template-columns:minmax(330px,38%) 1fr;gap:0;height:calc(100vh - 53px)}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+.rtabs{display:flex;gap:4px;padding:10px 14px 0;flex-wrap:wrap}
+.rtabs button{border:0;background:none;padding:5px 10px;border-radius:7px;font:13px/1.5 inherit;color:var(--muted);cursor:pointer}
+.rtabs button[aria-selected=true]{background:var(--panel);color:var(--fg);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.rpanes{flex:1;overflow:auto;padding:8px 16px 14px;min-height:0}
+.rpane h2{font-size:15px;margin:10px 0 6px}.rpane p,.rpane li{font-size:13.5px;margin:4px 0}.rpane ul,.rpane ol{padding-left:18px;margin:4px 0}
+.rpane[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 10px}.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--muted)}
+.steps{list-style:none;padding:0!important;margin:6px 0;border-left:2px solid var(--line)}
+.steps li{position:relative;padding:2px 0 6px 14px}.steps li::before{content:"";position:absolute;left:-6px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--accent)}
+.steps li.next::before{border-style:dashed;border-color:var(--muted)}.steps time{font-size:12px;color:var(--muted);margin-right:6px;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}th{font-weight:600;color:var(--muted)}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+main{display:flex;flex-direction:column;min-height:0;padding:12px 18px 12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tool{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:10px;padding:7px 13px;font:600 14px/1.3 inherit;cursor:pointer;color:var(--c);background:var(--b)}
+.tool .ic{font-size:15px;line-height:1}.tool[aria-selected=true]{border-color:var(--c);box-shadow:0 1px 0 var(--c)}
+.tool:hover{filter:brightness(.97)}
+.panel{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-top:3px solid var(--c)}
+.panel[hidden]{display:none}
+.hint{font-size:13px;color:var(--muted);margin:0 0 8px}
+textarea,input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg);font:16px/1.75 "Noto Serif KR","Noto Serif CJK KR","HCR Batang","함초롬바탕",serif}
+textarea{flex:0 0 auto;height:22vh;min-height:90px;resize:vertical}
+input[type=text]{font-size:15px;padding:7px 10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.row label{font-size:13px;color:var(--muted)}
+.go{background:var(--c);color:#fff;border:0;border-radius:9px;padding:7px 16px;font:600 14px/1.4 inherit;cursor:pointer}.go:disabled{opacity:.5;cursor:wait}
+.ghost{background:none;border:1px solid var(--line);color:var(--fg);border-radius:9px;padding:6px 12px;font:13px/1.4 inherit;cursor:pointer}
+.ex{font-size:12.5px;color:var(--c);background:var(--b);border:0;border-radius:7px;padding:4px 9px;cursor:pointer}
+.out{flex:1;min-height:80px;overflow:auto;white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:16px/1.85 "Noto Serif KR","Noto Serif CJK KR","HCR Batang","함초롬바탕",serif}
+.out table{font-family:"Noto Sans KR","Noto Sans CJK KR",sans-serif;white-space:normal}
+.foot{font-size:12px;color:var(--muted);margin:6px 0 0}
+.t{font-size:12px;color:var(--muted)}.err{color:#c43c3c}
+.heat span{border-radius:3px}.l1{background:var(--s1)}.l2{background:var(--s2)}.l3{background:var(--s3)}.l4{background:var(--s4);color:#fff}.l5{background:var(--s5);color:#fff}
+.legend{display:inline-flex;gap:3px;align-items:center;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:18px;height:11px;border-radius:3px}
+.bar{height:8px;border-radius:4px;background:var(--c);opacity:.75}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);max-width:720px;width:92vw;padding:16px 20px}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;overflow-x:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+dialog h2{font-size:17px;margin:0 0 8px}dialog h3{font-size:14px;margin:14px 0 4px}dialog p,dialog li{font-size:13.5px}
+#p-cont{--c:var(--t1);--b:var(--t1b)}#p-surp{--c:var(--t2);--b:var(--t2b)}#p-choose{--c:var(--t3);--b:var(--t3b)}#p-cmp{--c:var(--t4);--b:var(--t4b)}#p-conv{--c:var(--t5);--b:var(--t5b)}
+@media (max-width:900px){
+ .layout{display:flex;flex-direction:column;height:auto}
+ main{order:1;padding:12px}aside{order:2;border-right:0;border-top:1px solid var(--line)}
+ .rtabs{display:none}.rpanes{overflow:visible}.rpane[hidden]{display:block}
+ .rpane{border-bottom:1px solid var(--line);padding-bottom:8px}
+ .out{min-height:140px;max-height:60vh}textarea{height:150px}
+ header .links{margin-left:0}
+}
 </style>
 </head>
-<body><div class="wrap">
-<h1>딱지본 SLM</h1>
-<p class="lede">1910~30년대 딱지본 소설 303권으로 적응시킨 한국어 언어모델입니다. 연구용이며, 결과는 기계 지표로만 검증했습니다. 넣은 글은 저장하지 않습니다.</p>
-<div class="status" id="status">모델 상태 확인 중…</div>
-<nav role="tablist">
- <button role="tab" aria-selected="true" data-t="cont">이야기 잇기</button>
- <button role="tab" aria-selected="false" data-t="surp">낯선 글자 찾기</button>
- <button role="tab" aria-selected="false" data-t="conv">옛 한글 변환</button>
-</nav>
+<body>
+<header>
+ <h1>딱지본 SLM</h1>
+ <span class="sub">1910~30년대 딱지본 소설 303권으로 적응시킨 한국어 언어모델 · 연구용</span>
+ <span class="pill" id="status" title="모델 상태"><span class="dot wait" id="sdot"></span><span id="stext">확인 중</span></span>
+ <nav class="links">
+  <a class="pill" href="https://oj-o.github.io/ddakjibon-research/easy.html" target="_blank" rel="noopener">쉬운 설명</a>
+  <button class="pill" id="api-open" type="button">API</button>
+  <a class="pill" href="https://github.com/oj-o/ddakjibon-research" target="_blank" rel="noopener">GitHub</a>
+  <a class="pill" href="https://github.com/oj-o/ddakjibon-research/blob/research/TERMS.md" target="_blank" rel="noopener">라이선스</a>
+ </nav>
+</header>
 
-<section id="cont">
- <p class="note">딱지본 문체의 대목을 넣으면 뒤를 이어 씁니다. 옛 한글은 표준 옛한글 자모(예: ᄒᆞ)나 한양 PUA 글자 어느 쪽으로 넣어도 됩니다.</p>
- <textarea id="cont-in" placeholder="예: 화셜 대명 셩화 년간에 한 재상이 잇스니 …"></textarea>
- <div class="row"><label>길이 <input id="cont-n" type="number" min="20" max="600" value="200" style="width:5em"> 자</label>
-  <label><input id="cont-greedy" type="checkbox"> 고정 생성(탐욕 + 반복 억제, 매번 같음)</label>
-  <button class="go" id="cont-go">이어 쓰기</button><span class="note" id="cont-t"></span></div>
- <div class="out" id="cont-out"></div>
- <p class="note">기본은 nucleus 표본 생성(top-p 0.95)이라 매번 다르게 나옵니다. 아홉 가지 방식 가운데 글자당 비트와 반복 비율이 실제 다음 글에 가장 가까웠습니다(§39). 다만 글자 n-gram 판별기로는 아직 가려집니다(AUC 0.85, 0.5면 구별 불가; §43 S1). 모델이 지은 글이니 원문 대용으로 쓰지 마세요.</p>
-</section>
+<div class="layout">
+<aside aria-label="연구 안내">
+ <div class="rtabs" role="tablist">
+  <button role="tab" aria-selected="true" data-r="r-about">개요</button>
+  <button role="tab" aria-selected="false" data-r="r-process">과정</button>
+  <button role="tab" aria-selected="false" data-r="r-method">방법론</button>
+  <button role="tab" aria-selected="false" data-r="r-result">결과</button>
+  <button role="tab" aria-selected="false" data-r="r-use">쓰임·한계</button>
+ </div>
+ <div class="rpanes">
+  <section class="rpane" id="r-about">
+   <h2>연구 개요</h2>
+   <p>딱지본은 1910~30년대에 값싸게 찍어 팔던 한국 대중소설입니다. 이 연구는 딱지본 303권(약 1,670만 자)으로 한국어 언어모델을 적응시켜, 작은 모델이 옛 표기와 장르 문체를 얼마나 익히고 연구에 어디까지 쓸 수 있는지를 검토합니다.</p>
+   <div class="stats">
+    <div class="stat"><b>5.16 → 3.38</b><span>글자당 비트, 적응 전→후 (낮을수록 잘 예측)</span></div>
+    <div class="stat"><b>0.46 → 0.89</b><span>옛 표기 고르기 정답률</span></div>
+    <div class="stat"><b>929개</b><span>새 토큰: 옛 한글 626자 + 음절 303자</span></div>
+    <div class="stat"><b>0 / 600</b><span>학습 글을 55자 그대로 뽑아낸 곳</span></div>
+   </div>
+   <p><b>모델:</b> Kanana 1.5 8B Instruct + LoRA(r=16, 모든 선형층) + 새 토큰. 학습률 1e-4, 시드 3개 중 가운데 판을 배포했습니다(01-01).</p>
+   <p><b>성격:</b> 가능성 검토입니다. 모든 판정은 기계 지표로 냈고, 사람 정답으로 검증하는 일은 후속 과제입니다.</p>
+  </section>
+  <section class="rpane" id="r-process" hidden>
+   <h2>연구 과정</h2>
+   <ol class="steps">
+    <li><time>12-15</time>자료 정리: 303권, 본문의 10.4%가 PUA 옛 한글</li>
+    <li><time>12-24</time>SLM 설계: 표기·바탕 모델·용량·시드를 미리 정한 규칙으로 고름</li>
+    <li><time>12-25</time>옛 한글을 새 토큰으로(0.10비트 나음), 8B가 2.1B보다 0.16비트 나음</li>
+    <li><time>12-26~29</time>성능 평가 E1~E8: 표기 고르기, 오류 찾기, 생성, 암기</li>
+    <li><time>12-30~31</time>판정 규칙을 선행연구로 다시 점검, 생성 방식 9가지 비교, 웹 공개(CPU 8비트)</li>
+    <li><time>01-01</time>학습률 판정 → 배포 모델 교체, 읽기 지표(§44), 암기·이름 빈칸 감사</li>
+    <li class="next"><time>01-02~05</time>시드 퍼짐, 학습량 절반, 주의층 LoRA, 학습 길이, 시드 재확인</li>
+    <li class="next"><time>이후</time>사람 정답·읽기 실험(보류 중), 자료 확충</li>
+   </ol>
+  </section>
+  <section class="rpane" id="r-method" hidden>
+   <h2>방법론</h2>
+   <ul>
+    <li><b>평가 단위는 책:</b> 시험 책 63권을 학습에서 빼고, 다섯 겹 교차로 묶음을 바꿔 봅니다. 시드보다 책 묶음이 20배 더 크게 흔듭니다.</li>
+    <li><b>판정 규칙을 먼저:</b> 차이 ≥ 0.02비트, 책 단위 부트스트랩 구간이 0을 지나지 않음, 시드 짝이 모두 같은 방향. 셋을 다 만족해야 '나음'입니다.</li>
+    <li><b>다중 비교:</b> 판정 19개를 거짓 발견률(BH)로 보정해 확인했습니다.</li>
+    <li><b>지표:</b> 글자당 비트(BPC), 옛 표기 고르기, 인공 오류 찾기(AUC), 판별기 AUC, 놀람 분산.</li>
+    <li><b>선행연구의 방법을 따름:</b> LoRA(Hu et al. 2021), 암기 추출(Carlini et al. 2023), 이름 빈칸 감사(Chang et al. 2023), 반복 학습(Muennighoff et al. 2023), 정보 밀도(UID).</li>
+    <li><b>선행연구 없음 → 독자 연구:</b> 딱지본을 대상으로 한 언어모델 연구는 찾지 못했습니다.</li>
+   </ul>
+  </section>
+  <section class="rpane" id="r-result" hidden>
+   <h2>주요 결과 (시험 책 63권)</h2>
+   <table>
+    <tr><th>시험</th><th>적응 전</th><th>SLM</th></tr>
+    <tr><td>글자당 비트</td><td class="n">5.157</td><td class="n">3.381</td></tr>
+    <tr><td>옛 표기 고르기</td><td class="n">0.46</td><td class="n">0.885</td></tr>
+    <tr><td>혼동 짝 오류 고르기</td><td class="n">0.90</td><td class="n">0.970</td></tr>
+    <tr><td>오류 찾기 AUC (3-gram 0.932)</td><td class="n">0.890</td><td class="n">0.944</td></tr>
+    <tr><td>이름 빈칸: 학습 책 / 시험 책</td><td class="n">0.28 / 0.29</td><td class="n">0.74 / 0.43</td></tr>
+   </table>
+   <h2>시사점</h2>
+   <ol>
+    <li>자료를 늘리는 것이 모델을 키우는 것만큼 효과가 큽니다.</li>
+    <li>옛 한글 표기 처리가 성능을 가릅니다.</li>
+    <li>판독을 대신하지는 못하고, 전사·검수의 후보를 좁히는 데 씁니다.</li>
+    <li>글을 그대로 뽑아낼 수는 없지만 학습 책의 인물 이름은 익혔습니다. 그래서 가중치는 공개하지 않습니다.</li>
+   </ol>
+  </section>
+  <section class="rpane" id="r-use" hidden>
+   <h2>쓰임</h2>
+   <ul>
+    <li><b>전사 검수:</b> 낯선 글자로 오류 후보를 좁힙니다.</li>
+    <li><b>표기·읽기 고르기:</b> 빈칸에 후보를 넣어 어느 표기·어구가 딱지본다운지 비교합니다.</li>
+    <li><b>이본·대목 비교:</b> 여러 대목의 글자당 비트로 정형성·전형성을 견줍니다.</li>
+    <li><b>교육·전시:</b> 딱지본 문체로 이어 쓰기, 옛 한글 변환.</li>
+   </ul>
+   <h2>한계와 이용 조건</h2>
+   <ul>
+    <li>연구용입니다. 생성 글은 원문이 아니며, 판별기로 구별됩니다(AUC 0.85).</li>
+    <li>넣은 글은 저장하지 않습니다. 모델 파일은 공개하지 않고 이 화면과 API로만 씁니다.</li>
+    <li><b>이용 비용 없음:</b> 연구 서버의 CPU에서 모델을 직접 돌리며, 외부 유료 API를 부르지 않습니다. 쓰는 사람에게 요금·크레딧이 들지 않습니다. 한 사람이 10분에 20번까지 쓸 수 있습니다.</li>
+    <li>코드는 Apache-2.0, 문서는 CC BY 4.0입니다. 생성 결과를 인용할 때는 모델이 만든 글임을 밝혀 주세요. 학습 말뭉치는 배포하지 않습니다.</li>
+   </ul>
+  </section>
+ </div>
+</aside>
 
-<section id="surp" hidden>
- <p class="note">글자마다 모델이 얼마나 놀랐는지(비트)를 색으로 보여 줍니다. 진할수록 낯선 글자이고, 전사 오류이거나 드문 표기일 수 있습니다. 최대 4,000자.</p>
- <textarea id="surp-in" placeholder="검토할 대목을 붙여 넣으세요"></textarea>
- <div class="row"><button class="go" id="surp-go">점수 매기기</button><span class="note" id="surp-t"></span></div>
- <div class="legend">낮음 <i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i> 높음 <span id="surp-scale"></span></div>
- <div class="out heat" id="surp-out"></div>
- <div id="surp-top"></div>
- <p class="note">참고: 인공 오류 시험에서 이 모델의 오류 찾기(AUC 0.943)는 값싼 글자 3-gram보다 0.011 높은 데 그쳤습니다. 후보를 좁히는 보조 도구로 쓰고, 판단은 원본 대조로 하세요.</p>
-</section>
+<main>
+ <div class="tools" role="tablist" aria-label="기능">
+  <button class="tool" role="tab" aria-selected="true" data-p="p-cont" style="--c:var(--t1);--b:var(--t1b)"><span class="ic">✎</span>잇기</button>
+  <button class="tool" role="tab" aria-selected="false" data-p="p-surp" style="--c:var(--t2);--b:var(--t2b)"><span class="ic">◉</span>낯선 글자</button>
+  <button class="tool" role="tab" aria-selected="false" data-p="p-choose" style="--c:var(--t3);--b:var(--t3b)"><span class="ic">▢</span>빈칸</button>
+  <button class="tool" role="tab" aria-selected="false" data-p="p-cmp" style="--c:var(--t4);--b:var(--t4b)"><span class="ic">≡</span>비교</button>
+  <button class="tool" role="tab" aria-selected="false" data-p="p-conv" style="--c:var(--t5);--b:var(--t5b)"><span class="ic">⇄</span>변환</button>
+ </div>
 
-<section id="conv" hidden>
- <p class="note">한양 PUA 옛 한글(글꼴이 없으면 □로 보임) ↔ 표준 옛한글 자모. 모델 없이도 됩니다.</p>
- <textarea id="conv-in" placeholder="변환할 글"></textarea>
- <div class="row"><button class="go" id="conv-jamo">PUA → 표준 자모</button><button class="go" id="conv-pua">표준 자모 → PUA</button></div>
- <div class="out" id="conv-out"></div>
-</section>
+ <section class="panel" id="p-cont">
+  <p class="hint">대목을 넣으면 딱지본 문체로 이어 씁니다.</p>
+  <textarea id="cont-in" placeholder="화셜 대명 셩화 년간에 한 재상이 잇스니 …"></textarea>
+  <div class="row"><label>길이 <input id="cont-n" type="number" min="20" max="600" value="120" style="width:4.5em"> 자</label>
+   <label><input id="cont-greedy" type="checkbox"> 고정</label>
+   <button class="ex" data-ex="cont">예시</button><span style="flex:1"></span>
+   <button class="go" id="cont-go">이어 쓰기</button></div>
+  <div class="out" id="cont-out"></div>
+  <p class="foot">기본은 매번 다른 표본 생성(top-p 0.95), '고정'은 늘 같은 글. 모델이 지은 글이니 원문 대용으로 쓰지 마세요. <span class="t" id="cont-t"></span></p>
+ </section>
+
+ <section class="panel" id="p-surp" hidden>
+  <p class="hint">글자마다 모델이 놀란 정도를 칠합니다. 진할수록 낯선 글자(전사 오류나 드문 표기 후보)입니다. 최대 4,000자.</p>
+  <textarea id="surp-in" placeholder="검토할 대목을 붙여 넣으세요"></textarea>
+  <div class="row"><span class="legend">낮음 <i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i> 높음</span>
+   <button class="ex" data-ex="surp">예시</button><span style="flex:1"></span>
+   <button class="ghost" id="surp-csv" disabled>CSV</button><button class="go" id="surp-go">점수</button></div>
+  <div class="out heat" id="surp-out"></div>
+  <p class="foot">오류 찾기 AUC 0.944로 글자 3-gram(0.932)보다 조금 나은 정도입니다. 후보를 좁히는 데 쓰고 판단은 원본 대조로 하세요. <span class="t" id="surp-t"></span></p>
+ </section>
+
+ <section class="panel" id="p-choose" hidden>
+  <p class="hint">본문의 한 곳을 <b>[]</b>로 비우고 후보를 넣으면, 어느 후보가 가장 딱지본답게 읽히는지 순서를 매깁니다. 표기 고르기, 판독이 갈리는 글자, 인물 이름, 이본의 어구 비교에 씁니다.</p>
+  <textarea id="ch-in" placeholder="소져 [] 시비를 불너 왈 …"></textarea>
+  <div class="row" style="flex-wrap:nowrap"><input type="text" id="ch-c" placeholder="후보를 쉼표로 (최대 6개): ᄒᆞ고, 하고"></div>
+  <div class="row"><button class="ex" data-ex="choose">예시</button><span style="flex:1"></span><button class="ghost" id="ch-csv" disabled>CSV</button><button class="go" id="ch-go">비교</button></div>
+  <div class="out" id="ch-out"></div>
+  <p class="foot">빈칸 앞뒤 150자를 넣어 후보마다 전체 비트를 잽니다. 차이가 1비트면 두 배, 3비트면 8배 그럴듯하다는 뜻입니다. 학습 책의 인물 이름은 모델이 익혔으므로(§37 G2b) 그 책의 판단에는 쓰지 마세요. <span class="t" id="ch-t"></span></p>
+ </section>
+
+ <section class="panel" id="p-cmp" hidden>
+  <p class="hint">대목을 한 줄에 하나씩(최대 6줄, 줄마다 300자) 넣으면 글자당 비트를 견줍니다. 낮을수록 딱지본에 흔한 글, 높을수록 드문 글입니다.</p>
+  <textarea id="cmp-in" placeholder="한 줄에 한 대목"></textarea>
+  <div class="row"><button class="ex" data-ex="cmp">예시</button><span style="flex:1"></span><button class="ghost" id="cmp-csv" disabled>CSV</button><button class="go" id="cmp-go">비교</button></div>
+  <div class="out" id="cmp-out"></div>
+  <p class="foot">같은 길이끼리 견주세요(짧은 글은 앞부분의 문맥이 적어 높게 나옵니다). 반복 구절이 많은 책일수록 낮게 나옵니다(§37 G1). <span class="t" id="cmp-t"></span></p>
+ </section>
+
+ <section class="panel" id="p-conv" hidden>
+  <p class="hint">한양 PUA 옛 한글(글꼴이 없으면 □) ↔ 표준 옛한글 자모. 모델 없이 됩니다.</p>
+  <textarea id="conv-in" placeholder="변환할 글"></textarea>
+  <div class="row"><span style="flex:1"></span><button class="go" id="conv-jamo">PUA → 자모</button><button class="go" id="conv-pua">자모 → PUA</button></div>
+  <div class="out" id="conv-out"></div>
+ </section>
+</main>
 </div>
+
+<dialog id="api">
+ <h2>API: 연구자용</h2>
+ <p>이 화면의 기능은 모두 <code>POST /api</code>(JSON)로 부를 수 있습니다. 모델 상태는 <code>GET /status</code>입니다. 한 사람이 10분에 모델 요청 20번까지 보낼 수 있고, 요청은 한 번에 하나씩 처리합니다.</p>
+ <h3>낯선 글자 (글자별 비트)</h3>
+ <pre id="api1"></pre>
+ <h3>빈칸 후보 비교</h3>
+ <pre id="api2"></pre>
+ <h3>대목 비교 (글자당 비트)</h3>
+ <pre id="api3"></pre>
+ <h3>Python</h3>
+ <pre id="api4"></pre>
+ <p>이어 쓰기는 <code>{"task":"continue","text":…,"chars":120,"greedy":false}</code>, 변환은 <code>{"task":"convert","text":…}</code>입니다. 결과를 논문에 쓸 때는 모델 판(상태의 model)과 날짜를 함께 적어 주세요. 평가 방법과 판정 기록은 <a href="https://github.com/oj-o/ddakjibon-research/blob/research/EXPERIMENT_SLM.md" target="_blank" rel="noopener">EXPERIMENT_SLM.md</a>에 있습니다.</p>
+ <div class="row"><span style="flex:1"></span><button class="ghost" onclick="this.closest('dialog').close()">닫기</button></div>
+</dialog>
+
 <script>
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==b.dataset.t)});
+const tabs=(sel,attr)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>{document.querySelectorAll(sel).forEach(x=>{x.setAttribute("aria-selected",x===b);$(x.dataset[attr]).hidden=x!==b})});
+tabs(".rtabs button","r");tabs(".tools .tool","p");
 async function api(body){const r=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+let LIM={cands:6,side:150,texts:6,chars:300};
 async function status(){try{const j=await (await fetch("/status")).json();
- if(j.ready&&j.info.max_chars){$("cont-n").max=j.info.max_chars;if(+$("cont-n").value>j.info.max_chars)$("cont-n").value=Math.min(100,j.info.max_chars)}
- $("status").innerHTML=j.ready?`모델 <b>${esc(j.info.model)}</b> 준비됨 (${esc(j.info.device)}${j.info.device.startsWith("cpu")?", CPU라서 이야기 잇기는 40초 안팎 걸립니다":""}${j.info.max_chars?", 최대 "+j.info.max_chars+"자":""})`:(j.error?`<span class="err">${esc(j.error)}</span>`:"모델을 올리는 중입니다 (처음에는 몇 분 걸립니다)…");
- if(!j.ready&&!j.error)setTimeout(status,5000)}catch(e){$("status").textContent="서버에 연결할 수 없습니다"}}
+ if(j.ready){const i=j.info;if(i.limits)LIM=i.limits;if(i.max_chars){$("cont-n").max=i.max_chars;if(+$("cont-n").value>i.max_chars)$("cont-n").value=i.max_chars}
+  $("sdot").className="dot ok";$("stext").textContent=(i.device||"").startsWith("cpu")?"준비됨 · CPU":"준비됨";$("status").title=`${i.model} · ${i.device}${i.max_chars?" · 잇기 최대 "+i.max_chars+"자":""}`}
+ else if(j.error){$("sdot").className="dot bad";$("stext").textContent="변환만 가능";$("status").title=j.error}
+ else{$("stext").textContent="모델 올리는 중";setTimeout(status,5000)}}catch(e){$("sdot").className="dot bad";$("stext").textContent="연결 안 됨"}}
 status();
-function busy(btn,on){btn.disabled=on}
-$("cont-go").onclick=async()=>{const b=$("cont-go");busy(b,1);$("cont-out").textContent="생성 중…";
- try{const j=await api({task:"continue",text:$("cont-in").value,chars:+$("cont-n").value,greedy:$("cont-greedy").checked});$("cont-out").textContent=j.text;$("cont-t").textContent=j.seconds+"초"}
- catch(e){$("cont-out").innerHTML=`<span class="err">${esc(e.message)}</span>`}busy(b,0)};
-$("surp-go").onclick=async()=>{const b=$("surp-go");busy(b,1);$("surp-out").textContent="계산 중…";$("surp-top").innerHTML="";
- try{const j=await api({task:"surprisal",text:$("surp-in").value});const cut=[2,4,7,10];
-  const lv=x=>x<cut[0]?1:x<cut[1]?2:x<cut[2]?3:x<cut[3]?4:5;const box=$("surp-out");box.innerHTML="";
-  j.chars.forEach((c,i)=>{const s=document.createElement("span");s.className="l"+lv(j.bits[i]);s.title=j.bits[i]+" 비트";s.textContent=c;box.appendChild(s)});
-  $("surp-scale").textContent="(경계: 2·4·7·10비트, 평균 "+j.bpc+" 비트/글자)";$("surp-t").textContent=j.seconds+"초";
-  const idx=j.bits.map((b,i)=>[b,i]).filter(x=>j.chars[x[1]].trim()).sort((a,b)=>b[0]-a[0]).slice(0,10);
-  $("surp-top").innerHTML="<table><tr><th>순위</th><th>글자</th><th>앞뒤</th><th>비트</th></tr>"+idx.map(([b,i],k)=>`<tr><td>${k+1}</td><td>${esc(j.chars[i])}</td><td>${esc(j.chars.slice(Math.max(0,i-6),i).join(""))}<b>${esc(j.chars[i])}</b>${esc(j.chars.slice(i+1,i+7).join(""))}</td><td>${b}</td></tr>`).join("")+"</table>"}
- catch(e){$("surp-out").innerHTML=`<span class="err">${esc(e.message)}</span>`}busy(b,0)};
+function run(btn,out,tl,fn){return async()=>{btn.disabled=true;out.textContent="계산 중…";if(tl)tl.textContent="";const t=performance.now();
+ try{await fn();if(tl)tl.textContent=((performance.now()-t)/1000).toFixed(1)+"초"}catch(e){out.innerHTML=`<span class="err">${esc(e.message)}</span>`}btn.disabled=false}}
+function csv(name,rows){const k=Object.keys(rows[0]);const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+ const b=new Blob(["\ufeff"+[k.join(","),...rows.map(r=>k.map(x=>q(r[x])).join(","))].join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click()}
+const EX={cont:"화셜 대명 셩화 년간에 한 재상이 잇스니 셩은 김이오 일홈은 현이라",
+ surp:"이ᄯᆡ 춘향이 옥즁에셔 님을 ᄉᆡᆼ각ᄒᆞ고 우름을 울졔 쳥텬의 외기러기 울고 가니 반가온 마음에 편지나 젼ᄒᆞ려 ᄒᆞ엿더니",
+ choose:["소져 시비를 불너 [] 너ᄂᆞᆫ 밧비 나가 공ᄌᆞ를 뫼셔 오라","왈, 갈오ᄃᆡ, 하는 말이"],
+ cmp:"화셜 대명 셩화 년간에 한 재상이 잇스니 셩은 김이오 일홈은 현이라\n그날 저녁에 어머니는 마당에 나와 하늘을 한참 바라보셨다\n각설 이ᄯᆡ 공ᄌᆞ 부친의 명을 밧ᄌᆞ와 길을 ᄯᅥ나니라"};
+document.querySelectorAll(".ex").forEach(b=>b.onclick=()=>{const k=b.dataset.ex;if(k==="choose"){$("ch-in").value=EX.choose[0];$("ch-c").value=EX.choose[1]}else $({cont:"cont-in",surp:"surp-in",cmp:"cmp-in"}[k]).value=EX[k]});
+$("cont-go").onclick=run($("cont-go"),$("cont-out"),$("cont-t"),async()=>{const j=await api({task:"continue",text:$("cont-in").value,chars:+$("cont-n").value,greedy:$("cont-greedy").checked});$("cont-out").textContent=j.text});
+let SURP=null;
+$("surp-go").onclick=run($("surp-go"),$("surp-out"),$("surp-t"),async()=>{const j=await api({task:"surprisal",text:$("surp-in").value});SURP=j;const cut=[2,4,7,10];
+ const lv=x=>x<cut[0]?1:x<cut[1]?2:x<cut[2]?3:x<cut[3]?4:5;const box=$("surp-out");box.innerHTML="";
+ j.chars.forEach((c,i)=>{const s=document.createElement("span");s.className="l"+lv(j.bits[i]);s.title=j.bits[i]+" 비트";s.textContent=c;box.appendChild(s)});
+ const idx=j.bits.map((b,i)=>[b,i]).filter(x=>j.chars[x[1]].trim()).sort((a,b)=>b[0]-a[0]).slice(0,8);
+ box.insertAdjacentHTML("beforeend",`<table><tr><th>순위</th><th>글자</th><th>앞뒤</th><th>비트</th></tr>`+idx.map(([b,i],k)=>`<tr><td>${k+1}</td><td>${esc(j.chars[i])}</td><td>${esc(j.chars.slice(Math.max(0,i-6),i).join(""))}<b>${esc(j.chars[i])}</b>${esc(j.chars.slice(i+1,i+7).join(""))}</td><td class="n">${b}</td></tr>`).join("")+`</table><p class="t">평균 ${j.bpc} 비트/글자 · 경계 2·4·7·10비트</p>`);$("surp-csv").disabled=false});
+$("surp-csv").onclick=()=>SURP&&csv("surprisal.csv",SURP.chars.map((c,i)=>({pos:i+1,char:c,bits:SURP.bits[i]})));
+let CH=null;
+$("ch-go").onclick=run($("ch-go"),$("ch-out"),$("ch-t"),async()=>{const cands=$("ch-c").value.split(/[,，、\n]/).map(s=>s.trim()).filter(Boolean);
+ const j=await api({task:"choose",text:$("ch-in").value,candidates:cands});CH=j.rows;const mx=Math.max(...j.rows.map(r=>r.diff),1);
+ $("ch-out").innerHTML=`<table><tr><th>순위</th><th>후보</th><th>전체 비트</th><th>1위와 차이</th><th style="width:30%"></th></tr>`+j.rows.map((r,k)=>`<tr><td>${k+1}</td><td><b>${esc(r.candidate)}</b></td><td class="n">${r.bits}</td><td class="n">+${r.diff}</td><td><div class="bar" style="width:${Math.max(3,100-r.diff/mx*97)}%"></div></td></tr>`).join("")+"</table>";$("ch-csv").disabled=false});
+$("ch-csv").onclick=()=>CH&&csv("choose.csv",CH);
+let CMP=null;
+$("cmp-go").onclick=run($("cmp-go"),$("cmp-out"),$("cmp-t"),async()=>{const texts=$("cmp-in").value.split("\n").map(s=>s.trim()).filter(Boolean);
+ const j=await api({task:"compare",texts});CMP=j.rows;const lo=Math.min(...j.rows.map(r=>r.bpc)),hi=Math.max(...j.rows.map(r=>r.bpc),lo+.01);
+ $("cmp-out").innerHTML=`<table><tr><th>#</th><th>대목</th><th>글자</th><th>비트/글자</th><th style="width:22%"></th></tr>`+j.rows.map(r=>`<tr><td>${r.n}</td><td>${esc(r.text.slice(0,40))}${r.text.length>40?"…":""}</td><td class="n">${r.chars}</td><td class="n">${r.bpc}</td><td><div class="bar" style="width:${20+80*(r.bpc-lo)/(hi-lo)}%"></div></td></tr>`).join("")+"</table>";$("cmp-csv").disabled=false});
+$("cmp-csv").onclick=()=>CMP&&csv("compare.csv",CMP);
 async function conv(key){try{const j=await api({task:"convert",text:$("conv-in").value});$("conv-out").textContent=j[key]}catch(e){$("conv-out").innerHTML=`<span class="err">${esc(e.message)}</span>`}}
 $("conv-jamo").onclick=()=>conv("jamo");$("conv-pua").onclick=()=>conv("pua");
+const O=location.origin;
+$("api1").textContent=`curl -s ${O}/api -H 'Content-Type: application/json' \\\n  -d '{"task":"surprisal","text":"화셜 대명 셩화 년간에"}'\n# → {"chars":[...], "bits":[...], "bpc":…}`;
+$("api2").textContent=`curl -s ${O}/api -H 'Content-Type: application/json' \\\n  -d '{"task":"choose","text":"소져 시비를 불너 [] 너ᄂᆞᆫ 밧비 나가","candidates":["왈","갈오ᄃᆡ"]}'\n# → {"rows":[{"candidate":…,"bits":…,"diff":0}, …]}  (후보 ${LIM.cands}개, 앞뒤 ${LIM.side}자까지)`;
+$("api3").textContent=`curl -s ${O}/api -H 'Content-Type: application/json' \\\n  -d '{"task":"compare","texts":["첫 대목","둘째 대목"]}'\n# → {"rows":[{"n":1,"chars":…,"bpc":…}, …]}  (${LIM.texts}개, 각 ${LIM.chars}자까지)`;
+$("api4").textContent=`import requests\nr = requests.post("${O}/api", json={"task": "compare", "texts": ["…", "…"]}).json()\nfor row in r["rows"]: print(row["n"], row["bpc"])`;
+$("api-open").onclick=()=>$("api").showModal();
 </script>
 </body></html>

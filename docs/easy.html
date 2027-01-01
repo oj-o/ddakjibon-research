@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쉬운 설명 · 딱지본 SLM</title>
+<meta name="description" content="딱지본 SLM이 무엇이고 무엇을 할 수 있는지, 전문 용어 없이 설명합니다">
+<style>
+:root{--bg:#f7f5f0;--fg:#1f1d1a;--muted:#6b665e;--line:#e2ddd3;--panel:#fff;--accent:#7a3e1d;--t1:#b45309;--t1b:#fdf0dc;--t2:#be3455;--t2b:#fbe4ea;--t3:#0f766e;--t3b:#dcf2ef;--t4:#4f46b8;--t4b:#e7e6fb;--t5:#57534e;--t5b:#ece9e4}
+@media (prefers-color-scheme:dark){:root{--bg:#191816;--fg:#ece8e1;--muted:#a59f95;--line:#3a3732;--panel:#22201d;--accent:#e9a46f;--t1:#f0b45e;--t1b:#3a2c17;--t2:#f08aa2;--t2b:#3b1f27;--t3:#5fcdbf;--t3b:#173330;--t4:#a9a4f5;--t4b:#25233f;--t5:#c9c3b9;--t5b:#302e2a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 70px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:34px 0 8px}a{color:var(--accent)}
+.lede{color:var(--muted);margin:0 0 18px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.q b{display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.f{border-radius:12px;padding:12px 14px;background:var(--b);color:var(--fg);border-left:4px solid var(--c)}.f b{color:var(--c)}
+.f p{margin:4px 0 0;font-size:15px}
+.go{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:9px 18px;font-weight:600;margin:6px 8px 6px 0}
+.note{color:var(--muted);font-size:15px}
+dl{margin:8px 0}dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0 0;color:var(--fg)}
+</style>
+</head>
+<body><div class="wrap">
+<h1>쉬운 설명</h1>
+<p class="lede">딱지본 SLM이 무엇이고, 무엇을 할 수 있고, 무엇은 못 하는지 전문 용어 없이 적었습니다.</p>
+<a class="go" data-demo href="https://blogs-peers-cruz-zen.trycloudflare.com">써 보기</a><a class="go" style="background:none;color:var(--accent);border:1px solid var(--line)" href="index.html">연구 소개</a>
+
+<h2>딱지본이 뭔가요?</h2>
+<p>1910~30년대에 시장에서 싸게 팔던 한국의 대중소설입니다. 표지가 아이들 놀이 딱지처럼 울긋불긋해서 '딱지본'이라 불렀습니다. 춘향전 같은 옛이야기부터 연애소설, 탐정소설까지 있습니다. 지금은 잘 쓰지 않는 옛 한글(아래아 'ᆞ' 같은 글자)이 많이 섞여 있습니다.</p>
+
+<h2>딱지본 SLM은 뭔가요?</h2>
+<p>글을 읽고 다음에 올 글자를 짐작하도록 배운 컴퓨터 프로그램(언어모델)입니다. 요즘 한국어를 아는 모델에게 딱지본 303권을 더 읽혀서, 옛 표기와 딱지본 특유의 말투에 익숙해지게 했습니다. 'SLM'은 작은 언어모델(Small Language Model)이라는 뜻입니다. 큰 서비스용 모델보다 작아서 연구실 컴퓨터 한 대로 돌릴 수 있습니다.</p>
+
+<div class="q"><b>얼마나 익숙해졌나요?</b>딱지본 글을 보여 주고 다음 글자를 맞히게 하면, 배우기 전보다 훨씬 덜 헤맵니다. 숫자로는 '헤매는 정도'가 5.16에서 3.38로 줄었습니다. 옛 표기 두 가지 중 맞는 쪽을 고르는 시험에서는 정답률이 46%에서 89%로 올랐습니다.</div>
+
+<h2>무엇을 할 수 있나요?</h2>
+<div class="grid">
+ <div class="f" style="--c:var(--t1);--b:var(--t1b)"><b>✎ 잇기</b><p>앞 대목을 주면 딱지본 말투로 뒤를 이어 씁니다. 교육이나 전시에서 문체를 보여 줄 때 좋습니다.</p></div>
+ <div class="f" style="--c:var(--t2);--b:var(--t2b)"><b>◉ 낯선 글자</b><p>글자마다 모델이 '어, 이상한데?' 하고 느낀 정도를 색으로 칠합니다. 옮겨 적다 생긴 오타를 찾는 데 도움이 됩니다.</p></div>
+ <div class="f" style="--c:var(--t3);--b:var(--t3b)"><b>▢ 빈칸</b><p>문장의 한 곳을 비우고 후보를 몇 개 넣으면, 어느 것이 가장 자연스러운지 순서를 매깁니다. 흐린 글자를 어떻게 읽을지 고민될 때 씁니다.</p></div>
+ <div class="f" style="--c:var(--t4);--b:var(--t4b)"><b>≡ 비교</b><p>여러 대목을 넣으면 어느 것이 딱지본에 흔한 글이고 어느 것이 드문 글인지 견줍니다.</p></div>
+ <div class="f" style="--c:var(--t5);--b:var(--t5b)"><b>⇄ 변환</b><p>특수한 글꼴이 있어야 보이는 옛 한글을, 어느 컴퓨터에서나 보이는 표준 글자로 바꿉니다.</p></div>
+</div>
+
+<h2>무엇은 못 하나요?</h2>
+<ul>
+ <li><b>원문을 대신하지 못합니다.</b> 이어 쓴 글은 모델이 지어낸 것입니다. 전문 도구로 보면 진짜 글과 구별됩니다.</li>
+ <li><b>판독을 대신하지 못합니다.</b> 오타 후보를 좁혀 줄 뿐이고, 맞는지는 원본을 보고 사람이 정해야 합니다.</li>
+ <li><b>내용을 이해해 답하지는 못합니다.</b> 질문에 답하는 비서가 아니라, 딱지본 글에 익숙한 '글자 맞히기 선수'에 가깝습니다.</li>
+</ul>
+
+<h2>자주 묻는 것</h2>
+<div class="q"><b>돈이 드나요?</b>아니요. 연구용 서버에서 직접 돌리고 외부 유료 서비스를 쓰지 않아, 쓰는 사람에게 요금이 들지 않습니다. 한 사람이 10분에 20번까지 쓸 수 있습니다.</div>
+<div class="q"><b>내가 넣은 글이 저장되나요?</b>아니요. 결과를 돌려준 뒤 버립니다.</div>
+<div class="q"><b>모델을 내려받을 수 있나요?</b>아니요. 모델이 배운 책의 인물 이름 같은 내용을 어느 정도 기억한다는 점이 확인되어, 모델 파일은 공개하지 않고 웹에서 쓰게만 했습니다. 다만 배운 글을 그대로 뽑아낼 수는 없었습니다(1,200곳 시험에서 0곳).</div>
+<div class="q"><b>느린가요?</b>그래픽카드 없이 일반 CPU로 돌려서, 이어 쓰기는 수십 초, 점수 매기기는 몇 초 걸립니다.</div>
+
+<h2>낱말 풀이</h2>
+<dl>
+ <dt>언어모델</dt><dd>많은 글을 읽고, 앞 글을 보면 다음 글자가 무엇일지 확률로 짐작하는 프로그램.</dd>
+ <dt>글자당 비트 (BPC)</dt><dd>모델이 다음 글자를 맞힐 때 헤매는 정도. 낮을수록 그 글에 익숙하다는 뜻입니다.</dd>
+ <dt>놀람</dt><dd>한 글자가 모델에게 얼마나 뜻밖이었는지. 오타나 드문 표기에서 높게 나옵니다.</dd>
+ <dt>옛 한글 (PUA)</dt><dd>아래아(ᆞ)처럼 지금은 안 쓰는 글자. 딱지본 전사본에는 특수 글꼴용 코드로 들어 있어, 글꼴이 없으면 □로 보입니다.</dd>
+ <dt>적응 (파인튜닝)</dt><dd>이미 한국어를 아는 모델에게 특정 글(여기서는 딱지본)을 더 읽혀 익숙하게 만드는 일.</dd>
+</dl>
+<p class="note">더 자세한 내용은 <a href="index.html">연구 소개</a>와 <a href="https://github.com/oj-o/ddakjibon-research">GitHub 저장소</a>에 있습니다. 이용 조건은 <a href="https://github.com/oj-o/ddakjibon-research/blob/research/TERMS.md">라이선스와 이용 조건</a>을 보세요.</p>
+</div></body></html>

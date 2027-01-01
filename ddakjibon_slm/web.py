@@ -1,4 +1,5 @@
-"""A small web page for the ddakjibon SLM: story continuation, unusual-character finder, old-Hangul converter.
+"""A small web page for the ddakjibon SLM: story continuation, unusual-character finder, slot candidates, passage comparison,
+old-Hangul converter. POST /api with JSON {task: continue|surprisal|choose|compare|convert, ...}; GET /status.
 
     python -m ddakjibon_slm.web --model release              # then open http://127.0.0.1:7860
     python -m ddakjibon_slm.web --model release --host 0.0.0.0 --port 7860   # others on your network (no login: use only on a trusted network)
@@ -13,6 +14,7 @@ from .hangul import to_jamo, to_pua
 
 HERE = Path(__file__).parent; STATE = {"ready": False, "error": None, "slm": None, "info": {}}; LOCK = threading.Lock(); MAX_BODY = 65536
 OPT = {"max_chars": 600, "rate": 0, "reading": None}; HITS = {}          # rate: model requests per client per 10 minutes (0 = no limit)
+LIM = {"cands": 6, "side": 150, "texts": 6, "chars": 300}                  # choose / compare: a CPU scores about 90 characters a second
 
 
 def allowed(client):
@@ -34,7 +36,7 @@ def boot(folder, device, dtype=None, runtime="torch"):
             from .model import load
             slm = load(folder, device, dtype={"bf16": torch.bfloat16, "fp32": torch.float32}.get(dtype))
         c = slm.card
-        STATE.update(slm=slm, ready=True, info=dict(model=c["config"]["model"], device=slm.device, bpc=c.get("tests", {}).get("bpc_mean"), seconds=round(time.time() - t), max_chars=OPT["max_chars"]))
+        STATE.update(slm=slm, ready=True, info=dict(model=c["config"]["model"], device=slm.device, bpc=c.get("tests", {}).get("bpc_mean"), seconds=round(time.time() - t), max_chars=OPT["max_chars"], limits=LIM))
     except Exception as e: STATE["error"] = f"{type(e).__name__}: {e}"[:400]
 
 
@@ -43,7 +45,7 @@ def run(req):
     if task == "convert":
         return dict(jamo=to_jamo(text), pua=to_pua(text))
     if not STATE["ready"]: raise RuntimeError(STATE["error"] or "모델을 올리는 중입니다")
-    if not text.strip(): raise ValueError("본문이 비었습니다")
+    if not text.strip() and task != "compare": raise ValueError("본문이 비었습니다")
     slm, t0 = STATE["slm"], time.time()
     if task == "continue":
         n = max(20, min(OPT["max_chars"], int(req.get("chars", 200)))); out = slm.continue_text(text, n, method="greedy" if req.get("greedy") else "sample" if req.get("sample") else "nucleus")
@@ -51,6 +53,20 @@ def run(req):
     elif task == "surprisal":
         s = slm.surprisal(text); bits = [round(b, 2) for _, b in s]
         res = dict(chars=[to_jamo(c) for c, _ in s], bits=bits, bpc=round(sum(bits) / max(1, len(bits)), 3))
+    elif task == "choose":      # fill the slot [] with each candidate and score the window around it (G2b, §37): lower bits = more ddakjibon-like
+        if text.count("[]") != 1: raise ValueError("본문에 빈칸 [] 을 하나만 넣어 주세요")
+        cands = [c.strip() for c in req.get("candidates", []) if isinstance(c, str) and c.strip()][:LIM["cands"]]
+        if len(cands) < 2: raise ValueError("후보를 두 개 이상 넣어 주세요")
+        a, b = text.split("[]"); a, b = a[-LIM["side"]:], b[:LIM["side"]]; rows = []
+        for c in cands:
+            s = slm.surprisal(a + c + b); tot = sum(x for _, x in s); rows.append(dict(candidate=c, bits=round(tot, 2)))
+        best = min(r["bits"] for r in rows)
+        for r in rows: r["diff"] = round(r["bits"] - best, 2)
+        res = dict(rows=sorted(rows, key=lambda r: r["bits"]))
+    elif task == "compare":     # several passages, bits per character each (G1, §44: lower = more typical of the corpus)
+        texts = [t for t in (req.get("texts") or []) if isinstance(t, str) and t.strip()][:LIM["texts"]]
+        if len(texts) < 1: raise ValueError("대목을 한 줄에 하나씩 넣어 주세요")
+        res = dict(rows=[dict(n=i + 1, text=to_jamo(t[:LIM["chars"]]), chars=len(t[:LIM["chars"]]), bpc=round(slm.bpc(t[:LIM["chars"]]), 3)) for i, t in enumerate(texts)])
     else: raise ValueError("모르는 과제")
     res["seconds"] = round(time.time() - t0, 1); return res
 
