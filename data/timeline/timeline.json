@@ -1,5 +1,5 @@
 {
- "made": "01-01 13:49",
+ "made": "01-01 14:39",
  "events": [
   {
    "t": "12-15 21:00",
@@ -3996,6 +3996,54 @@
    "ts": 1798778760.0,
    "kind": "실패",
    "text": "FAILED (try 1, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run"
+  },
+  {
+   "t": "01-01 13:49",
+   "ts": 1798778940.0,
+   "kind": "시작",
+   "text": "start (try 2): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run"
+  },
+  {
+   "t": "01-01 13:50",
+   "ts": 1798779000.0,
+   "kind": "실패",
+   "text": "FAILED (try 2, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run"
+  },
+  {
+   "t": "01-01 13:56",
+   "ts": 1798779360.0,
+   "kind": "시작",
+   "text": "start (try 3): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run"
+  },
+  {
+   "t": "01-01 13:56",
+   "ts": 1798779360.0,
+   "kind": "실패",
+   "text": "FAILED (try 3, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run"
+  },
+  {
+   "t": "01-01 14:05",
+   "ts": 1798779900.0,
+   "kind": "시작",
+   "text": "start (try 4): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run"
+  },
+  {
+   "t": "01-01 14:05",
+   "ts": 1798779900.0,
+   "kind": "판정",
+   "text": "⑪ §43 S2: 판정 19개 BH 보정 뒤 약해지는 '나음·나쁨' 없음(결정은 0.02 문턱과 시드 일치가 가름)"
+  },
+  {
+   "t": "01-01 14:06",
+   "ts": 1798779960.0,
+   "kind": "실패",
+   "text": "FAILED (try 4, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run"
+  },
+  {
+   "t": "01-01 14:06",
+   "ts": 1798779960.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTHONPATH=scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_eval.py release"
   }
  ],
  "stages": [
@@ -4677,10 +4725,10 @@
    "why": ""
   }
  ],
- "busy_share": 0.253,
- "span_hours": 332.8,
+ "busy_share": 0.252,
+ "span_hours": 333.6,
  "busy_hours": 84.1,
- "failures": 37,
+ "failures": 40,
  "plan": [
   {
    "stage": "4. 신경망 학습 (분류와 대조학습)",
@@ -4794,6 +4842,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798778976.476982,
+ "now": 1798781978.0218816,
  "running": []
 }
