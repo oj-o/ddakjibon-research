@@ -240,3 +240,12 @@
   - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_cognition.py run 
   - ok PYTHONPATH=scripts scripts/slm_cognition.py report 
 - 바뀐 파일: 3개
+
+## 2027-01-01 17:24
+
+- 실행 중: `scripts/slm_select.py F13-21b-f1-s1 `
+- 최근 완료:
+  - failed PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke 
+  - failed PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run 
+  - ok PYTHONHASHSEED=0 HF_HUB_OFFLINE=1 scripts/slm_memorize.py 
+- 바뀐 파일: 3개

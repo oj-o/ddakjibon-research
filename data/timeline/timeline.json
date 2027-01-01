@@ -1,5 +1,5 @@
 {
- "made": "01-01 15:19",
+ "made": "01-01 17:19",
  "events": [
   {
    "t": "12-15 21:00",
@@ -4122,6 +4122,132 @@
    "ts": 1798783800.0,
    "kind": "고침",
    "text": "⑪ §44: 학습 전 모델 쪽 29권이 글자 맞추기에서 빠짐(토큰 상한 4) → 8로 고쳐 다시 돌림"
+  },
+  {
+   "t": "01-01 15:22",
+   "ts": 1798784520.0,
+   "kind": "완료",
+   "text": "done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_cognition.py run  # §44 run 3 (cap 8)"
+  },
+  {
+   "t": "01-01 15:22",
+   "ts": 1798784520.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONPATH=scripts scripts/slm_cognition.py report  # §44 report 3"
+  },
+  {
+   "t": "01-01 15:23",
+   "ts": 1798784580.0,
+   "kind": "완료",
+   "text": "done: PYTHONPATH=scripts scripts/slm_cognition.py report  # §44 report 3"
+  },
+  {
+   "t": "01-01 15:23",
+   "ts": 1798784580.0,
+   "kind": "판정",
+   "text": "⑪ §44: C1 정보 밀도 관련 없음, C2 앞 문맥 이득은 예측과 반대(익숙한 모델이 −0.89), C3 반복 이득 있음(두 모델), 익숙한 모델의 놀람 분산 −41%"
+  },
+  {
+   "t": "01-01 15:25",
+   "ts": 1798784700.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke"
+  },
+  {
+   "t": "01-01 15:25",
+   "ts": 1798784700.0,
+   "kind": "실패",
+   "text": "FAILED (try 1, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke"
+  },
+  {
+   "t": "01-01 15:28",
+   "ts": 1798784880.0,
+   "kind": "시작",
+   "text": "start (try 2): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke"
+  },
+  {
+   "t": "01-01 15:28",
+   "ts": 1798784880.0,
+   "kind": "실패",
+   "text": "FAILED (try 2, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke"
+  },
+  {
+   "t": "01-01 15:34",
+   "ts": 1798785240.0,
+   "kind": "시작",
+   "text": "start (try 3): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke"
+  },
+  {
+   "t": "01-01 15:35",
+   "ts": 1798785300.0,
+   "kind": "실패",
+   "text": "FAILED (try 3, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke"
+  },
+  {
+   "t": "01-01 15:44",
+   "ts": 1798785840.0,
+   "kind": "시작",
+   "text": "start (try 4): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke"
+  },
+  {
+   "t": "01-01 15:44",
+   "ts": 1798785840.0,
+   "kind": "실패",
+   "text": "FAILED (try 4, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run --smoke"
+  },
+  {
+   "t": "01-01 15:44",
+   "ts": 1798785840.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run"
+  },
+  {
+   "t": "01-01 15:50",
+   "ts": 1798786200.0,
+   "kind": "실패",
+   "text": "FAILED (try 1, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run"
+  },
+  {
+   "t": "01-01 15:53",
+   "ts": 1798786380.0,
+   "kind": "시작",
+   "text": "start (try 2): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run"
+  },
+  {
+   "t": "01-01 15:58",
+   "ts": 1798786680.0,
+   "kind": "실패",
+   "text": "FAILED (try 2, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run"
+  },
+  {
+   "t": "01-01 16:04",
+   "ts": 1798787040.0,
+   "kind": "시작",
+   "text": "start (try 3): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run"
+  },
+  {
+   "t": "01-01 16:10",
+   "ts": 1798787400.0,
+   "kind": "실패",
+   "text": "FAILED (try 3, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run"
+  },
+  {
+   "t": "01-01 16:19",
+   "ts": 1798787940.0,
+   "kind": "시작",
+   "text": "start (try 4): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run"
+  },
+  {
+   "t": "01-01 16:25",
+   "ts": 1798788300.0,
+   "kind": "실패",
+   "text": "FAILED (try 4, exit 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run"
+  },
+  {
+   "t": "01-01 16:25",
+   "ts": 1798788300.0,
+   "kind": "시작",
+   "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_memorize.py"
   }
  ],
  "stages": [
@@ -4803,10 +4929,10 @@
    "why": ""
   }
  ],
- "busy_share": 0.251,
- "span_hours": 334.3,
+ "busy_share": 0.25,
+ "span_hours": 336.3,
  "busy_hours": 84.1,
- "failures": 40,
+ "failures": 48,
  "plan": [
   {
    "stage": "4. 신경망 학습 (분류와 대조학습)",
@@ -4920,6 +5046,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798784379.256946,
+ "now": 1798791582.723969,
  "running": []
 }
