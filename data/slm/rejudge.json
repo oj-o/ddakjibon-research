@@ -526,6 +526,38 @@
     "A4-top2-s3"
    ],
    "earlier": "§38 새 질문"
+  },
+  {
+   "gap": 0.0819,
+   "ci": [
+    0.0746,
+    0.0893
+   ],
+   "T": 0.02,
+   "n": 3,
+   "seed_pairs": [
+    0.0834,
+    0.0742,
+    0.088
+   ],
+   "same_sign": true,
+   "books_a_better": 0,
+   "books": 63,
+   "old_rule": "A 나쁨",
+   "verdict": "A 나쁨",
+   "screening": false,
+   "name": "F15 LoRA 주의층만 대 모든 층 (8B)",
+   "a": [
+    "F15-8b-attn-s1",
+    "F15-8b-attn-s2",
+    "F15-8b-attn-s3"
+   ],
+   "b": [
+    "A2-kanana8b",
+    "F3-8b-d100-s2",
+    "A4-top2-s3"
+   ],
+   "earlier": "§38 새 질문"
   }
  ],
  "F11": {

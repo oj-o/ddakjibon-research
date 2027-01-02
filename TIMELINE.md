@@ -1,10 +1,10 @@
 # 연구 과정의 타임라인과 시계열 분석
 
-자동 생성 01-02 20:28 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
+자동 생성 01-02 23:40 (10분마다). 자료: 연구자의 요청 기록, 작업 상태 파일, 실행 기록, 모델 서버 기록, 손으로 적은 사건([data/timeline/notes.json](data/timeline/notes.json)).
 
 ## 요약
 
-- 유형·관계 연구를 시작한 12-18 17:03부터 363.4시간 가운데 계산이 돈 시간은 84.1시간(23%)이다.
+- 유형·관계 연구를 시작한 12-18 17:03부터 366.6시간 가운데 계산이 돈 시간은 84.1시간(23%)이다.
 - 한 시간 넘게 아무 계산도 돌지 않은 구간이 3번 있었다. 12-20 02:19~12-20 14:56 12.6시간(모든 단계가 끝나고 다음 연구 지시를 기다림). 12-20 15:03~12-21 11:37 20.6시간(세션이 끊겨 다음 단계가 뜨지 못함). 12-21 21:24~12-21 22:27 1.0시간(원인 기록 없음).
 - 실패와 문제는 48건 기록되었다.
 - Gemma가 같은 종류의 질문 한 건에 쓴 시간(중앙값, 초). 15:17 전에는 모델 일부를 주메모리에 두었고, 뒤에는 GPU에 모두 올렸다: base 132.3→138.9 (0.95배); motif 178.5→142.7 (1.25배); harm 107.6→136.1 (0.79배); love 74.2→132.3 (0.56배); topic 77.0→135.2 (0.57배).
@@ -801,12 +801,12 @@
 | 01-01 21:40 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F12-8b-f3-s2 |
 | 01-01 21:40 | 고침 | GPU 대기열: 예전에 실패한 §44·G2 줄이 재시도 규칙으로 다시 돌아 중지함. 멈춘 G2 재시도가 이름 빈칸 원답 파일을 지워, F12 첫 판 뒤에 G2를 한 번 다시 돌려 원답을 되살림. F12는 21:40 시작 |
 | 01-01 21:54 | 요청 | 이전 날짜 기록은 별도 기록/보관 |
-| 01-01 22:00 | 요청 | 이전 날짜 기록은 별도 기록/보관 → Drive 2_LOG에 '이전 날짜 기록 (보관)/2026-12'를 만들고 12-15~12-31 폴더를 옮김, 날짜별 목록 문서를 둠 |
+| 01-01 22:00 | 완료 | Drive 2_LOG에 '이전 날짜 기록 (보관)/2026-12'를 만들고 12-15~12-31 폴더를 옮김, 날짜별 목록 문서를 둠 |
 | 01-02 00:17 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F12-8b-f3-s2 |
 | 01-02 00:17 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run  # G2 rerun to restore the raw answers (items file was overwritten by a stopped retry, 01-01 21:39) |
 | 01-02 00:31 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HUB_OFFLINE=1 scripts/slm_namecloze.py run  # G2 rerun to restore the raw answers (items file was overwritten by a stopped retry, 01-01 21:39) |
 | 01-02 00:31 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F12-8b-f3-s3 |
-| 01-02 02:30 | 완료 | G2 재실행으로 이름 빈칸 원답 파일을 되살림(정답률 0.001·0.003 그대로) |
+| 01-02 00:32 | 완료 | G2 재실행으로 이름 빈칸 원답 파일을 되살림(정답률 0.001·0.003 그대로) |
 | 01-02 03:08 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F12-8b-f3-s3 |
 | 01-02 03:08 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F12-8b-f4-s2 |
 | 01-02 05:45 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F12-8b-f4-s2 |
@@ -828,4 +828,11 @@
 | 01-02 17:26 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F15-8b-attn-s1 |
 | 01-02 17:26 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F15-8b-attn-s2 |
 | 01-02 20:25 | 요청 | 진행보고, 멈춘 것 있으면 재실행 |
+| 01-02 20:31 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F15-8b-attn-s2 |
+| 01-02 20:31 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F15-8b-attn-s3 |
 | 01-02 20:45 | 설계 | F14 사후 결과 확인용 F18(2회분·2e-4, 1–4겹)과 원인 가르기 F19(2회분·1e-4, 시드 1–3)를 미리 정해 F17 뒤 대기열에 넣음. 배포 모델은 F18 판정 전까지 그대로 |
+| 01-02 21:30 | 요청 | 각 실험 시사점, 보완사항 |
+| 01-02 23:37 | 완료 | done: PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F15-8b-attn-s3 |
+| 01-02 23:37 | 시작 | start (try 1): PYTHONPATH=scripts scripts/slm_rejudge.py  # after F15 |
+| 01-02 23:37 | 완료 | done: PYTHONPATH=scripts scripts/slm_rejudge.py  # after F15 |
+| 01-02 23:40 | 시작 | start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F17-8b-seq1024-s1 |
