@@ -78,7 +78,7 @@ python -c "from ddakjibon_slm import to_jamo; print(to_jamo(open('본문.txt', e
 
 | 연구 | 결과 문서 |
 |---|---|
-| 딱지본 SLM 제작 | [FRAME_SLM.md](FRAME_SLM.md), [RESULTS_SLM.md](RESULTS_SLM.md), [EXPERIMENT_SLM.md](EXPERIMENT_SLM.md) |
+| 딱지본 SLM 제작 | [FRAME_SLM.md](FRAME_SLM.md), [RESULTS_SLM.md](RESULTS_SLM.md), [EXPERIMENT_SLM.md](EXPERIMENT_SLM.md), [FEASIBILITY_MULTIMODAL.md](FEASIBILITY_MULTIMODAL.md) |
 | 유형과 관계 | [RESULTS_DH.md](RESULTS_DH.md) |
 | 인물로 본 서사와 사회 | [RESULTS_CHARACTERS.md](RESULTS_CHARACTERS.md) |
 | 고대소설과 신소설의 경계, 본문 재사용 | [RESULTS_BOUNDARY_REUSE.md](RESULTS_BOUNDARY_REUSE.md) |
