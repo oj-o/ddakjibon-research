@@ -50,6 +50,9 @@ ARMS.update({f"F13-21b-f{f}-s1": ("X", dict(rep="R3", model="kanana-2.1b-base", 
 REL8 = dict(rep="R3", model="kanana-8b-instruct", r=16, emb=False, data=1., patience=2)
 ARMS.update({f"F14-8b-p2-s{s}": ("X", dict(REL8, seed=s, passes=2)) for s in (1, 2, 3)})          # F14: 2 passes instead of 4 (Muennighoff et al. 2023)
 ARMS.update({f"F15-8b-attn-s{s}": ("X", dict(REL8, seed=s, target="attn")) for s in (1, 2, 3)})   # F15: LoRA on attention only (Hu et al. 2021 vs Dettmers et al. 2023)
+# F18/F19 (01-02, §38 results): F14's two passes beat the release setting post hoc (-0.023), so confirm over folds 1-4 (pairs F11-8b-lr1e4-f*-s1) and split lr from passes
+ARMS.update({f"F18-8b-p2-f{f}-s1": ("X", dict(REL8, seed=1, fold=f, passes=2)) for f in (1, 2, 3, 4)})
+ARMS.update({f"F19-8b-p2-lr1e4-s{s}": ("X", dict(REL8, seed=s, passes=2, lr=1e-4)) for s in (1, 2, 3)})
 ARMS["M2-8b-q4-s3"] = ("X", dict(rep="R3", model="kanana-8b-instruct", r=16, emb=False, seed=3, quant="4bit"))   # M2 check: the release run (A4-top2-s3) again on a 4-bit base, same seed and patience
 ARMS.update({f"F17-8b-seq1024-s{s}": ("X", dict(REL8, seed=s, seq=1024, batch=8)) for s in (1, 2, 3)})   # F17: training on the scoring window (same tokens a step)
 ARMS.update({f"F13-21b-f{f}-s2": ("X", dict(rep="R3", model="kanana-2.1b-base", r=16, emb=False, data=1., seed=2, fold=f, patience=2)) for f in (1, 2, 3, 4)})

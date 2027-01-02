@@ -43,6 +43,8 @@ C = [("A1 표현: R3 대 R1 (2.1B instruct)", ["A1-R3"], ["A1-R1"], "R3 나음")
 # §38 (12-31): new questions and the earlier screening verdicts again with three seeds (seeds paired by position: 1, 2, 3)
 R8 = ["A2-kanana8b", "F3-8b-d100-s2", "A4-top2-s3"]; R21 = ["A2-kanana-base", "F3-21b-d100-s2", "A4old-top2-s3"]; I21 = ["A1-R3", "R-21i-R3-s2", "R-21i-R3-s3"]
 C += [("F14 2회분 대 4회분 (8B)", ["F14-8b-p2-s1", "F14-8b-p2-s2", "F14-8b-p2-s3"], R8, "§38 새 질문"),
+      ("F19 2회분 1e-4 대 2회분 2e-4 (8B)", ["F19-8b-p2-lr1e4-s1", "F19-8b-p2-lr1e4-s2", "F19-8b-p2-lr1e4-s3"], ["F14-8b-p2-s1", "F14-8b-p2-s2", "F14-8b-p2-s3"], "01-02 새 질문"),
+      ("F19 2회분 대 4회분 (8B, 1e-4)", ["F19-8b-p2-lr1e4-s1", "F19-8b-p2-lr1e4-s2", "F19-8b-p2-lr1e4-s3"], ["F10-8b-lr1e4-s1", "F7-8b-lr1e4-s2", "F10-8b-lr1e4-s3"], "01-02 새 질문"),
       ("F15 LoRA 주의층만 대 모든 층 (8B)", ["F15-8b-attn-s1", "F15-8b-attn-s2", "F15-8b-attn-s3"], R8, "§38 새 질문"),
       ("F17 학습 길이 1024 대 512 (8B)", ["F17-8b-seq1024-s1", "F17-8b-seq1024-s2", "F17-8b-seq1024-s3"], R8, "§38 새 질문"),
       ("R 표현: R3 대 R1 (2.1B instruct, 시드 3)", I21, ["A1-R1", "R-21i-R1-s2", "R-21i-R1-s3"], "R3 나음(선별용)"),
@@ -99,6 +101,18 @@ if len(have) > 3:
     res["F11"] = dict(pairs=[[a, b, round(g, 4)] for (a, b), g in zip(have, gaps)], gap=round(gap, 4), ci=[round(float(lo), 4), round(float(hi), 4)], T=round(T, 4), n=n, same_sign=same, verdict=v,
                       release="F10-8b-lr1e4-s3로 바꿈" if v == "1e-4 나음" and n == len(F11) else "유지")
     lines += ["", f"F11 학습률 1e-4 대 2e-4, 겹을 가로질러 (짝 {n}개): 평균 차 {gap:+.4f}, 95% 구간 [{lo:+.4f}, {hi:+.4f}], 기준 {T:.3f}, 같은 방향 {same} -> {v}; 공개 모델 {res['F11']['release']}"]
+    lines += [f"  - {a} 대 {b}: {g:+.4f}" for (a, b), g in zip(have, gaps)]
+# F18 (01-02): two passes at 2e-4 (F14 arm) against the release setting (1e-4, four passes), over folds 0-4; same rule as F11
+F18 = [("F14-8b-p2-s1", "F10-8b-lr1e4-s1"), ("F14-8b-p2-s2", "F7-8b-lr1e4-s2"), ("F14-8b-p2-s3", "F10-8b-lr1e4-s3")] + [(f"F18-8b-p2-f{f}-s1", f"F11-8b-lr1e4-f{f}-s1") for f in (1, 2, 3, 4)]
+have = [(a, b) for a, b in F18 if a in rows and b in rows]
+if len(have) == len(F18):
+    rng = np.random.default_rng(0); d = [np.array(rows[a]["bpc"]) - np.array(rows[b]["bpc"]) for a, b in have]
+    gaps = [rows[a]["bpc_mean"] - rows[b]["bpc_mean"] for a, b in have]; gap = float(np.mean(gaps)); n = len(have)
+    boot = np.mean([x[rng.integers(0, len(x), (B, len(x)))].mean(1) for x in d], 0); lo, hi = np.percentile(boot, [2.5, 97.5])
+    T = max(BAR, 2 * SD * math.sqrt(2 / n)); same = all(g < 0 for g in gaps) or all(g > 0 for g in gaps); ok = abs(gap) >= T and (hi < 0 or lo > 0) and same
+    v = ("2회분·2e-4 나음" if gap < 0 else "2회분·2e-4 나쁨") if ok else "비김"
+    res["F18"] = dict(pairs=[[a, b, round(g, 4)] for (a, b), g in zip(have, gaps)], gap=round(gap, 4), ci=[round(float(lo), 4), round(float(hi), 4)], T=round(T, 4), n=n, same_sign=same, verdict=v)
+    lines += ["", f"F18 2회분·2e-4 대 배포 설정(4회분·1e-4), 겹을 가로질러 (짝 {n}개): 평균 차 {gap:+.4f}, 95% 구간 [{lo:+.4f}, {hi:+.4f}], 기준 {T:.3f}, 같은 방향 {same} -> {v}"]
     lines += [f"  - {a} 대 {b}: {g:+.4f}" for (a, b), g in zip(have, gaps)]
 rel = [k for k in ("A2-kanana8b", "B-f1-s1", "B-f2-s1", "F11-8b-f3-s1", "F11-8b-f4-s1") if k in rows]
 if len(rel) > 3:
