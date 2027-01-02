@@ -32,7 +32,7 @@ svg text{fill:var(--fg);font-size:13px}svg .ax{stroke:var(--line)}svg .grid{stro
 <p class="en">Digital-humanities studies of 303 Korean popular novels (ddakjibon, 1910s–30s) and a Korean language model adapted to them. Research release; Korean documentation.</p>
 <p><a class="demo" data-demo href="https://blogs-peers-cruz-zen.trycloudflare.com" style="display:inline-block;background:var(--accent);color:#fff;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:600">웹에서 모델 써 보기 →</a></p>
 <p class="note">연구 서버에서 돌기 때문에, 서버를 다시 켜면 주소가 바뀝니다. 바뀌면 이 단추를 새 주소로 고칩니다.</p>
-<p><a href="easy.html"><b>쉬운 설명</b></a> · <a href="#use">쓰는 법</a> · <a href="#research">연구자용</a> · <a href="#convert">옛 한글 변환기</a> · <a href="#results">결과</a> · <a href="https://github.com/oj-o/ddakjibon-research">GitHub</a> · <a href="https://github.com/oj-o/ddakjibon-research/blob/research/TERMS.md">라이선스</a></p>
+<p><a href="easy.html"><b>쉬운 설명</b></a> · <a href="#aim">목적·의의</a> · <a href="#use">쓰는 법</a> · <a href="#research">연구자용</a> · <a href="#convert">옛 한글 변환기</a> · <a href="#results">결과</a> · <a href="#fails">실패·향후</a> · <a href="https://github.com/oj-o/ddakjibon-research">GitHub</a> · <a href="https://github.com/oj-o/ddakjibon-research/blob/research/TERMS.md">라이선스</a></p>
 
 <div class="cards">
  <div class="card"><b>303권</b><span>딱지본 소설, 약 1,670만 자</span></div>
@@ -40,6 +40,17 @@ svg text{fill:var(--fg);font-size:13px}svg .ax{stroke:var(--line)}svg .grid{stro
  <div class="card"><b>0.46 → 0.89</b><span>옛 표기 고르기 정답률</span></div>
  <div class="card"><b>929개</b><span>새 토큰: 옛 한글 626자 + 쪼개지던 음절 303자</span></div>
 </div>
+
+<h2 id="aim">연구 목적과 의의</h2>
+<p>딱지본 303권만으로 작은 언어모델을 적응시킬 수 있는지, 그 모델을 인문학 연구에 <b>어디까지 쓸 수 있고 어디서 안 되는지</b>를 검토합니다. 성능 경쟁이 아니라 가능성 검토입니다. 물음은 다섯 가지입니다.</p>
+<ol>
+ <li><b>표기.</b> 옛 한글을 모델 안에서 어떻게 다뤄야 하나</li>
+ <li><b>자원.</b> GPU 한 장 몫(20 GB)에서 어떤 크기와 설정이 맞나</li>
+ <li><b>쓰임.</b> 표기 고르기, 오류 찾기, 판독에 어디까지 쓰나</li>
+ <li><b>익힌 것.</b> 무엇을 익히고 무엇을 외웠나</li>
+ <li><b>나눔.</b> 모델 파일 없이도 연구자가 쓰게 할 수 있나</li>
+</ol>
+<p><b>의의.</b> 딱지본을 다룬 언어모델 연구는 찾지 못해 독자 연구로 진행했습니다. 옛 한글이 섞인 역사 말뭉치를 작은 자원으로 적응시키는 절차(미리 정한 판정 규칙, 책 단위 평가, 시드·겹으로 흔들림 재기)를 다른 근대 대중 장르에 옮겨 쓸 수 있습니다. 안 된 결과도 연구자가 도구에 무엇을 기대할지 알려 주므로 같은 무게로 싣습니다. 목적, 실패 이유, 한계, 향후 연구는 <a href="https://github.com/oj-o/ddakjibon-research/blob/research/FRAME_SLM.md">연구의 틀</a>에 모아 두고 판정마다 고칩니다.</p>
 
 <h2 id="what">무엇을 만들었나</h2>
 <ul>
@@ -112,9 +123,28 @@ svg text{fill:var(--fg);font-size:13px}svg .ax{stroke:var(--line)}svg .grid{stro
  <li><b>이 결론들은 언어모델링 지표와 기계 기준에 따른 것입니다.</b> 사람 정답으로 검증하는 일은 후속 과제입니다. 대중·정형 장르라서 배우기 쉽다는 가설은 아직 검증하지 않았습니다.</li>
 </ol>
 
+<h2 id="fails">안 된 것과 그 이유</h2>
+<ul>
+ <li><b>열린 판독(인물·관계 추출)은 쓸 만한 수준에 못 미쳤습니다.</b> 한 교사로 가르치면 빈 답으로 무너지고, 다른 교사로 가르치면 없는 이름을 지어냈습니다. 학습 답 240권으로는 6,000자 글에서 구조화된 목록을 쓰는 법을 배우지 못했습니다.</li>
+ <li><b>오류 찾기의 덤이 작습니다.</b> 고칠 글자 고르기는 이미 쉽고, 병목은 찾기입니다. 글자 3-gram이 거의 같은 일을 합니다.</li>
+ <li><b>질문으로 이름을 묻는 측정은 성립하지 않았습니다.</b> 이 모델은 글을 잇도록 학습되어 질문에 답하지 않습니다. 후보 이름 중 고르게 하는 방식으로 바꿨습니다.</li>
+ <li><b>연산 절약 기법 셋을 채택하지 않았습니다.</b> 4비트 학습은 BPC +0.024, 주의층만 LoRA는 +0.082로 손실이 컸고, 추측 디코딩은 더 느렸습니다.</li>
+ <li><b>'익숙한 독자는 앞 이야기를 더 쓴다'는 예측은 반대로 나왔습니다.</b> 지표에 옛 표기 적응이 섞여 있었습니다.</li>
+ <li><b>과정의 잘못도 적습니다.</b> 시범 출력을 보지 않고 본 실행을 넣은 일, 옛 실패 줄이 다시 돌아 파일을 덮어쓴 일이 있었고, 확인 절차를 고쳤습니다.</li>
+</ul>
+
+<h2 id="future">향후 연구</h2>
+<ul>
+ <li>학습량을 절반(2회분)으로 줄인 설정이 다섯 묶음 전체에서도 나은지 확인(진행 중). 나으면 공개 모델을 바꿉니다.</li>
+ <li>기본 설정이 바뀌었으므로 앞선 핵심 판정(자료량, 바깥 글, 표현)을 다시 확인합니다.</li>
+ <li>실제 전사 오류와 전문가 판정으로 오류 찾기·교정을 다시 잽니다.</li>
+ <li>사람 읽기 실험(보류 중)과 연구자 사용 기록으로 기계 지표 밖의 근거를 만듭니다.</li>
+</ul>
+
 <h2 id="limits">한계와 이용 조건</h2>
 <ul>
  <li>연구용입니다. 모든 판정은 기계 지표이고, 오류 시험의 오류는 인공으로 만들었습니다.</li>
+ <li>대부분의 판정은 시험 책 한 묶음(63권)에서 나왔습니다. 묶음이 바뀌면 절댓값이 0.2비트 움직입니다.</li>
  <li>생성 글은 실제 글과 구별되며, 사료나 원문 대용으로 쓰면 안 됩니다.</li>
  <li>학습 말뭉치와 모델 파일은 배포하지 않습니다. 바탕 모델은 Apache-2.0 조건을 따릅니다.</li>
  <li>코드는 Apache-2.0, 문서와 분석 결과는 CC BY 4.0입니다. 자세한 것은 <a href="https://github.com/oj-o/ddakjibon-research/blob/research/TERMS.md">라이선스와 이용 조건</a>.</li>

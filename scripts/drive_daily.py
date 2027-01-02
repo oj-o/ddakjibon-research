@@ -67,12 +67,28 @@ def changed(day, roots, suffix=None):
     return sorted(out)
 
 
+def frame(day, rows):
+    """Fixed section of every daily note (the user, 01-03: 연구의 의의, 연구 목적, 결과중심이 되지 않을 것, 실패이유, 향후 연구/한계점 항상 표시).
+    Purpose and significance come from FRAME_SLM.md §1-§2 in short; the day's failures are its 고침/실패 rows; limits and future work are FRAME §5-§6 as they stand."""
+    fr = Path("FRAME_SLM.md")
+    if not fr.exists(): return []
+    t = fr.read_text(encoding="utf-8"); sec = lambda n: (re.search(rf"^## {n}\..*?\n(.*?)(?=^## |\Z)", t, re.S | re.M) or [None, ""])[1].strip()
+    neg = re.compile(r"나쁨|성립하지|채택하지|반대|못 미|쓸 만하지 않|멈춤|오류|실패")
+    fails = [r for r in rows if r.get("kind") in ("고침", "실패") or (r.get("kind") == "판정" and neg.search(r.get("text", "")))]
+    L = ["## 연구의 틀 (매일 싣는다)", "", "결과보다 물음이 먼저다. 판정은 아래 물음에 대한 증거로 읽는다. 전체와 고친 기록은 FRAME_SLM.md에 있다.", "",
+         "### 연구 목적", "", sec(1), "", "### 연구의 의의", "", sec(2), "",
+         "### 이날 안 된 것과 그 이유", ""]
+    L += [f"- {r['time']} {r['text']}" for r in fails] or ["- 이날 기록된 실패·고침 없음. 판정 가운데 기대와 다른 것은 아래 '판정과 발견'에 있다."]
+    L += ["", "### 한계 (현재)", "", sec(5), "", "### 향후 연구 (현재)", "", sec(6), ""]
+    return L
+
 def note(day, rows, tl, files, docs):
     md = OUT / day / f"연구노트_{day}.md"; d = day[5:]
     st = [s for s in tl["stages"] if (s.get("start") or "").startswith(d) or (s.get("end") or "").startswith(d)]
     L = [f"# 연구 노트 {day}", "", f"딱지본 연구의 {day} 기록이다. 시각은 서버 시각(KST)이다. 사용자 지시, 판정과 발견, 설계 변경, 실행된 작업, 실패와 고침을 시간 순서로 적었다. "
          "분석 자료와 바뀐 문서는 같은 날짜 폴더의 '분석자료', '문서'에 있다.", ""]
     plan = sched(f"{day}.md")           # the user, 01-01: the day's expected schedule (hourly) and a timeline in the daily note
+    L += frame(day, rows)   # the user, 01-03: purpose, significance, failure reasons, limits and future work shown every time
     if plan.exists(): L += ["## 예상 스케줄 (그날 아침에 세운 것)", ""] + plan.read_text(encoding="utf-8").strip().splitlines() + [""]
     detail = sched(f"{day}_상세.md")    # the user, 01-01: the detailed plan goes into Drive with the daily note, every day
     if detail.exists(): L += ["## 상세 계획", ""] + [("#" + l if l.startswith("## ") else l) for l in detail.read_text(encoding="utf-8").strip().splitlines()[1:]] + [""]

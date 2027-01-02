@@ -90,14 +90,34 @@ dialog h2{font-size:17px;margin:0 0 8px}dialog h3{font-size:14px;margin:14px 0 4
 <div class="layout">
 <aside aria-label="연구 안내">
  <div class="rtabs" role="tablist">
-  <button role="tab" aria-selected="true" data-r="r-about">개요</button>
+  <button role="tab" aria-selected="true" data-r="r-aim">목적·의의</button>
+  <button role="tab" aria-selected="false" data-r="r-about">개요</button>
   <button role="tab" aria-selected="false" data-r="r-process">과정</button>
   <button role="tab" aria-selected="false" data-r="r-method">방법론</button>
   <button role="tab" aria-selected="false" data-r="r-result">결과</button>
-  <button role="tab" aria-selected="false" data-r="r-use">쓰임·한계</button>
+  <button role="tab" aria-selected="false" data-r="r-fail">실패·한계</button>
+  <button role="tab" aria-selected="false" data-r="r-use">쓰임·조건</button>
  </div>
  <div class="rpanes">
-  <section class="rpane" id="r-about">
+  <section class="rpane" id="r-aim">
+   <h2>연구 목적</h2>
+   <p>딱지본 303권만으로 작은 언어모델을 적응시킬 수 있는지, 그 모델을 인문학 연구에 <b>어디까지 쓸 수 있고 어디서 안 되는지</b>를 검토합니다. 성능 경쟁이 아니라 가능성 검토입니다.</p>
+   <ol>
+    <li><b>표기:</b> 옛 한글을 모델 안에서 어떻게 다뤄야 하나</li>
+    <li><b>자원:</b> GPU 한 장 몫(20 GB)에서 어떤 크기·설정이 맞나</li>
+    <li><b>쓰임:</b> 표기 고르기, 오류 찾기, 판독에 어디까지 쓰나</li>
+    <li><b>익힌 것:</b> 무엇을 익히고 무엇을 외웠나</li>
+    <li><b>나눔:</b> 모델 파일 없이도 연구자가 쓰게 할 수 있나</li>
+   </ol>
+   <h2>의의</h2>
+   <ul>
+    <li>딱지본을 다룬 언어모델 연구는 찾지 못했습니다. 독자 연구입니다.</li>
+    <li>옛 한글이 섞인 역사 말뭉치를 작은 자원으로 적응시키는 절차(미리 정한 판정 규칙, 책 단위 평가)를 다른 근대 대중 장르에도 옮겨 쓸 수 있습니다.</li>
+    <li>평가 단위는 '책'이어야 함을 보였습니다. 책 묶음이 시드보다 약 20배 크게 흔듭니다.</li>
+    <li>"판독은 대신하지 못한다" 같은 부정 결과도 연구자가 도구에 무엇을 기대할지 알려 줍니다.</li>
+   </ul>
+  </section>
+  <section class="rpane" id="r-about" hidden>
    <h2>연구 개요</h2>
    <p>딱지본은 1910~30년대에 값싸게 찍어 팔던 한국 대중소설입니다. 이 연구는 딱지본 303권(약 1,670만 자)으로 한국어 언어모델을 적응시켜, 작은 모델이 옛 표기와 장르 문체를 얼마나 익히고 연구에 어디까지 쓸 수 있는지를 검토합니다.</p>
    <div class="stats">
@@ -150,6 +170,30 @@ dialog h2{font-size:17px;margin:0 0 8px}dialog h3{font-size:14px;margin:14px 0 4
     <li>판독을 대신하지는 못하고, 전사·검수의 후보를 좁히는 데 씁니다.</li>
     <li>글을 그대로 뽑아낼 수는 없지만 학습 책의 인물 이름은 익혔습니다. 그래서 가중치는 공개하지 않습니다.</li>
    </ol>
+  </section>
+  <section class="rpane" id="r-fail" hidden>
+   <h2>안 된 것과 이유</h2>
+   <ul>
+    <li><b>열린 판독(인물·관계 추출):</b> 쓸 만한 수준에 못 미침. 학습 답이 240권뿐이라 긴 글에서 목록을 쓰는 법을 배우지 못했습니다.</li>
+    <li><b>오류 찾기:</b> 값싼 글자 3-gram과 비슷함. 병목은 고르기가 아니라 찾기입니다.</li>
+    <li><b>질문으로 이름 묻기:</b> 측정 불성립. 글을 잇는 모델이라 질문에 답하지 않았습니다. 후보 비교 방식으로 바꿨습니다.</li>
+    <li><b>4비트 학습, 주의층만 LoRA, 추측 디코딩:</b> 절약보다 손실이 커 채택하지 않았습니다.</li>
+    <li><b>생성 글:</b> 판별기가 아직 가려냅니다(AUC 0.85).</li>
+    <li><b>과정의 잘못:</b> 시범 출력을 보지 않고 본 실행을 넣은 일, 옛 실패 줄의 재실행. 확인 절차를 고쳤습니다.</li>
+   </ul>
+   <h2>한계</h2>
+   <ul>
+    <li>대부분의 판정이 시험 책 한 묶음(63권)에서 나왔습니다.</li>
+    <li>모두 기계 지표입니다. 사람 정답과 읽기 실험은 아직 없습니다(보류 중).</li>
+    <li>오류 시험의 오류는 인공으로 만들었습니다.</li>
+   </ul>
+   <h2>향후 연구</h2>
+   <ul>
+    <li>학습량 절반 설정을 다섯 묶음 전체에서 확인(진행 중), 핵심 판정 재확인</li>
+    <li>실제 전사 오류와 전문가 판정으로 다시 재기</li>
+    <li>사람 읽기 실험, 연구자 사용 기록</li>
+   </ul>
+   <p style="color:var(--muted)">전체 목록: <a href="https://github.com/oj-o/ddakjibon-research/blob/research/FRAME_SLM.md" target="_blank" rel="noopener">연구의 틀</a> (판정마다 고침)</p>
   </section>
   <section class="rpane" id="r-use" hidden>
    <h2>쓰임</h2>
