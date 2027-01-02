@@ -276,3 +276,12 @@
   - ok PYTHONHASHSEED=0 scripts/slm_select.py F13-21b-f3-s1 
   - ok PYTHONHASHSEED=0 scripts/slm_select.py F13-21b-f4-s1 
 - 바뀐 파일: 3개
+
+## 2027-01-03 04:14
+
+- 실행 중: `scripts/slm_select.py F17-8b-seq1024-s2 `
+- 최근 완료:
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F15-8b-attn-s3 
+  - ok PYTHONPATH=scripts scripts/slm_rejudge.py 
+  - ok PYTHONHASHSEED=0 scripts/slm_select.py F17-8b-seq1024-s1 
+- 바뀐 파일: 3개
