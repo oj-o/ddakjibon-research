@@ -1,5 +1,5 @@
 {
- "made": "01-02 20:28",
+ "made": "01-02 20:30",
  "events": [
   {
    "t": "12-15 21:00",
@@ -4478,8 +4478,8 @@
    "text": "start (try 1): PYTHONHASHSEED=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True scripts/slm_select.py F12-8b-f3-s3"
   },
   {
-   "t": "01-02 02:30",
-   "ts": 1798824600.0,
+   "t": "01-02 00:32",
+   "ts": 1798817520.0,
    "kind": "완료",
    "text": "G2 재실행으로 이름 빈칸 원답 파일을 되살림(정답률 0.001·0.003 그대로)"
   },
@@ -5296,7 +5296,7 @@
   }
  ],
  "busy_share": 0.231,
- "span_hours": 363.4,
+ "span_hours": 363.5,
  "busy_hours": 84.1,
  "failures": 48,
  "plan": [
@@ -5413,6 +5413,6 @@
   "12-20": 2.5,
   "12-21": 11.3
  },
- "now": 1798889285.5839677,
+ "now": 1798889431.8563843,
  "running": []
 }
